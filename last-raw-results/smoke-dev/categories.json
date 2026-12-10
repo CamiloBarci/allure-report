@@ -1,0 +1,5 @@
+[
+  {"name": "Errores de Asserts", "matchedStatuses": ["failed"], "messageRegex": ".*AssertionError.*"},
+  {"name": "Timeouts", "matchedStatuses": ["failed", "broken"], "messageRegex": ".*TimeoutException.*"},
+  {"name": "Otros errores", "matchedStatuses": ["broken"]}
+]
