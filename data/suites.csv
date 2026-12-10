@@ -1,47 +1,59 @@
 "Status","Start Time","Stop Time","Duration in ms","Parent Suite","Suite","Sub Suite","Test Class","Test Method","Name","Description"
-"passed","Thu Dec 10 14:20:44 UTC 2026","Thu Dec 10 14:20:45 UTC 2026","413","Smoke Tests - Post-Deploy DEV","1. Disponibilidad HTTP y Servicios Base","","","","test_smoke_dev_http_disponibilidad_servicios[VIVABIOMA Tienda Oficial-VIVA_SHOP-/]","Verifica rápidamente por HTTP que todos los frontends de DEV estén levantados tras un deploy."
-"passed","Thu Dec 10 14:22:55 UTC 2026","Thu Dec 10 14:23:02 UTC 2026","7020","Smoke Tests - Post-Deploy DEV","4. Integración Rápida de Carrito (Tiendas)","","","","test_smoke_dev_carrito_rapido_tiendas[tmg-TMG_SHOP-/es/-kit-adn-starter]","
+"passed","Thu Dec 10 14:30:14 UTC 2026","Thu Dec 10 14:30:14 UTC 2026","162","Smoke Tests - Post-Deploy DEV","1. Disponibilidad HTTP y Servicios Base","","","","test_smoke_dev_http_disponibilidad_servicios[TMG App Privada (DEV)-TMG_APP_PRIVATE-/]","Verifica rápidamente por HTTP que todos los frontends de DEV estén levantados tras un deploy."
+"passed","Thu Dec 10 14:32:43 UTC 2026","Thu Dec 10 14:32:49 UTC 2026","6103","Smoke Tests - Post-Deploy DEV","4. Integración Rápida de Carrito (Tiendas)","","","","test_smoke_dev_carrito_rapido_tiendas[viva-VIVA_SHOP-/-test-de-microbioma-starter]","
     Smoke rápido de e-commerce: verifica que el catálogo cargue, permite añadir 1 kit al carrito
     y comprueba que el Cart Drawer tenga el botón de Checkout operativo (sin enviar órdenes reales).
     "
-"passed","Thu Dec 10 14:20:43 UTC 2026","Thu Dec 10 14:20:43 UTC 2026","271","Smoke Tests - Post-Deploy DEV","1. Disponibilidad HTTP y Servicios Base","","","","test_smoke_dev_http_disponibilidad_servicios[KOKO Portal Privado (DEV)-KOKO_PORTAL-/login/?lang=es]","Verifica rápidamente por HTTP que todos los frontends de DEV estén levantados tras un deploy."
-"passed","Thu Dec 10 14:20:41 UTC 2026","Thu Dec 10 14:20:42 UTC 2026","614","Smoke Tests - Post-Deploy DEV","1. Disponibilidad HTTP y Servicios Base","","","","test_smoke_dev_http_disponibilidad_servicios[TMG App Privada (DEV)-TMG_APP_PRIVATE-/]","Verifica rápidamente por HTTP que todos los frontends de DEV estén levantados tras un deploy."
-"broken","Thu Dec 10 14:21:01 UTC 2026","Thu Dec 10 14:21:09 UTC 2026","8009","Smoke Tests - Post-Deploy DEV","1. Disponibilidad HTTP y Servicios Base","","","","test_smoke_dev_conectividad_bd_readonly[VIVABIOMA (vivabioma DEV)-VIVA_DB_HOST-VIVA_DB_PORT-VIVA_DB_NAME-VIVA_DB_USER-VIVA_DB_PASSWORD]","Comprueba en modo estrictamente de solo lectura (SELECT 1) que las BDs de DEV aceptan conexiones."
-"passed","Thu Dec 10 14:20:42 UTC 2026","Thu Dec 10 14:20:42 UTC 2026","467","Smoke Tests - Post-Deploy DEV","1. Disponibilidad HTTP y Servicios Base","","","","test_smoke_dev_http_disponibilidad_servicios[TMG Portal Profesionales (DEV)-TMG_PROFESSIONAL_PORTAL-/login]","Verifica rápidamente por HTTP que todos los frontends de DEV estén levantados tras un deploy."
-"passed","Thu Dec 10 14:21:10 UTC 2026","Thu Dec 10 14:21:17 UTC 2026","6279","Smoke Tests - Post-Deploy DEV","2. Webs Públicas y Accesos (DEV)","","","","test_smoke_dev_web_publica_tmg","Verifica que la web pública de TellmeGen en DEV renderice cabecera, CTAs y tabla de precios."
-"passed","Thu Dec 10 14:21:24 UTC 2026","Thu Dec 10 14:21:31 UTC 2026","6164","Smoke Tests - Post-Deploy DEV","2. Webs Públicas y Accesos (DEV)","","","","test_smoke_dev_formularios_acceso_tmg","Verifica rápidamente que la pantalla de Login y el selector de Registro de TMG en DEV carguen sin errores."
-"passed","Thu Dec 10 14:20:44 UTC 2026","Thu Dec 10 14:20:44 UTC 2026","341","Smoke Tests - Post-Deploy DEV","1. Disponibilidad HTTP y Servicios Base","","","","test_smoke_dev_http_disponibilidad_servicios[KOKO Tienda Oficial-KOKO_SHOP-/es/]","Verifica rápidamente por HTTP que todos los frontends de DEV estén levantados tras un deploy."
-"passed","Thu Dec 10 14:20:44 UTC 2026","Thu Dec 10 14:20:44 UTC 2026","303","Smoke Tests - Post-Deploy DEV","1. Disponibilidad HTTP y Servicios Base","","","","test_smoke_dev_http_disponibilidad_servicios[TMG Tienda Oficial-TMG_SHOP-/es/]","Verifica rápidamente por HTTP que todos los frontends de DEV estén levantados tras un deploy."
-"passed","Thu Dec 10 14:20:43 UTC 2026","Thu Dec 10 14:20:44 UTC 2026","257","Smoke Tests - Post-Deploy DEV","1. Disponibilidad HTTP y Servicios Base","","","","test_smoke_dev_http_disponibilidad_servicios[VIVABIOMA App Web (DEV)-VIVA_WEB-/login?lang=es]","Verifica rápidamente por HTTP que todos los frontends de DEV estén levantados tras un deploy."
-"passed","Thu Dec 10 14:21:38 UTC 2026","Thu Dec 10 14:21:45 UTC 2026","7302","Smoke Tests - Post-Deploy DEV","2. Webs Públicas y Accesos (DEV)","","","","test_smoke_dev_formularios_acceso_vivabioma_y_profesionales","Verifica que los portales de Vivabioma (Login/Registro) y Profesionales TMG en DEV carguen sus formularios."
-"passed","Thu Dec 10 14:20:42 UTC 2026","Thu Dec 10 14:20:43 UTC 2026","1040","Smoke Tests - Post-Deploy DEV","1. Disponibilidad HTTP y Servicios Base","","","","test_smoke_dev_http_disponibilidad_servicios[KOKO Web P\xfablica (DEV)-KOKO_WEB-/en]","Verifica rápidamente por HTTP que todos los frontends de DEV estén levantados tras un deploy."
-"passed","Thu Dec 10 14:20:32 UTC 2026","Thu Dec 10 14:20:34 UTC 2026","1315","Smoke Tests - Post-Deploy DEV","1. Disponibilidad HTTP y Servicios Base","","","","test_smoke_dev_http_disponibilidad_servicios[TMG Web P\xfablica (DEV)-TMG_WEB-/en]","Verifica rápidamente por HTTP que todos los frontends de DEV estén levantados tras un deploy."
-"passed","Thu Dec 10 14:22:44 UTC 2026","Thu Dec 10 14:22:54 UTC 2026","9740","Smoke Tests - Post-Deploy DEV","3. Autenticación y Dashboards Privados (DEV)","","","","test_smoke_dev_login_y_dashboard_vivabioma","
-    Inicia sesión con la cuenta Vivabioma en DEV, valida que el dashboard cargue
-    y que la sección de Diversidad (/results/diversity) muestre sus tarjetas de biomarcadores.
+"passed","Thu Dec 10 14:30:53 UTC 2026","Thu Dec 10 14:30:59 UTC 2026","5601","Smoke Tests - Post-Deploy DEV","2. Webs Públicas y Accesos (DEV)","","","","test_smoke_dev_formularios_acceso_vivabioma_y_profesionales","Verifica que los portales de Vivabioma (Login/Registro) y Profesionales TMG en DEV carguen sus formularios."
+"passed","Thu Dec 10 14:30:14 UTC 2026","Thu Dec 10 14:30:14 UTC 2026","181","Smoke Tests - Post-Deploy DEV","1. Disponibilidad HTTP y Servicios Base","","","","test_smoke_dev_http_disponibilidad_servicios[TMG Portal Profesionales (DEV)-TMG_PROFESSIONAL_PORTAL-/login]","Verifica rápidamente por HTTP que todos los frontends de DEV estén levantados tras un deploy."
+"passed","Thu Dec 10 14:32:10 UTC 2026","Thu Dec 10 14:32:42 UTC 2026","32243","Smoke Tests - Post-Deploy DEV","4. Integración Rápida de Carrito (Tiendas)","","","","test_smoke_dev_carrito_rapido_tiendas[koko-KOKO_SHOP-/es/-prueba-adn-perros-starter]","
+    Smoke rápido de e-commerce: verifica que el catálogo cargue, permite añadir 1 kit al carrito
+    y comprueba que el Cart Drawer tenga el botón de Checkout operativo (sin enviar órdenes reales).
     "
-"passed","Thu Dec 10 14:21:17 UTC 2026","Thu Dec 10 14:21:24 UTC 2026","6109","Smoke Tests - Post-Deploy DEV","2. Webs Públicas y Accesos (DEV)","","","","test_smoke_dev_web_publica_koko","Verifica que la web pública de Koko Genetics en DEV renderice cabecera, CTAs y tabla de precios."
-"passed","Thu Dec 10 14:21:31 UTC 2026","Thu Dec 10 14:21:37 UTC 2026","5573","Smoke Tests - Post-Deploy DEV","2. Webs Públicas y Accesos (DEV)","","","","test_smoke_dev_formularios_acceso_koko","Verifica rápidamente que la pantalla de Login y el Wizard de Bienvenida de Koko en DEV carguen correctamente."
-"passed","Thu Dec 10 14:22:09 UTC 2026","Thu Dec 10 14:22:30 UTC 2026","20811","Smoke Tests - Post-Deploy DEV","3. Autenticación y Dashboards Privados (DEV)","","","","test_smoke_dev_login_y_dashboard_tmg_ultra","
-    Inicia sesión con la cuenta TMG Ultra de DEV y verifica rápidamente que las secciones exclusivas
-    (Farmacogenética y Vulnerabilidad genética) estén presentes y accesibles.
-    "
-"passed","Thu Dec 10 14:21:46 UTC 2026","Thu Dec 10 14:22:08 UTC 2026","22044","Smoke Tests - Post-Deploy DEV","3. Autenticación y Dashboards Privados (DEV)","","","","test_smoke_dev_login_y_dashboard_tmg_starter","
+"passed","Thu Dec 10 14:31:00 UTC 2026","Thu Dec 10 14:31:21 UTC 2026","20616","Smoke Tests - Post-Deploy DEV","3. Autenticación y Dashboards Privados (DEV)","","","","test_smoke_dev_login_y_dashboard_tmg_starter","
     Inicia sesión con la cuenta TMG Starter de DEV, verifica que el dashboard cargue con resultados
     calculados y que la vista de Rasgos (/results/traits) renderice filas sin errores de servidor.
     "
-"passed","Thu Dec 10 14:22:31 UTC 2026","Thu Dec 10 14:22:43 UTC 2026","12029","Smoke Tests - Post-Deploy DEV","3. Autenticación y Dashboards Privados (DEV)","","","","test_smoke_dev_login_y_dashboard_koko_perro","
+"passed","Thu Dec 10 14:30:28 UTC 2026","Thu Dec 10 14:30:33 UTC 2026","5755","Smoke Tests - Post-Deploy DEV","2. Webs Públicas y Accesos (DEV)","","","","test_smoke_dev_web_publica_tmg","Verifica que la web pública de TellmeGen en DEV renderice cabecera, CTAs y tabla de precios."
+"passed","Thu Dec 10 14:32:02 UTC 2026","Thu Dec 10 14:32:09 UTC 2026","7186","Smoke Tests - Post-Deploy DEV","4. Integración Rápida de Carrito (Tiendas)","","","","test_smoke_dev_carrito_rapido_tiendas[tmg-TMG_SHOP-/es/-kit-adn-starter]","
+    Smoke rápido de e-commerce: verifica que el catálogo cargue, permite añadir 1 kit al carrito
+    y comprueba que el Cart Drawer tenga el botón de Checkout operativo (sin enviar órdenes reales).
+    "
+"passed","Thu Dec 10 14:31:42 UTC 2026","Thu Dec 10 14:31:52 UTC 2026","10017","Smoke Tests - Post-Deploy DEV","3. Autenticación y Dashboards Privados (DEV)","","","","test_smoke_dev_login_y_dashboard_koko_perro","
     Inicia sesión con la cuenta Koko Perro en DEV, valida que el dashboard cargue
     y que las vistas de Salud y Razas respondan correctamente.
     "
-"passed","Thu Dec 10 14:23:11 UTC 2026","Thu Dec 10 14:23:16 UTC 2026","5744","Smoke Tests - Post-Deploy DEV","4. Integración Rápida de Carrito (Tiendas)","","","","test_smoke_dev_carrito_rapido_tiendas[viva-VIVA_SHOP-/-test-de-microbioma-starter]","
-    Smoke rápido de e-commerce: verifica que el catálogo cargue, permite añadir 1 kit al carrito
-    y comprueba que el Cart Drawer tenga el botón de Checkout operativo (sin enviar órdenes reales).
+"passed","Thu Dec 10 14:30:15 UTC 2026","Thu Dec 10 14:30:15 UTC 2026","167","Smoke Tests - Post-Deploy DEV","1. Disponibilidad HTTP y Servicios Base","","","","test_smoke_dev_http_disponibilidad_servicios[KOKO Portal Privado (DEV)-KOKO_PORTAL-/login/?lang=es]","Verifica rápidamente por HTTP que todos los frontends de DEV estén levantados tras un deploy."
+"passed","Thu Dec 10 14:30:48 UTC 2026","Thu Dec 10 14:30:53 UTC 2026","4176","Smoke Tests - Post-Deploy DEV","2. Webs Públicas y Accesos (DEV)","","","","test_smoke_dev_formularios_acceso_koko","Verifica rápidamente que la pantalla de Login y el Wizard de Bienvenida de Koko en DEV carguen correctamente."
+"passed","Thu Dec 10 14:31:21 UTC 2026","Thu Dec 10 14:31:41 UTC 2026","19207","Smoke Tests - Post-Deploy DEV","3. Autenticación y Dashboards Privados (DEV)","","","","test_smoke_dev_login_y_dashboard_tmg_ultra","
+    Inicia sesión con la cuenta TMG Ultra de DEV y verifica rápidamente que las secciones exclusivas
+    (Farmacogenética y Vulnerabilidad genética) estén presentes y accesibles.
     "
-"passed","Thu Dec 10 14:23:03 UTC 2026","Thu Dec 10 14:23:10 UTC 2026","7237","Smoke Tests - Post-Deploy DEV","4. Integración Rápida de Carrito (Tiendas)","","","","test_smoke_dev_carrito_rapido_tiendas[koko-KOKO_SHOP-/es/-prueba-adn-perros-starter]","
-    Smoke rápido de e-commerce: verifica que el catálogo cargue, permite añadir 1 kit al carrito
-    y comprueba que el Cart Drawer tenga el botón de Checkout operativo (sin enviar órdenes reales).
+"passed","Thu Dec 10 14:30:13 UTC 2026","Thu Dec 10 14:30:14 UTC 2026","203","Smoke Tests - Post-Deploy DEV","1. Disponibilidad HTTP y Servicios Base","","","","test_smoke_dev_http_disponibilidad_servicios[TMG Portal Login v1 (DEV)-TMG_PORTAL-/init?lang=es]","Verifica rápidamente por HTTP que todos los frontends de DEV estén levantados tras un deploy."
+"passed","Thu Dec 10 14:31:52 UTC 2026","Thu Dec 10 14:32:01 UTC 2026","8942","Smoke Tests - Post-Deploy DEV","3. Autenticación y Dashboards Privados (DEV)","","","","test_smoke_dev_login_y_dashboard_vivabioma","
+    Inicia sesión con la cuenta Vivabioma en DEV, valida que el dashboard cargue
+    y que la sección de Diversidad (/results/diversity) muestre sus tarjetas de biomarcadores.
     "
-"passed","Thu Dec 10 14:20:34 UTC 2026","Thu Dec 10 14:20:41 UTC 2026","7360","Smoke Tests - Post-Deploy DEV","1. Disponibilidad HTTP y Servicios Base","","","","test_smoke_dev_http_disponibilidad_servicios[TMG Portal Login v1 (DEV)-TMG_PORTAL-/init?lang=es]","Verifica rápidamente por HTTP que todos los frontends de DEV estén levantados tras un deploy."
-"broken","Thu Dec 10 14:20:53 UTC 2026","Thu Dec 10 14:21:01 UTC 2026","8006","Smoke Tests - Post-Deploy DEV","1. Disponibilidad HTTP y Servicios Base","","","","test_smoke_dev_conectividad_bd_readonly[KOKO (mypetgen DEV)-KOKO_DB_HOST-KOKO_DB_PORT-KOKO_DB_NAME-KOKO_DB_USER-KOKO_DB_PASSWORD]","Comprueba en modo estrictamente de solo lectura (SELECT 1) que las BDs de DEV aceptan conexiones."
-"broken","Thu Dec 10 14:20:45 UTC 2026","Thu Dec 10 14:20:53 UTC 2026","8007","Smoke Tests - Post-Deploy DEV","1. Disponibilidad HTTP y Servicios Base","","","","test_smoke_dev_conectividad_bd_readonly[TMG (genportal DEV)-TMG_DB_HOST-TMG_DB_PORT-TMG_DB_NAME-TMG_DB_USER-TMG_DB_PASSWORD]","Comprueba en modo estrictamente de solo lectura (SELECT 1) que las BDs de DEV aceptan conexiones."
+"passed","Thu Dec 10 14:30:16 UTC 2026","Thu Dec 10 14:30:19 UTC 2026","3167","Smoke Tests - Post-Deploy DEV","1. Disponibilidad HTTP y Servicios Base","","","","test_smoke_dev_conectividad_bd_readonly[TMG (genportal DEV)-TMG_DB_HOST-TMG_DB_PORT-TMG_DB_NAME-TMG_DB_USER-TMG_DB_PASSWORD]","Comprueba en modo estrictamente de solo lectura que las BDs de DEV están operativas.
+    - En red autorizada / local: ejecuta SELECT 1 directo por PostgreSQL (puerto 5432).
+    - En runners CI externos bloqueados por el firewall de Cloud SQL (timeout TCP 5432): verifica
+      la lectura real de PostgreSQL a través del endpoint respaldado por BD en dev-core (/api/v1/public/countries).
+    "
+"passed","Thu Dec 10 14:30:19 UTC 2026","Thu Dec 10 14:30:23 UTC 2026","3277","Smoke Tests - Post-Deploy DEV","1. Disponibilidad HTTP y Servicios Base","","","","test_smoke_dev_conectividad_bd_readonly[KOKO (mypetgen DEV)-KOKO_DB_HOST-KOKO_DB_PORT-KOKO_DB_NAME-KOKO_DB_USER-KOKO_DB_PASSWORD]","Comprueba en modo estrictamente de solo lectura que las BDs de DEV están operativas.
+    - En red autorizada / local: ejecuta SELECT 1 directo por PostgreSQL (puerto 5432).
+    - En runners CI externos bloqueados por el firewall de Cloud SQL (timeout TCP 5432): verifica
+      la lectura real de PostgreSQL a través del endpoint respaldado por BD en dev-core (/api/v1/public/countries).
+    "
+"passed","Thu Dec 10 14:30:14 UTC 2026","Thu Dec 10 14:30:15 UTC 2026","647","Smoke Tests - Post-Deploy DEV","1. Disponibilidad HTTP y Servicios Base","","","","test_smoke_dev_http_disponibilidad_servicios[KOKO Web P\xfablica (DEV)-KOKO_WEB-/en]","Verifica rápidamente por HTTP que todos los frontends de DEV estén levantados tras un deploy."
+"passed","Thu Dec 10 14:30:34 UTC 2026","Thu Dec 10 14:30:40 UTC 2026","5484","Smoke Tests - Post-Deploy DEV","2. Webs Públicas y Accesos (DEV)","","","","test_smoke_dev_web_publica_koko","Verifica que la web pública de Koko Genetics en DEV renderice cabecera, CTAs y tabla de precios."
+"passed","Thu Dec 10 14:30:15 UTC 2026","Thu Dec 10 14:30:16 UTC 2026","521","Smoke Tests - Post-Deploy DEV","1. Disponibilidad HTTP y Servicios Base","","","","test_smoke_dev_http_disponibilidad_servicios[KOKO Tienda Oficial-KOKO_SHOP-/es/]","Verifica rápidamente por HTTP que todos los frontends de DEV estén levantados tras un deploy."
+"passed","Thu Dec 10 14:30:40 UTC 2026","Thu Dec 10 14:30:48 UTC 2026","7170","Smoke Tests - Post-Deploy DEV","2. Webs Públicas y Accesos (DEV)","","","","test_smoke_dev_formularios_acceso_tmg","Verifica rápidamente que la pantalla de Login y el selector de Registro de TMG en DEV carguen sin errores."
+"passed","Thu Dec 10 14:30:12 UTC 2026","Thu Dec 10 14:30:13 UTC 2026","980","Smoke Tests - Post-Deploy DEV","1. Disponibilidad HTTP y Servicios Base","","","","test_smoke_dev_http_disponibilidad_servicios[TMG Web P\xfablica (DEV)-TMG_WEB-/en]","Verifica rápidamente por HTTP que todos los frontends de DEV estén levantados tras un deploy."
+"passed","Thu Dec 10 14:30:15 UTC 2026","Thu Dec 10 14:30:15 UTC 2026","386","Smoke Tests - Post-Deploy DEV","1. Disponibilidad HTTP y Servicios Base","","","","test_smoke_dev_http_disponibilidad_servicios[TMG Tienda Oficial-TMG_SHOP-/es/]","Verifica rápidamente por HTTP que todos los frontends de DEV estén levantados tras un deploy."
+"passed","Thu Dec 10 14:30:15 UTC 2026","Thu Dec 10 14:30:15 UTC 2026","192","Smoke Tests - Post-Deploy DEV","1. Disponibilidad HTTP y Servicios Base","","","","test_smoke_dev_http_disponibilidad_servicios[VIVABIOMA App Web (DEV)-VIVA_WEB-/login?lang=es]","Verifica rápidamente por HTTP que todos los frontends de DEV estén levantados tras un deploy."
+"passed","Thu Dec 10 14:30:16 UTC 2026","Thu Dec 10 14:30:16 UTC 2026","466","Smoke Tests - Post-Deploy DEV","1. Disponibilidad HTTP y Servicios Base","","","","test_smoke_dev_http_disponibilidad_servicios[VIVABIOMA Tienda Oficial-VIVA_SHOP-/]","Verifica rápidamente por HTTP que todos los frontends de DEV estén levantados tras un deploy."
+"passed","Thu Dec 10 14:30:23 UTC 2026","Thu Dec 10 14:30:26 UTC 2026","3187","Smoke Tests - Post-Deploy DEV","1. Disponibilidad HTTP y Servicios Base","","","","test_smoke_dev_conectividad_bd_readonly[VIVABIOMA (vivabioma DEV)-VIVA_DB_HOST-VIVA_DB_PORT-VIVA_DB_NAME-VIVA_DB_USER-VIVA_DB_PASSWORD]","Comprueba en modo estrictamente de solo lectura que las BDs de DEV están operativas.
+    - En red autorizada / local: ejecuta SELECT 1 directo por PostgreSQL (puerto 5432).
+    - En runners CI externos bloqueados por el firewall de Cloud SQL (timeout TCP 5432): verifica
+      la lectura real de PostgreSQL a través del endpoint respaldado por BD en dev-core (/api/v1/public/countries).
+    "
