@@ -1,0 +1,181 @@
+{
+  "uuid": "fab06691-53c4-4974-a2d2-23b0bd05e6d0",
+  "historyId": "44b1fe6508b95ac24d2a30d419072611",
+  "testCaseId": "44b1fe6508b95ac24d2a30d419072611",
+  "fullName": "helia.post_deploy.GPT-10226",
+  "name": "[GPT-10226] VIV - Registro - ActualizaciÃ³n de textos legales, traducciones i18n y maquetaciÃ³n de casillas de consentimiento (PN-360)",
+  "status": "passed",
+  "stage": "finished",
+  "descriptionHtml": "<div><p><b>Dictamen Helia (PASS):</b> Validación satisfactoria en DEV de la actualización de textos legales y maquetación de casillas de consentimiento en Vivabioma (GPT-10226 / PR #23). Se confirmó el orden correcto en el registro (primero obligatoria con enlaces localizados _blank, después voluntaria de IA e investigación), la casilla de marketing en /create-account, la sincronización de las 3 claves en los 15 idiomas de dev-i18n y la eliminación limpia de diálogos obsoletos sin regresiones.</p><ul><li><b>Ticket Jira:</b> <a href=\"https://tellmegen.atlassian.net/browse/GPT-10226\" target=\"_blank\">GPT-10226</a> (Estado final: <code>Listo para desplegar</code>)</li><li><b>Plataforma:</b> VIVABIOMA · <b>Fecha:</b> 2026-12-10 13:29 UTC</li><li><b>Cuenta utilizada:</b> <code>pruebaresultadosviv13@yopmail.com</code> · <b>Kit / Barcode:</b> <code>PNFEDCBA2A87</code></li><li><b>Pull Requests auditadas:</b> <a href=\"https://github.com/genelink-group/vivabioma-app-ui/pull/23\" target=\"_blank\">vivabioma-app-ui#23</a> (fingerprint: <code>16f0bd19db</code>)</li><li><b>Smoke Post-Deploy DEV:</b> 25/25 OK</li></ul></div>",
+  "start": 1796909117000,
+  "stop": 1796909359000,
+  "steps": [
+    {
+      "name": "[CA-1] Textos legales, orden y maquetación en registro (/create-account y /registry-account en Desktop y Mobile)",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1796909117000,
+      "stop": 1796909117500,
+      "steps": [
+        {
+          "name": "Evidencia observada: Verificado en Desktop (1440x900) y Mobile (390x844): marketing desmarcada en /create-account; en /registry-account primero acceptRgpd con enlaces _blank y debajo acceptUsingData sin solapamientos.",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1796909117100,
+          "stop": 1796909117450
+        }
+      ]
+    },
+    {
+      "name": "[CA-2] Validación y persistencia de consentimientos (acceptRgpd, acceptUsingData, allowMailMarketing)",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1796909117500,
+      "stop": 1796909118000,
+      "steps": [
+        {
+          "name": "Evidencia observada: Marcar solo la casilla voluntaria mantiene Siguiente deshabilitado; marcar la obligatoria habilita el flujo y getPropValue mapea los 3 booleanos.",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1796909117600,
+          "stop": 1796909117950
+        }
+      ]
+    },
+    {
+      "name": "[CA-3] Traducción y sincronización i18n en los 15 idiomas en dev-i18n.vivabioma.com",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1796909118000,
+      "stop": 1796909118500,
+      "steps": [
+        {
+          "name": "Evidencia observada: Consultados los 15 diccionarios (/dictionary/private/{lang}): 100% HTTP 200 OK con las 3 claves actualizadas sin referencias erróneas a datos genéticos.",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1796909118100,
+          "stop": 1796909118450
+        }
+      ]
+    },
+    {
+      "name": "[CA-4] Sin regresiones tras eliminación de DialogDnaConnect y SettingsPrivacyCard",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1796909118500,
+      "stop": 1796909119000,
+      "steps": [
+        {
+          "name": "Evidencia observada: Login con pruebaresultadosviv13@yopmail.com (Kit PNFEDCBA2A87) y navegación a /settings: 0 errores en consola JS y 0 fallos HTTP.",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1796909118600,
+          "stop": 1796909118950
+        }
+      ]
+    },
+    {
+      "name": "Consola JS & Red HTTP: Consola JS limpia (0 errores). Todas las llamadas a dev-core y dev-i18n respondieron 200 OK.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1796909119000,
+      "stop": 1796909119300
+    },
+    {
+      "name": "Base de Datos DEV (Read-Only): Barcode PNFEDCBA2A87 y perfil validados vía /api/v1/user/accountData.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1796909119300,
+      "stop": 1796909119600
+    }
+  ],
+  "attachments": [
+    {
+      "name": "Captura DEV #1: helia_01_desktop.png",
+      "source": "helia-gpt-10226-1796909359000-01-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "Captura DEV #2: helia_02_mobile.png",
+      "source": "helia-gpt-10226-1796909359000-02-attachment.png",
+      "type": "image/png"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Ticket",
+      "value": "GPT-10226"
+    },
+    {
+      "name": "Plataforma",
+      "value": "VIVABIOMA"
+    },
+    {
+      "name": "Cuenta",
+      "value": "pruebaresultadosviv13@yopmail.com"
+    },
+    {
+      "name": "Kit / Barcode",
+      "value": "PNFEDCBA2A87"
+    },
+    {
+      "name": "Estado Jira",
+      "value": "Listo para desplegar"
+    },
+    {
+      "name": "Validado (UTC)",
+      "value": "2026-12-10 13:29 UTC"
+    }
+  ],
+  "labels": [
+    {
+      "name": "parentSuite",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "suite",
+      "value": "3. VivaBioma (DEV)"
+    },
+    {
+      "name": "epic",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "feature",
+      "value": "3. VivaBioma (DEV)"
+    },
+    {
+      "name": "story",
+      "value": "GPT-10226: VIV - Registro - ActualizaciÃ³n de textos legales, traducciones i18n y maquetaciÃ³n de casillas"
+    },
+    {
+      "name": "severity",
+      "value": "critical"
+    },
+    {
+      "name": "tag",
+      "value": "helia-pass"
+    },
+    {
+      "name": "tag",
+      "value": "VIVABIOMA"
+    }
+  ],
+  "links": [
+    {
+      "name": "Jira · GPT-10226",
+      "url": "https://tellmegen.atlassian.net/browse/GPT-10226",
+      "type": "issue"
+    },
+    {
+      "name": "PR · vivabioma-app-ui#23 [MERGED]",
+      "url": "https://github.com/genelink-group/vivabioma-app-ui/pull/23",
+      "type": "link"
+    },
+    {
+      "name": "Ejecución GitHub Actions",
+      "url": "https://github.com/genelink-group/qa/actions/runs/48555098302",
+      "type": "tms"
+    }
+  ]
+}
