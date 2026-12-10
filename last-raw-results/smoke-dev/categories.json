@@ -1,4 +1,6 @@
 [
+  {"name": "Rechazadas por Helia (Hallazgos en DEV)", "matchedStatuses": ["failed"], "messageRegex": ".*\[HELIA-FAIL\].*"},
+  {"name": "Revisión Manual Requerida (Helia)", "matchedStatuses": ["broken"], "messageRegex": ".*\[HELIA-MANUAL\].*"},
   {
     "name": "Errores de Asserts",
     "matchedStatuses": ["failed"],
