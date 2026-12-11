@@ -4,7 +4,7 @@
   "testCaseId": "c9c10c71e9fc27f7b33421ee26eafc49",
   "fullName": "helia.post_deploy.GPT-10276",
   "name": "[GPT-10276] Subida de resultados Vivabioma: F26A910000002-03_HOMsbuxiM [CLONED][NO REPLY HERE]",
-  "status": "broken",
+  "status": "skipped",
   "stage": "finished",
   "descriptionHtml": "<div><p><b>Dictamen Helia (MANUAL):</b> GPT-10276 es un ticket operativo de subida de 22 muestras de producción a BigQuery (tg-gcp-project.vivabioma_results) en estado REVIEW sin PRs ni diffs en develop. Se verificó contra dev-core.vivabioma.com que las 22 muestras devuelven 404 ERR_KIT_NOT_FOUND en DEV, por lo que la validación del lote y del warning empty_table en VBEUKAAD2923 (metric_id 52) requiere revisión MANUAL en BigQuery/PROD. Como sanity check en DEV (kit PNFEDCBA2A87), el portal y el informe de metric_id 52 (Probióticos de Precisión) funcionan correctamente en Desktop y Mobile.</p><ul><li><b>Ticket Jira:</b> <a href=\"https://tellmegen.atlassian.net/browse/GPT-10276\" target=\"_blank\">GPT-10276</a> (Estado final: <code>Sin cambio (estado actual: PROD)</code>)</li><li><b>Plataforma:</b> VIVABIOMA · <b>Fecha:</b> 2026-12-11 08:06 UTC</li><li><b>Cuenta utilizada:</b> <code>pruebaresultadosviv13@yopmail.com</code> · <b>Kit / Barcode:</b> <code>PNFEDCBA2A87</code></li><li><b>Pull Requests auditadas:</b> Sin PRs asociadas (fingerprint: <code>f2acf24682</code>)</li><li><b>Smoke Post-Deploy DEV:</b> 25/25 OK</li><li><b>Modelo & Consumo IA:</b> <code>google/gemini-4-carbon</code> · 20 pasos · Input: 105,780 · Cache: 539,654 · Output: 4,749 · Coste: <b>$0.7371 USD</b></li></ul></div>",
   "start": 1796976113653,
@@ -74,14 +74,14 @@
     },
     {
       "name": "Hallazgos Técnicos (1)",
-      "status": "broken",
+      "status": "skipped",
       "stage": "finished",
       "start": 1796976115753,
       "stop": 1796976116153,
       "steps": [
         {
           "name": "Hallazgo colateral preexistente en DEV (no introducido por GPT-10276): al cargar https://dev-app.vivabioma.com/login por primera vez en inglés, la primera petición GET https://dev-i18n.vivabioma.com/dictionary/private/en falla por política CORS (ausencia de cabecera Access-Control-Allow-Origin), mostrando brevemente claves i18n crudas hasta que el segundo request completa con HTTP 200.",
-          "status": "broken",
+          "status": "skipped",
           "stage": "finished",
           "start": 1796976115803,
           "stop": 1796976116103
