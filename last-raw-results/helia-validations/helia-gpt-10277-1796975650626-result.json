@@ -1,0 +1,142 @@
+{
+  "uuid": "2c03d2d7-68ca-4eb3-9346-4cd62ecec920",
+  "historyId": "ad2dce0be712fef1352a57e582a2bcfc",
+  "testCaseId": "ad2dce0be712fef1352a57e582a2bcfc",
+  "fullName": "helia.post_deploy.GPT-10277",
+  "name": "[GPT-10277] Error al descargar pdf resultados[CLONED][NO REPLY HERE]",
+  "status": "broken",
+  "stage": "finished",
+  "descriptionHtml": "<div><p><b>Dictamen Helia (MANUAL):</b> Helia no pudo completar la validación automática tras los reintentos configurados y deriva el ticket a revisión manual de QA.</p><ul><li><b>Ticket Jira:</b> <a href=\"https://tellmegen.atlassian.net/browse/GPT-10277\" target=\"_blank\">GPT-10277</a> (Estado final: <code>Sin cambio (Ready to Test)</code>)</li><li><b>Plataforma:</b> TKV · <b>Fecha:</b> 2026-12-11 07:54 UTC</li><li><b>Cuenta utilizada:</b> <code>N/A</code> · <b>Kit / Barcode:</b> <code>N/A</code></li><li><b>Pull Requests auditadas:</b> <a href=\"https://github.com/genelink-group/tellmegen-app-ui/pull/60\" target=\"_blank\">tellmegen-app-ui#60</a>, <a href=\"https://github.com/genelink-group/tellmegen-professionals/pull/18\" target=\"_blank\">tellmegen-professionals#18</a>, <a href=\"https://github.com/genelink-group/tellmegen-app-core/pull/133\" target=\"_blank\">tellmegen-app-core#133</a> (fingerprint: <code>55fa956094</code>)</li><li><b>Smoke Post-Deploy DEV:</b> 25/25 OK</li><li><b>Modelo & Consumo IA:</b> <code>google/gemini-4-carbon</code> · 60 pasos · Input: 306,263 · Cache: 3,000,223 · Output: 22,777 · Coste: <b>$2.7548 USD</b></li></ul></div>",
+  "start": 1796974681681,
+  "stop": 1796975650626,
+  "steps": [
+    {
+      "name": "Consola JS & Red HTTP: Ejecución interrumpida por límite de tiempo o proveedor LLM.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1796974681681,
+      "stop": 1796974681981
+    },
+    {
+      "name": "Base de Datos DEV (Read-Only): No completada.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1796974681981,
+      "stop": 1796974682281
+    },
+    {
+      "name": "Hallazgos Técnicos (1)",
+      "status": "broken",
+      "stage": "finished",
+      "start": 1796974682281,
+      "stop": 1796974682681,
+      "steps": [
+        {
+          "name": "Diagnóstico interno del runner: Timeout excedido (480s) durante la navegación E2E.",
+          "status": "broken",
+          "stage": "finished",
+          "start": 1796974682331,
+          "stop": 1796974682631
+        }
+      ]
+    }
+  ],
+  "attachments": [
+    {
+      "name": "Captura DEV #1: helia_01_desktop.png",
+      "source": "helia-gpt-10277-1796975650626-01-attachment.png",
+      "type": "image/png"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Ticket",
+      "value": "GPT-10277"
+    },
+    {
+      "name": "Plataforma",
+      "value": "TKV"
+    },
+    {
+      "name": "Cuenta",
+      "value": "N/A"
+    },
+    {
+      "name": "Kit / Barcode",
+      "value": "N/A"
+    },
+    {
+      "name": "Estado Jira",
+      "value": "Sin cambio (Ready to Test)"
+    },
+    {
+      "name": "Validado (UTC)",
+      "value": "2026-12-11 07:54 UTC"
+    }
+  ],
+  "labels": [
+    {
+      "name": "parentSuite",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "suite",
+      "value": "4. Multi-Plataforma / TKV (DEV)"
+    },
+    {
+      "name": "epic",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "feature",
+      "value": "4. Multi-Plataforma / TKV (DEV)"
+    },
+    {
+      "name": "story",
+      "value": "GPT-10277: Error al descargar pdf resultados[CLONED][NO REPLY HERE]"
+    },
+    {
+      "name": "severity",
+      "value": "critical"
+    },
+    {
+      "name": "tag",
+      "value": "helia-manual"
+    },
+    {
+      "name": "tag",
+      "value": "TKV"
+    }
+  ],
+  "links": [
+    {
+      "name": "Jira · GPT-10277",
+      "url": "https://tellmegen.atlassian.net/browse/GPT-10277",
+      "type": "issue"
+    },
+    {
+      "name": "PR · tellmegen-app-ui#60 [MERGED]",
+      "url": "https://github.com/genelink-group/tellmegen-app-ui/pull/60",
+      "type": "link"
+    },
+    {
+      "name": "PR · tellmegen-professionals#18 [MERGED]",
+      "url": "https://github.com/genelink-group/tellmegen-professionals/pull/18",
+      "type": "link"
+    },
+    {
+      "name": "PR · tellmegen-app-core#133 [MERGED]",
+      "url": "https://github.com/genelink-group/tellmegen-app-core/pull/133",
+      "type": "link"
+    },
+    {
+      "name": "Ejecución GitHub Actions",
+      "url": "https://github.com/genelink-group/qa/actions/runs/48737255595",
+      "type": "tms"
+    }
+  ],
+  "statusDetails": {
+    "message": "[HELIA-MANUAL] Helia no pudo completar la validación automática tras los reintentos configurados y deriva el ticket a revisión manual de QA.",
+    "trace": "Diagnóstico interno del runner: Timeout excedido (480s) durante la navegación E2E."
+  }
+}
