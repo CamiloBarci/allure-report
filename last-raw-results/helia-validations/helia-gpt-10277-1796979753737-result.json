@@ -1,0 +1,191 @@
+{
+  "uuid": "c85e9c30-7b0d-43a2-ad65-6676538f189d",
+  "historyId": "ad2dce0be712fef1352a57e582a2bcfc",
+  "testCaseId": "ad2dce0be712fef1352a57e582a2bcfc",
+  "fullName": "helia.post_deploy.GPT-10277",
+  "name": "[GPT-10277] Error al descargar pdf resultados[CLONED][NO REPLY HERE]",
+  "status": "passed",
+  "stage": "finished",
+  "descriptionHtml": "<div><p><b>Dictamen Helia (PASS):</b> Validación exitosa en DEV para GPT-10277. El frontend de Portal V2 mapea correctamente los valores de sexo &#x27;both&#x27;, &#x27;Both&#x27;, &#x27;unknown&#x27; y vacío (en kits Ultra WGS) al segmento &#x27;/3&#x27;, y la API Core devuelve la unión completa de ítems en Farmacología (95 ítems, incluyendo Gonadotrofinas [ID 460] y Anticonceptivos hormonales [ID 612]), Complejas (103) y Rasgos (86), generando descargas PDF válidas (HTTP 200, application/pdf) sin errores 500.</p><ul><li><b>Ticket Jira:</b> <a href=\"https://tellmegen.atlassian.net/browse/GPT-10277\" target=\"_blank\">GPT-10277</a> (Estado final: <code>Listo para desplegar</code>)</li><li><b>Plataforma:</b> TMG · <b>Fecha:</b> 2026-12-11 09:02 UTC</li><li><b>Cuenta utilizada:</b> <code>viklevapatel@yopmail.com</code> · <b>Kit / Barcode:</b> <code>ULGEDCBB2773</code></li><li><b>Pull Requests auditadas:</b> <a href=\"https://github.com/genelink-group/tellmegen-app-ui/pull/60\" target=\"_blank\">tellmegen-app-ui#60</a>, <a href=\"https://github.com/genelink-group/tellmegen-professionals/pull/18\" target=\"_blank\">tellmegen-professionals#18</a>, <a href=\"https://github.com/genelink-group/tellmegen-app-core/pull/133\" target=\"_blank\">tellmegen-app-core#133</a> (fingerprint: <code>55fa956094</code>)</li><li><b>Smoke Post-Deploy DEV:</b> 25/25 OK</li><li><b>Modelo & Consumo IA:</b> <code>google/gemini-4-carbon</code> · 25 pasos · Input: 187,460 · Cache: 1,204,727 · Output: 7,637 · Coste: <b>$1.3251 USD</b></li></ul></div>",
+  "start": 1796979217829,
+  "stop": 1796979753737,
+  "steps": [
+    {
+      "name": "[CA-1] [Inferido] Portal V2 (tellmegen-app-ui) mapea 'both', 'Both', 'unknown' y valores vacíos en kits Ultra WGS a genderID '/3' al consultar resultados.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1796979217829,
+      "stop": 1796979218329,
+      "steps": [
+        {
+          "name": "Evidencia observada: Verificado en https://dev-app.tellmegen.com con el kit Ultra WGS ULGEDCBB2773: al evaluar profile.sex con 'both', 'Both', 'unknown' y '', el portal invocó GET /api/v1/{pharma-ultra|complexDiseaseImputation|trait}/results-ultra/ULGEDCBB2773/3 obteniendo HTTP 200 y cargando 95 ítems en el store de Farmacología.",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1796979217929,
+          "stop": 1796979218279
+        }
+      ]
+    },
+    {
+      "name": "[CA-2] [Inferido] Core API (tellmegen-app-core) incluye los ítems de ambos sexos cuando se consulta con genderId=3, incluyendo 'Gonadotrophins and Ovulation Stimulants' y 'Hormonal contraceptives' en Farmacología.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1796979218329,
+      "stop": 1796979218829,
+      "steps": [
+        {
+          "name": "Evidencia observada: Verificado en https://dev-core.tellmegen.com/api/v1: pharma-ultra (/1=93, /2=95, /3=95 ítems incluyendo pharmaId 460 'Gonadotrofinas y estimulantes de la ovulación' y pharmaId 612 'Anticonceptivos hormonales'), complexDiseaseImputation (/1=97, /2=100, /3=103 ítems) y trait (/1=84, /2=84, /3=86 ítems).",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1796979218429,
+          "stop": 1796979218779
+        }
+      ]
+    },
+    {
+      "name": "[CA-3] [Inferido] La visualización de detalle y la generación/descarga de informes PDF de Farmacología e ítems individuales responden sin error 500 de servidor en Desktop y Mobile.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1796979218829,
+      "stop": 1796979219329,
+      "steps": [
+        {
+          "name": "Evidencia observada: Click en botón PDF de /results/pharma ejecutó POST /api/v1/reports/pdf/download devolviendo HTTP 200 (application/pdf, 72028 bytes). POST /api/v1/reports/pdf/download-item (itemId 640) devolvió HTTP 200 (application/pdf, 112089 bytes). Vistas /results/pharma/460/false y /612/false responden HTTP 200 y renderizan correctamente en 1440x900 y 390x844 (scrollWidth=390).",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1796979218929,
+          "stop": 1796979219279
+        }
+      ]
+    },
+    {
+      "name": "[CA-4] [Inferido] Portal Professionals (tellmegen-professionals) se encuentra desplegado y operativo en DEV contra los endpoints Ultra con segmento '/3'.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1796979219329,
+      "stop": 1796979219829,
+      "steps": [
+        {
+          "name": "Evidencia observada: Verificado mediante HTTP GET a https://devprofessionals.tellmegen.com (HTTP 200, SPA tellmeGen Professionals activa) y validación directa de compatibilidad HTTP 200 en los tres endpoints REST /results-ultra/{barcode}/3 consumidos por ComplexModule, PharmaModule y TraitsModule.",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1796979219429,
+          "stop": 1796979219779
+        }
+      ]
+    },
+    {
+      "name": "Consola JS & Red HTTP: Sin TypeErrors ni errores JS de aplicación en consola durante la navegación Desktop/Mobile. Todas las peticiones de resultados Ultra (/3), detalle de ítems (460, 612) y generación de PDF (/reports/pdf/download y /reports/pdf/download-item para ítems aplicables al sexo en BD del kit) respondieron HTTP 200. Al solicitar download-item de un ítem exclusivo femenino (460) sobre el kit cuyo registro en BD es 'male', el backend devolvió un 404 controlado de negocio ('Pharma Item 460 not found for barcode ULGEDCBB2773') en lugar de un error 500.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1796979219829,
+      "stop": 1796979220129
+    },
+    {
+      "name": "Base de Datos DEV (Read-Only): Verificado vía REST API Read-Only (GET /api/v1/users/loginAccount/2_0 y GET /api/v1/accounts/146265) confirmando persistencia y estructura de ProfileDTO (sex='male', kitBarcode='ULGEDCBB2773', kitTypeId='7' Ultra wgs) y filtrado de repositorios JPA para genderId 1, 2 y 3.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1796979220129,
+      "stop": 1796979220429
+    }
+  ],
+  "attachments": [
+    {
+      "name": "Captura DEV #1: helia_01_desktop.png",
+      "source": "helia-gpt-10277-1796979753737-01-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "Captura DEV #2: helia_02_mobile.png",
+      "source": "helia-gpt-10277-1796979753737-02-attachment.png",
+      "type": "image/png"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Ticket",
+      "value": "GPT-10277"
+    },
+    {
+      "name": "Plataforma",
+      "value": "TMG"
+    },
+    {
+      "name": "Cuenta",
+      "value": "viklevapatel@yopmail.com"
+    },
+    {
+      "name": "Kit / Barcode",
+      "value": "ULGEDCBB2773"
+    },
+    {
+      "name": "Estado Jira",
+      "value": "Listo para desplegar"
+    },
+    {
+      "name": "Validado (UTC)",
+      "value": "2026-12-11 09:02 UTC"
+    }
+  ],
+  "labels": [
+    {
+      "name": "parentSuite",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "suite",
+      "value": "1. TellmeGen (DEV)"
+    },
+    {
+      "name": "epic",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "feature",
+      "value": "1. TellmeGen (DEV)"
+    },
+    {
+      "name": "story",
+      "value": "GPT-10277: Error al descargar pdf resultados[CLONED][NO REPLY HERE]"
+    },
+    {
+      "name": "severity",
+      "value": "critical"
+    },
+    {
+      "name": "tag",
+      "value": "helia-pass"
+    },
+    {
+      "name": "tag",
+      "value": "TMG"
+    }
+  ],
+  "links": [
+    {
+      "name": "Jira · GPT-10277",
+      "url": "https://tellmegen.atlassian.net/browse/GPT-10277",
+      "type": "issue"
+    },
+    {
+      "name": "PR · tellmegen-app-ui#60 [MERGED]",
+      "url": "https://github.com/genelink-group/tellmegen-app-ui/pull/60",
+      "type": "link"
+    },
+    {
+      "name": "PR · tellmegen-professionals#18 [MERGED]",
+      "url": "https://github.com/genelink-group/tellmegen-professionals/pull/18",
+      "type": "link"
+    },
+    {
+      "name": "PR · tellmegen-app-core#133 [MERGED]",
+      "url": "https://github.com/genelink-group/tellmegen-app-core/pull/133",
+      "type": "link"
+    },
+    {
+      "name": "Ejecución GitHub Actions",
+      "url": "https://github.com/genelink-group/qa/actions/runs/48748205686",
+      "type": "tms"
+    }
+  ]
+}
