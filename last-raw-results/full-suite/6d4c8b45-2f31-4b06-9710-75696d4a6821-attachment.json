@@ -1,0 +1,290 @@
+{
+  "test": "tests/test_grupo1_compras.py::test_EliminarItemdeCarritoKOKO",
+  "phase": "call",
+  "session_id": "1bb2e764ad48e3abc715860798964a03",
+  "browser_version": "158.0.8127.88",
+  "chromedriver_version": "158.0.8127.88 (0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e-refs/branch-heads/8127_36@{#32})",
+  "page_load_strategy": "eager",
+  "timeouts": {
+    "implicit": 0,
+    "pageLoad": 300000,
+    "script": 30000
+  },
+  "requested_viewport": [
+    1920,
+    1080
+  ],
+  "url": "https://shop.kokogenetics.com/en-us",
+  "browser_log": [
+    {
+      "level": "WARNING",
+      "message": "other - Failed parsing 'srcset' attribute value since it has an unknown descriptor.",
+      "source": "other",
+      "timestamp": 1797030877941
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Dropped srcset candidate \"Liquid\"",
+      "source": "other",
+      "timestamp": 1797030877941
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Failed parsing 'srcset' attribute value since it has an unknown descriptor.",
+      "source": "other",
+      "timestamp": 1797030877942
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Dropped srcset candidate \"Liquid\"",
+      "source": "other",
+      "timestamp": 1797030877942
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Failed parsing 'srcset' attribute value since it has an unknown descriptor.",
+      "source": "other",
+      "timestamp": 1797030877943
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Dropped srcset candidate \"Liquid\"",
+      "source": "other",
+      "timestamp": 1797030877943
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://shop.kokogenetics.com/cdn/shop/t/2/assets/slideshow.js?v=100003309440835740261756293245 0:1957 Uncaught TypeError: Cannot read properties of null (reading 'getAttribute')",
+      "source": "javascript",
+      "timestamp": 1797030878203
+    },
+    {
+      "level": "INFO",
+      "message": "https://cdn.shopify.com/extensions/01a236e0-0779-7a7f-b117-b493fe815dfe/bucks-currency-converter-34/assets/widgetLoader.js 14:10 \"Script loaded!\"",
+      "source": "console-api",
+      "timestamp": 1797030878680
+    },
+    {
+      "level": "SEVERE",
+      "message": "security - Framing 'https://shop.app/' violates the following Content Security Policy directive: \"frame-ancestors 'self' https://shop.app https://shop.com https://admin.shopify.com\". The request has been blocked.\n",
+      "source": "security",
+      "timestamp": 1797030878893
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.kokogenetics.com/web-pixels/strict/app/web-pixel-4511531395@228ed79df443c286104f92372ce1436f.js 0 [Reach Pixel] initialized [object Object]",
+      "source": "worker",
+      "timestamp": 1797030879189
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://shop.kokogenetics.com/ - Access to fetch at 'https://cdn.judge.me/reviews/reviews_for_carousel?reviews_selection=all&carousel_type=cards&star_rating=all&custom_tags=&tag_filter=&max_reviews=20&url=https%3A%2F%2Fshop.kokogenetics.com&shop_domain=f7v6xi-ai.myshopify.com&platform=shopify&primary_language=es&display_order=media_first&translation_locale=es' from origin 'https://shop.kokogenetics.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+      "source": "javascript",
+      "timestamp": 1797030879231
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://cdn.judge.me/reviews/reviews_for_carousel?reviews_selection=all&carousel_type=cards&star_rating=all&custom_tags=&tag_filter=&max_reviews=20&url=https%3A%2F%2Fshop.kokogenetics.com&shop_domain=f7v6xi-ai.myshopify.com&platform=shopify&primary_language=es&display_order=media_first&translation_locale=es - Failed to load resource: net::ERR_FAILED",
+      "source": "network",
+      "timestamp": 1797030879231
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.kokogenetics.com/web-pixels/strict/app/web-pixel-4511531395@228ed79df443c286104f92372ce1436f.js 0 [Reach Pixel] event → page_viewed [object Object]",
+      "source": "worker",
+      "timestamp": 1797030879404
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://shop.kokogenetics.com/ - Access to fetch at 'https://cdn.judge.me/reviews/reviews_for_carousel?reviews_selection=all&carousel_type=cards&star_rating=all&custom_tags=&tag_filter=&max_reviews=20&url=https%3A%2F%2Fshop.kokogenetics.com&shop_domain=f7v6xi-ai.myshopify.com&platform=shopify&primary_language=es&display_order=media_first&translation_locale=es' from origin 'https://shop.kokogenetics.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+      "source": "javascript",
+      "timestamp": 1797030879807
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://cdn.judge.me/reviews/reviews_for_carousel?reviews_selection=all&carousel_type=cards&star_rating=all&custom_tags=&tag_filter=&max_reviews=20&url=https%3A%2F%2Fshop.kokogenetics.com&shop_domain=f7v6xi-ai.myshopify.com&platform=shopify&primary_language=es&display_order=media_first&translation_locale=es - Failed to load resource: net::ERR_FAILED",
+      "source": "network",
+      "timestamp": 1797030879808
+    },
+    {
+      "level": "WARNING",
+      "message": "https://static-tracking.klaviyo.com/onsite/js/fender_analytics.7879768d3c0f7.js?cb=2 0:20688 \"Klaviyo tracking is disabled. To enable, set the cookie \\\"__kla_off\\\" to false.\" Object",
+      "source": "console-api",
+      "timestamp": 1797030879870
+    },
+    {
+      "level": "DEBUG",
+      "message": "https://bzrcdn.openai.com/sdk/oaiq.min.js 0:7447 \"[oaiq]\" \"event queued\" Object",
+      "source": "console-api",
+      "timestamp": 1797030879892
+    },
+    {
+      "level": "DEBUG",
+      "message": "https://bzrcdn.openai.com/sdk/oaiq.min.js 0:7447 \"[oaiq]\" \"event queued\" Object",
+      "source": "console-api",
+      "timestamp": 1797030879894
+    },
+    {
+      "level": "DEBUG",
+      "message": "https://bzrcdn.openai.com/sdk/oaiq.min.js 0:7447 \"[oaiq]\" \"SDK config telemetry queued\" Object",
+      "source": "console-api",
+      "timestamp": 1797030880023
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Failed parsing 'srcset' attribute value since it has an unknown descriptor.",
+      "source": "other",
+      "timestamp": 1797030880529
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Dropped srcset candidate \"Liquid\"",
+      "source": "other",
+      "timestamp": 1797030880529
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Failed parsing 'srcset' attribute value since it has an unknown descriptor.",
+      "source": "other",
+      "timestamp": 1797030880529
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Dropped srcset candidate \"Liquid\"",
+      "source": "other",
+      "timestamp": 1797030880529
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Failed parsing 'srcset' attribute value since it has an unknown descriptor.",
+      "source": "other",
+      "timestamp": 1797030880529
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Dropped srcset candidate \"Liquid\"",
+      "source": "other",
+      "timestamp": 1797030880529
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://shop.kokogenetics.com/cdn/shop/t/2/assets/slideshow.js?v=100003309440835740261756293245 0:1957 Uncaught TypeError: Cannot read properties of null (reading 'getAttribute')",
+      "source": "javascript",
+      "timestamp": 1797030880646
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.kokogenetics.com/web-pixels/strict/app/web-pixel-4511531395@228ed79df443c286104f92372ce1436f.js 0 [Reach Pixel] initialized [object Object]",
+      "source": "worker",
+      "timestamp": 1797030880647
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.kokogenetics.com/web-pixels/strict/app/web-pixel-4511531395@228ed79df443c286104f92372ce1436f.js 0 [Reach Pixel] event → page_viewed [object Object]",
+      "source": "worker",
+      "timestamp": 1797030880761
+    },
+    {
+      "level": "INFO",
+      "message": "https://cdn.shopify.com/extensions/01a236e0-0779-7a7f-b117-b493fe815dfe/bucks-currency-converter-34/assets/widgetLoader.js 14:10 \"Script loaded!\"",
+      "source": "console-api",
+      "timestamp": 1797030880769
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://shop.kokogenetics.com/en-us - Access to fetch at 'https://cdn.judge.me/reviews/reviews_for_carousel?reviews_selection=all&carousel_type=cards&star_rating=all&custom_tags=&tag_filter=&max_reviews=20&url=https%3A%2F%2Fshop.kokogenetics.com&shop_domain=f7v6xi-ai.myshopify.com&platform=shopify&primary_language=en&display_order=media_first&translation_locale=en' from origin 'https://shop.kokogenetics.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+      "source": "javascript",
+      "timestamp": 1797030880986
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://cdn.judge.me/reviews/reviews_for_carousel?reviews_selection=all&carousel_type=cards&star_rating=all&custom_tags=&tag_filter=&max_reviews=20&url=https%3A%2F%2Fshop.kokogenetics.com&shop_domain=f7v6xi-ai.myshopify.com&platform=shopify&primary_language=en&display_order=media_first&translation_locale=en - Failed to load resource: net::ERR_FAILED",
+      "source": "network",
+      "timestamp": 1797030880987
+    },
+    {
+      "level": "DEBUG",
+      "message": "https://bzrcdn.openai.com/sdk/oaiq.min.js 0:7447 \"[oaiq]\" \"event queued\" Object",
+      "source": "console-api",
+      "timestamp": 1797030881310
+    },
+    {
+      "level": "DEBUG",
+      "message": "https://bzrcdn.openai.com/sdk/oaiq.min.js 0:7447 \"[oaiq]\" \"SDK config telemetry queued\" Object",
+      "source": "console-api",
+      "timestamp": 1797030881318
+    },
+    {
+      "level": "WARNING",
+      "message": "https://static-tracking.klaviyo.com/onsite/js/fender_analytics.7879768d3c0f7.js?cb=2 0:20688 \"Klaviyo tracking is disabled. To enable, set the cookie \\\"__kla_off\\\" to false.\" Object",
+      "source": "console-api",
+      "timestamp": 1797030881358
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://shop.kokogenetics.com/en-us - Access to fetch at 'https://cdn.judge.me/reviews/reviews_for_carousel?reviews_selection=all&carousel_type=cards&star_rating=all&custom_tags=&tag_filter=&max_reviews=20&url=https%3A%2F%2Fshop.kokogenetics.com&shop_domain=f7v6xi-ai.myshopify.com&platform=shopify&primary_language=en&display_order=media_first&translation_locale=en' from origin 'https://shop.kokogenetics.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+      "source": "javascript",
+      "timestamp": 1797030881445
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://cdn.judge.me/reviews/reviews_for_carousel?reviews_selection=all&carousel_type=cards&star_rating=all&custom_tags=&tag_filter=&max_reviews=20&url=https%3A%2F%2Fshop.kokogenetics.com&shop_domain=f7v6xi-ai.myshopify.com&platform=shopify&primary_language=en&display_order=media_first&translation_locale=en - Failed to load resource: net::ERR_FAILED",
+      "source": "network",
+      "timestamp": 1797030881447
+    },
+    {
+      "level": "INFO",
+      "message": "https://cdn.shopify.com/proxy/af948f38a15e26080a70cf7ecad2d3c080bf782674eb83a28633ba9ba550e20d/d1639lhkj5l89m.cloudfront.net/js/storefront/uppromote.js?shop=f7v6xi-ai.myshopify.com&sp-cache-control=cHVibGljLCBtYXgtYWdlPTkwMA 0:13198 \"%c ► UpPromote Affiliate Marketing [Application] - Running...\" \"background-color: #092C4C; color: #fff; padding: 5px;\"",
+      "source": "console-api",
+      "timestamp": 1797030881471
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://shop.kokogenetics.com/en-us - Access to fetch at 'https://cdn.judge.me/reviews/reviews_for_carousel?reviews_selection=all&carousel_type=cards&star_rating=all&custom_tags=&tag_filter=&max_reviews=20&url=https%3A%2F%2Fshop.kokogenetics.com&shop_domain=f7v6xi-ai.myshopify.com&platform=shopify&primary_language=en&display_order=media_first&translation_locale=en' from origin 'https://shop.kokogenetics.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+      "source": "javascript",
+      "timestamp": 1797030882228
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://cdn.judge.me/reviews/reviews_for_carousel?reviews_selection=all&carousel_type=cards&star_rating=all&custom_tags=&tag_filter=&max_reviews=20&url=https%3A%2F%2Fshop.kokogenetics.com&shop_domain=f7v6xi-ai.myshopify.com&platform=shopify&primary_language=en&display_order=media_first&translation_locale=en - Failed to load resource: net::ERR_FAILED",
+      "source": "network",
+      "timestamp": 1797030882228
+    },
+    {
+      "level": "DEBUG",
+      "message": "https://bzrcdn.openai.com/sdk/oaiq.min.js 0:7447 \"[oaiq]\" \"queue flush started\" Object",
+      "source": "console-api",
+      "timestamp": 1797030882573
+    },
+    {
+      "level": "DEBUG",
+      "message": "https://bzrcdn.openai.com/sdk/oaiq.min.js 0:7447 \"[oaiq]\" \"queue flushed\" Object",
+      "source": "console-api",
+      "timestamp": 1797030883110
+    },
+    {
+      "level": "WARNING",
+      "message": "console-api 2:341 \"Timeout: No carousel cards loaded\"",
+      "source": "console-api",
+      "timestamp": 1797030883673
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.kokogenetics.com/en-us - Clear-Site-Data header on 'https://shop.kokogenetics.com/en-us/cart/add': Cleared data types: \"prefetchCache\", \"prerenderCache\".",
+      "source": "other",
+      "timestamp": 1797030883673
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.kokogenetics.com/web-pixels/strict/app/web-pixel-4511531395@228ed79df443c286104f92372ce1436f.js 0 [Reach Pixel] event → items_added [object Object]",
+      "source": "worker",
+      "timestamp": 1797030883673
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.kokogenetics.com/en-us - Clear-Site-Data header on 'https://shop.kokogenetics.com/en-us/cart/change': Cleared data types: \"prefetchCache\", \"prerenderCache\".",
+      "source": "other",
+      "timestamp": 1797030884454
+    }
+  ]
+}

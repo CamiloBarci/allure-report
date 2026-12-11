@@ -1,1 +1,1 @@
-{"total":1,"items":[{"uid":"a27059b678de94e643939933551838b4","name":"Smoke Tests - Post-Deploy DEV","statistic":{"failed":0,"broken":0,"skipped":0,"passed":25,"unknown":0,"total":25}}]}
+{"total":2,"items":[{"uid":"e387fa4bb326b54ea8c19c2822aba374","name":"tests","statistic":{"failed":43,"broken":1,"skipped":7,"passed":71,"unknown":0,"total":122}},{"uid":"a27059b678de94e643939933551838b4","name":"Smoke Tests - Post-Deploy DEV","statistic":{"failed":3,"broken":0,"skipped":0,"passed":22,"unknown":0,"total":25}}]}

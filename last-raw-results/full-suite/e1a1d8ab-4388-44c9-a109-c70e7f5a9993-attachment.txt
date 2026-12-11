@@ -1,0 +1,4 @@
+No llegó el mail dentro del tiempo
+[AVISO] Mail de activación demorado en mail.tm. Registro profesional confirmado por UI.
+Aviso activando cuenta TMG en DB [PROD]: connection to server at "34.140.92.144", port 5432 failed: timeout expired
+

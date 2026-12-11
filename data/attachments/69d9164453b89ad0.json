@@ -1,0 +1,38 @@
+{
+  "test": "tests/test_grupo5_resultados.py::test_resultados_vivabioma_recomendaciones",
+  "phase": "call",
+  "session_id": "46cf83eab18f35dc11748af1b63d60d6",
+  "browser_version": "158.0.8127.88",
+  "chromedriver_version": "158.0.8127.88 (0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e-refs/branch-heads/8127_36@{#32})",
+  "page_load_strategy": "eager",
+  "timeouts": {
+    "implicit": 0,
+    "pageLoad": 300000,
+    "script": 30000
+  },
+  "requested_viewport": [
+    1920,
+    1080
+  ],
+  "url": "https://app.vivabioma.com/login?lang=es",
+  "browser_log": [
+    {
+      "level": "DEBUG",
+      "message": "https://app.vivabioma.com/login?lang=es - [DOM] Input elements should have autocomplete attributes (suggested: \"current-password\"): (More info: https://goo.gl/9p2vKq) %o",
+      "source": "recommendation",
+      "timestamp": 1797030939686
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://core.vivabioma.com/api/v1/auth/login - Failed to load resource: the server responded with a status of 401 ()",
+      "source": "network",
+      "timestamp": 1797030941273
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://app.vivabioma.com/assets/LoginView-1032cf11.js 0:3279 AxiosError: Request failed with status code 401\n    at hh (https://app.vivabioma.com/assets/index-102f3bcf.js:45:10615)\n    at XMLHttpRequest.E (https://app.vivabioma.com/assets/index-102f3bcf.js:45:17023)",
+      "source": "console-api",
+      "timestamp": 1797030941273
+    }
+  ]
+}

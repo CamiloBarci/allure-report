@@ -1,0 +1,200 @@
+{
+  "test": "tests/test_grupo1_compras.py::test_de_mediosdepagotmg",
+  "phase": "call",
+  "session_id": "3af41f5594b6ba9f3c324743546d248e",
+  "browser_version": "158.0.8127.88",
+  "chromedriver_version": "158.0.8127.88 (0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e-refs/branch-heads/8127_36@{#32})",
+  "page_load_strategy": "eager",
+  "timeouts": {
+    "implicit": 0,
+    "pageLoad": 300000,
+    "script": 30000
+  },
+  "requested_viewport": [
+    1920,
+    1080
+  ],
+  "url": "https://shop.tellmegen.com/checkouts/cn/hWNKBBSd3s9hYlxJKA1xJTfe/en-us?_r=AQABibjt3F2umu20jQFfo7TABB52zxFTXLLtSfxNmZZWTkqVZwei&auto_redirect=false&edge_redirect=true&skip_shop_pay=true",
+  "browser_log": [
+    {
+      "level": "WARNING",
+      "message": "other - Failed parsing 'srcset' attribute value since it has an unknown descriptor.",
+      "source": "other",
+      "timestamp": 1797030974437
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Dropped srcset candidate \"Liquid\"",
+      "source": "other",
+      "timestamp": 1797030974437
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Failed parsing 'srcset' attribute value since it has an unknown descriptor.",
+      "source": "other",
+      "timestamp": 1797030974437
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Dropped srcset candidate \"Liquid\"",
+      "source": "other",
+      "timestamp": 1797030974437
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Failed parsing 'srcset' attribute value since it has an unknown descriptor.",
+      "source": "other",
+      "timestamp": 1797030974437
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Dropped srcset candidate \"Liquid\"",
+      "source": "other",
+      "timestamp": 1797030974438
+    },
+    {
+      "level": "INFO",
+      "message": "https://cdn.shopify.com/extensions/01a236e0-0779-7a7f-b117-b493fe815dfe/bucks-currency-converter-34/assets/widgetLoader.js 14:10 \"Script loaded!\"",
+      "source": "console-api",
+      "timestamp": 1797030975074
+    },
+    {
+      "level": "SEVERE",
+      "message": "security - Framing 'https://shop.app/' violates the following Content Security Policy directive: \"frame-ancestors 'self' https://shop.app https://shop.com https://admin.shopify.com\". The request has been blocked.\n",
+      "source": "security",
+      "timestamp": 1797030975254
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.tellmegen.com/web-pixels/strict/app/web-pixel-5113020756@228ed79df443c286104f92372ce1436f.js 0 [Reach Pixel] initialized [object Object]",
+      "source": "worker",
+      "timestamp": 1797030975630
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.tellmegen.com/web-pixels/strict/app/web-pixel-5113020756@228ed79df443c286104f92372ce1436f.js 0 [Reach Pixel] event → page_viewed [object Object]",
+      "source": "worker",
+      "timestamp": 1797030975654
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Failed parsing 'srcset' attribute value since it has an unknown descriptor.",
+      "source": "other",
+      "timestamp": 1797030976650
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Dropped srcset candidate \"Liquid\"",
+      "source": "other",
+      "timestamp": 1797030976650
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Failed parsing 'srcset' attribute value since it has an unknown descriptor.",
+      "source": "other",
+      "timestamp": 1797030976650
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Dropped srcset candidate \"Liquid\"",
+      "source": "other",
+      "timestamp": 1797030976650
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Failed parsing 'srcset' attribute value since it has an unknown descriptor.",
+      "source": "other",
+      "timestamp": 1797030976650
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Dropped srcset candidate \"Liquid\"",
+      "source": "other",
+      "timestamp": 1797030976650
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.tellmegen.com/web-pixels/strict/app/web-pixel-5113020756@228ed79df443c286104f92372ce1436f.js 0 [Reach Pixel] initialized [object Object]",
+      "source": "worker",
+      "timestamp": 1797030976822
+    },
+    {
+      "level": "INFO",
+      "message": "https://cdn.shopify.com/extensions/01a236e0-0779-7a7f-b117-b493fe815dfe/bucks-currency-converter-34/assets/widgetLoader.js 14:10 \"Script loaded!\"",
+      "source": "console-api",
+      "timestamp": 1797030976916
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.tellmegen.com/web-pixels/strict/app/web-pixel-5113020756@228ed79df443c286104f92372ce1436f.js 0 [Reach Pixel] event → page_viewed [object Object]",
+      "source": "worker",
+      "timestamp": 1797030976916
+    },
+    {
+      "level": "INFO",
+      "message": "https://cdn.shopify.com/proxy/d0f4a58b2c53ba41c0f3c58e3483550f56621e0728a365a710d8492bdd29fe11/d1639lhkj5l89m.cloudfront.net/js/storefront/uppromote.js?shop=1weuy0-0w.myshopify.com&sp-cache-control=cHVibGljLCBtYXgtYWdlPTkwMA 0:13198 \"%c ► UpPromote Affiliate Marketing [Application] - Running...\" \"background-color: #092C4C; color: #fff; padding: 5px;\"",
+      "source": "console-api",
+      "timestamp": 1797030977343
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.tellmegen.com/en-us - Clear-Site-Data header on 'https://shop.tellmegen.com/en-us/cart/add': Cleared data types: \"prefetchCache\", \"prerenderCache\".",
+      "source": "other",
+      "timestamp": 1797030979519
+    },
+    {
+      "level": "WARNING",
+      "message": "https://connect.facebook.net/en_US/fbevents.js 209:527 \"[Meta Pixel] - You are attempting to send a restricted event. The event was suppressed. Go to Events Manager to learn more.\"",
+      "source": "console-api",
+      "timestamp": 1797030979519
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.tellmegen.com/web-pixels/strict/app/web-pixel-5113020756@228ed79df443c286104f92372ce1436f.js 0 [Reach Pixel] event → items_added [object Object]",
+      "source": "worker",
+      "timestamp": 1797030979519
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://shop.tellmegen.com/private_access_tokens?id=7f8994e50c015467c506415690d02de1&checkout_type=c1 - Failed to load resource: the server responded with a status of 401 ()",
+      "source": "network",
+      "timestamp": 1797030982148
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.tellmegen.com/web-pixels/strict/app/web-pixel-5113020756@228ed79df443c286104f92372ce1436f.js 0 [Reach Pixel] initialized [object Object]",
+      "source": "worker",
+      "timestamp": 1797030982242
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.tellmegen.com/web-pixels/strict/app/web-pixel-5113020756@228ed79df443c286104f92372ce1436f.js 0 [Reach Pixel] event → page_viewed [object Object]",
+      "source": "worker",
+      "timestamp": 1797030982318
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.tellmegen.com/web-pixels/strict/app/web-pixel-5113020756@228ed79df443c286104f92372ce1436f.js 0 [Reach Pixel] event → checkout_started [object Object]",
+      "source": "worker",
+      "timestamp": 1797030982329
+    },
+    {
+      "level": "WARNING",
+      "message": "https://shop.tellmegen.com/cdn/shopifycloud/checkout-web/assets/c1/630ba094.CpW_fvQn.js 2:6781 \"[Meta Pixel] - Call to \\\"fbq('set', 'userData', Object);\\\" with parameter \\\"pixel_id\\\" has an invalid value of \\\"'3507031502705686'\\\"\"",
+      "source": "console-api",
+      "timestamp": 1797030982546
+    },
+    {
+      "level": "WARNING",
+      "message": "https://shop.tellmegen.com/cdn/shopifycloud/checkout-web/assets/c1/630ba094.CpW_fvQn.js 2:6781 \"[Meta Pixel] - You are attempting to send a restricted event. The event was suppressed. Go to Events Manager to learn more.\"",
+      "source": "console-api",
+      "timestamp": 1797030982558
+    },
+    {
+      "level": "WARNING",
+      "message": "https://shop.tellmegen.com/cdn/shopifycloud/checkout-web/assets/c1/630ba094.CpW_fvQn.js 0 An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing.",
+      "source": "security",
+      "timestamp": 1797030984499
+    }
+  ]
+}

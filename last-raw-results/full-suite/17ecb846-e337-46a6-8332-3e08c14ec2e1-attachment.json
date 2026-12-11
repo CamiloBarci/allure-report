@@ -1,0 +1,92 @@
+{
+  "test": "tests/test_grupo1_compras.py::test_de_mediosdepagovivabioma",
+  "phase": "call",
+  "session_id": "e153942ac146800981282742496d1cb4",
+  "browser_version": "158.0.8127.88",
+  "chromedriver_version": "158.0.8127.88 (0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e-refs/branch-heads/8127_36@{#32})",
+  "page_load_strategy": "eager",
+  "timeouts": {
+    "implicit": 0,
+    "pageLoad": 300000,
+    "script": 30000
+  },
+  "requested_viewport": [
+    1920,
+    1080
+  ],
+  "url": "https://shop.vivabioma.com/checkouts/cn/hWNKBBbLxeW75mFU4XPIZ4aI/en-us?_r=AQABzezcqQCCNeGSU0OiJ8mdKPDPTTPVCN64PwxaRnHgZRq8KXgi&auto_redirect=false&edge_redirect=true&rctx=AgABSWpVS0ltVmZOVE14WkdZek1tWmxOVEpsTmpnMk1HSTFaalE1TnpneU5qQTFaVEk1WlRZU0IyTnZiblJ5YjJ3YUJnaVdpZkxZQmd1PmhOaV2YVKyYJBfLWKC9&skip_shop_pay=true",
+  "browser_log": [
+    {
+      "level": "SEVERE",
+      "message": "security - Framing 'https://shop.app/' violates the following Content Security Policy directive: \"frame-ancestors 'self' https://shop.app https://shop.com https://admin.shopify.com\". The request has been blocked.\n",
+      "source": "security",
+      "timestamp": 1797031060118
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.vivabioma.com/web-pixels/strict/app/web-pixel-5549228362@228ed79df443c286104f92372ce1436f.js 0 [Reach Pixel] initialized [object Object]",
+      "source": "worker",
+      "timestamp": 1797031060312
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.vivabioma.com/web-pixels/strict/app/web-pixel-5549228362@228ed79df443c286104f92372ce1436f.js 0 [Reach Pixel] event → page_viewed [object Object]",
+      "source": "worker",
+      "timestamp": 1797031060352
+    },
+    {
+      "level": "INFO",
+      "message": "https://cdn.shopify.com/proxy/cdb538f0cb3e53472214efe7d453908d00597003a6b0fee6aec97095ce58865a/d1639lhkj5l89m.cloudfront.net/js/storefront/uppromote.js?shop=vs7ivz-rx.myshopify.com&sp-cache-control=cHVibGljLCBtYXgtYWdlPTkwMA 0:13198 \"%c ► UpPromote Affiliate Marketing [Application] - Running...\" \"background-color: #092C4C; color: #fff; padding: 5px;\"",
+      "source": "console-api",
+      "timestamp": 1797031060938
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.vivabioma.com/en-us - Clear-Site-Data header on 'https://shop.vivabioma.com/en-us/cart/add': Cleared data types: \"prefetchCache\", \"prerenderCache\".",
+      "source": "other",
+      "timestamp": 1797031063275
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.vivabioma.com/web-pixels/strict/app/web-pixel-5549228362@228ed79df443c286104f92372ce1436f.js 0 [Reach Pixel] event → items_added [object Object]",
+      "source": "worker",
+      "timestamp": 1797031063275
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://shop.vivabioma.com/private_access_tokens?id=ad5fa8caf09e1fd2341210c63df2bb47&checkout_type=c1 - Failed to load resource: the server responded with a status of 401 ()",
+      "source": "network",
+      "timestamp": 1797031065825
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.vivabioma.com/web-pixels/strict/app/web-pixel-5549228362@228ed79df443c286104f92372ce1436f.js 0 [Reach Pixel] initialized [object Object]",
+      "source": "worker",
+      "timestamp": 1797031065825
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.vivabioma.com/web-pixels/strict/app/web-pixel-5549228362@228ed79df443c286104f92372ce1436f.js 0 [Reach Pixel] event → page_viewed [object Object]",
+      "source": "worker",
+      "timestamp": 1797031065827
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.vivabioma.com/web-pixels/strict/app/web-pixel-5549228362@228ed79df443c286104f92372ce1436f.js 0 [Reach Pixel] event → checkout_started [object Object]",
+      "source": "worker",
+      "timestamp": 1797031065839
+    },
+    {
+      "level": "WARNING",
+      "message": "https://shop.vivabioma.com/cdn/shopifycloud/checkout-web/assets/c1/630ba094.CpW_fvQn.js 2:6781 \"[Meta Pixel] - Call to \\\"fbq('set', 'userData', Object);\\\" with parameter \\\"pixel_id\\\" has an invalid value of \\\"'1381235970473159'\\\"\"",
+      "source": "console-api",
+      "timestamp": 1797031066118
+    },
+    {
+      "level": "WARNING",
+      "message": "https://shop.vivabioma.com/cdn/shopifycloud/checkout-web/assets/c1/630ba094.CpW_fvQn.js 0 An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing.",
+      "source": "security",
+      "timestamp": 1797031067386
+    }
+  ]
+}

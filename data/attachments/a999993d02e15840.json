@@ -1,0 +1,62 @@
+{
+  "test": "tests/test_grupo1_compras.py::test_EliminarItemdeCarritoVivabioma",
+  "phase": "call",
+  "session_id": "d0c32781ff7f96e2ded0d1fd5612e8ec",
+  "browser_version": "158.0.8127.88",
+  "chromedriver_version": "158.0.8127.88 (0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e-refs/branch-heads/8127_36@{#32})",
+  "page_load_strategy": "eager",
+  "timeouts": {
+    "implicit": 0,
+    "pageLoad": 300000,
+    "script": 30000
+  },
+  "requested_viewport": [
+    1920,
+    1080
+  ],
+  "url": "https://shop.vivabioma.com/en-us",
+  "browser_log": [
+    {
+      "level": "SEVERE",
+      "message": "security - Framing 'https://shop.app/' violates the following Content Security Policy directive: \"frame-ancestors 'self' https://shop.app https://shop.com https://admin.shopify.com\". The request has been blocked.\n",
+      "source": "security",
+      "timestamp": 1797030888206
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.vivabioma.com/web-pixels/strict/app/web-pixel-5549228362@228ed79df443c286104f92372ce1436f.js 0 [Reach Pixel] initialized [object Object]",
+      "source": "worker",
+      "timestamp": 1797030888281
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.vivabioma.com/web-pixels/strict/app/web-pixel-5549228362@228ed79df443c286104f92372ce1436f.js 0 [Reach Pixel] event → page_viewed [object Object]",
+      "source": "worker",
+      "timestamp": 1797030888340
+    },
+    {
+      "level": "INFO",
+      "message": "https://cdn.shopify.com/proxy/cdb538f0cb3e53472214efe7d453908d00597003a6b0fee6aec97095ce58865a/d1639lhkj5l89m.cloudfront.net/js/storefront/uppromote.js?shop=vs7ivz-rx.myshopify.com&sp-cache-control=cHVibGljLCBtYXgtYWdlPTkwMA 0:13198 \"%c ► UpPromote Affiliate Marketing [Application] - Running...\" \"background-color: #092C4C; color: #fff; padding: 5px;\"",
+      "source": "console-api",
+      "timestamp": 1797030888977
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.vivabioma.com/en-us - Clear-Site-Data header on 'https://shop.vivabioma.com/en-us/cart/add': Cleared data types: \"prefetchCache\", \"prerenderCache\".",
+      "source": "other",
+      "timestamp": 1797030891332
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.vivabioma.com/web-pixels/strict/app/web-pixel-5549228362@228ed79df443c286104f92372ce1436f.js 0 [Reach Pixel] event → items_added [object Object]",
+      "source": "worker",
+      "timestamp": 1797030891332
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.vivabioma.com/en-us - Clear-Site-Data header on 'https://shop.vivabioma.com/en-us/cart/change': Cleared data types: \"prefetchCache\", \"prerenderCache\".",
+      "source": "other",
+      "timestamp": 1797030892081
+    }
+  ]
+}
