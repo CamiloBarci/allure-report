@@ -1,0 +1,5 @@
+[
+  {"name": "Rechazadas por Helia (Hallazgos en DEV)", "matchedStatuses": ["failed"], "messageRegex": ".*\[HELIA-FAIL\].*"},
+  {"name": "Bloqueo de Entorno o Timeout (Helia Runner)", "matchedStatuses": ["broken"], "messageRegex": ".*\[HELIA-(?:ENV|MANUAL)\].*"},
+  {"name": "Revisión Manual Requerida (Alcance PROD / Offline)", "matchedStatuses": ["skipped"], "messageRegex": ".*\[HELIA-MANUAL\].*"}
+]

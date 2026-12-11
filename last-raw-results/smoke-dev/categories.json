@@ -1,6 +1,6 @@
 [
   {"name": "Rechazadas por Helia (Hallazgos en DEV)", "matchedStatuses": ["failed"], "messageRegex": ".*\[HELIA-FAIL\].*"},
-  {"name": "Revisión Manual Requerida (Helia)", "matchedStatuses": ["broken"], "messageRegex": ".*\[HELIA-MANUAL\].*"},
+  {"name": "Bloqueo de Entorno o Timeout (Helia Runner)", "matchedStatuses": ["broken"], "messageRegex": ".*\[HELIA-(?:ENV|MANUAL)\].*"},
   {"name": "Errores de Asserts", "matchedStatuses": ["failed"], "messageRegex": ".*AssertionError.*"},
   {"name": "Timeouts", "matchedStatuses": ["failed", "broken"], "messageRegex": ".*TimeoutException.*"},
   {"name": "Otros errores", "matchedStatuses": ["broken"]}
