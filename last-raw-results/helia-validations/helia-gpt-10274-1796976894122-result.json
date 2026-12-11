@@ -1,0 +1,180 @@
+{
+  "uuid": "504c3447-2ac3-4278-b536-7863127f2dfd",
+  "historyId": "76f46f698c4c1d3397a3cb753c55cb84",
+  "testCaseId": "76f46f698c4c1d3397a3cb753c55cb84",
+  "fullName": "helia.post_deploy.GPT-10274",
+  "name": "[GPT-10274] Subir resultado de sexo incongruente MYT-1814 [CLONED][NO REPLY HERE]",
+  "status": "broken",
+  "stage": "finished",
+  "descriptionHtml": "<div><p><b>Dictamen Helia (MANUAL):</b> GPT-10274 es una tarea operativa de subida bioinformática en PROD para el kit real TWAEDCCK3843 (lote MYT-1814) tras corrección de sexo incongruente en Admin, sin PRs ni diffs de código en develop. Al no existir exposición verificable de datos reales de PROD en DEV (y estar PostgreSQL DEV bloqueado por firewall), se dictamina MANUAL para la muestra afectada y se confirma ausencia de regresiones en Portal V2 DEV (Desktop y Mobile).</p><ul><li><b>Ticket Jira:</b> <a href=\"https://tellmegen.atlassian.net/browse/GPT-10274\" target=\"_blank\">GPT-10274</a> (Estado final: <code>Sin cambio (estado actual: PROD)</code>)</li><li><b>Plataforma:</b> TMG · <b>Fecha:</b> 2026-12-11 08:14 UTC</li><li><b>Cuenta utilizada:</b> <code>jravazenghi@yopmail.com</code> · <b>Kit / Barcode:</b> <code>TWAEDCCB3967 (Sanity DEV) / TWAEDCCK3843 (Muestra objetivo en PROD)</code></li><li><b>Pull Requests auditadas:</b> Sin PRs asociadas (fingerprint: <code>d781e8d586</code>)</li><li><b>Smoke Post-Deploy DEV:</b> 25/25 OK</li><li><b>Modelo & Consumo IA:</b> <code>google/gemini-4-carbon</code> · 17 pasos · Input: 62,958 · Cache: 321,515 · Output: 2,954 · Coste: <b>$0.4586 USD</b></li></ul></div>",
+  "start": 1796976720908,
+  "stop": 1796976894122,
+  "steps": [
+    {
+      "name": "[CA-1] [Inferido] El sexo asignado al perfil del kit TWAEDCCK3843 (cuenta STANDARD) debe coincidir en Administración con el sexo confirmado para desbloquear la incongruencia del lote MYT-1814.",
+      "status": "skipped",
+      "stage": "finished",
+      "start": 1796976720908,
+      "stop": 1796976721408,
+      "steps": [
+        {
+          "name": "Evidencia observada: Cambio operativo de datos aplicado directamente en el Admin de PROD sobre un cliente real, sin PR en develop. En DEV, devadmin.tellmegen.com no es accesible fuera de red interna y PostgreSQL DEV devolvió UNREACHABLE_FIREWALL.",
+          "status": "skipped",
+          "stage": "finished",
+          "start": 1796976721008,
+          "stop": 1796976721358
+        }
+      ]
+    },
+    {
+      "name": "[CA-2] [Inferido] Los resultados genéticos del lote MYT-1814 para el barcode TWAEDCCK3843 deben subirse y quedar activos para el usuario final sin bloqueo por incongruencia de sexo.",
+      "status": "skipped",
+      "stage": "finished",
+      "start": 1796976721408,
+      "stop": 1796976721908,
+      "steps": [
+        {
+          "name": "Evidencia observada: Operación ejecutada en el pipeline bioinformático de PROD sobre PII/muestra real (TWAEDCCK3843), no replicada ni accesible desde cuentas de prueba en DEV (/api/v1/survey/allsurveys/TWAEDCCK3843 devuelve HTTP 401 por aislamiento de autorización). Requiere confirmación en backoffice/pipeline de PROD.",
+          "status": "skipped",
+          "stage": "finished",
+          "start": 1796976721508,
+          "stop": 1796976721858
+        }
+      ]
+    },
+    {
+      "name": "[CA-3] [Inferido] No regresión en DEV en la carga de perfil, atributo sex y renderizado de resultados dependientes del sexo biológico en Portal V2 (Desktop 1440x900 y Mobile 390x844).",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1796976721908,
+      "stop": 1796976722408,
+      "steps": [
+        {
+          "name": "Evidencia observada: Validado en https://dev-app.tellmegen.com y /results/ancestry con jravazenghi@yopmail.com (kit TWAEDCCB3967, role STANDARD, sex: female, maternalResults: true, paternalResults: false). Respuestas HTTP 200 en /api/v1/users/loginAccount/2_0, /api/v1/accounts/145243, /api/v1/haplogroup-data/TWAEDCCB3967 y /api/v1/neandertal/TWAEDCCB3967, sin desbordamiento horizontal en móvil (scrollWidth 390px).",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1796976722008,
+          "stop": 1796976722358
+        }
+      ]
+    },
+    {
+      "name": "Consola JS & Red HTTP: 0 errores JS en consola durante el flujo natural de login, dashboard y /results/ancestry. Todas las peticiones de negocio a dev-core.tellmegen.com respondieron HTTP 200 (el único HTTP 401 correspondió a la sonda controlada de aislamiento sobre TWAEDCCK3843).",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1796976722408,
+      "stop": 1796976722708
+    },
+    {
+      "name": "Base de Datos DEV (Read-Only): UNREACHABLE_FIREWALL al consultar PostgreSQL DEV (timeout en 35.240.84.124:5432); se continuó validación íntegra por UI y API conforme al protocolo.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1796976722708,
+      "stop": 1796976723008
+    },
+    {
+      "name": "Hallazgos Técnicos (1)",
+      "status": "broken",
+      "stage": "finished",
+      "start": 1796976723008,
+      "stop": 1796976723408,
+      "steps": [
+        {
+          "name": "Observación menor no relacionada con GPT-10274 en https://dev-app.tellmegen.com/: en el footer aparece la clave i18n sin traducir 'private.common.ancestry' en el enlace hacia ancestry-dna-test.",
+          "status": "broken",
+          "stage": "finished",
+          "start": 1796976723058,
+          "stop": 1796976723358
+        }
+      ]
+    }
+  ],
+  "attachments": [
+    {
+      "name": "Captura DEV #1: helia_01_desktop.png",
+      "source": "helia-gpt-10274-1796976894122-01-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "Captura DEV #2: helia_02_mobile.png",
+      "source": "helia-gpt-10274-1796976894122-02-attachment.png",
+      "type": "image/png"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Ticket",
+      "value": "GPT-10274"
+    },
+    {
+      "name": "Plataforma",
+      "value": "TMG"
+    },
+    {
+      "name": "Cuenta",
+      "value": "jravazenghi@yopmail.com"
+    },
+    {
+      "name": "Kit / Barcode",
+      "value": "TWAEDCCB3967 (Sanity DEV) / TWAEDCCK3843 (Muestra objetivo en PROD)"
+    },
+    {
+      "name": "Estado Jira",
+      "value": "Sin cambio (estado actual: PROD)"
+    },
+    {
+      "name": "Validado (UTC)",
+      "value": "2026-12-11 08:14 UTC"
+    }
+  ],
+  "labels": [
+    {
+      "name": "parentSuite",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "suite",
+      "value": "1. TellmeGen (DEV)"
+    },
+    {
+      "name": "epic",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "feature",
+      "value": "1. TellmeGen (DEV)"
+    },
+    {
+      "name": "story",
+      "value": "GPT-10274: Subir resultado de sexo incongruente MYT-1814 [CLONED][NO REPLY HERE]"
+    },
+    {
+      "name": "severity",
+      "value": "critical"
+    },
+    {
+      "name": "tag",
+      "value": "helia-manual"
+    },
+    {
+      "name": "tag",
+      "value": "TMG"
+    }
+  ],
+  "links": [
+    {
+      "name": "Jira · GPT-10274",
+      "url": "https://tellmegen.atlassian.net/browse/GPT-10274",
+      "type": "issue"
+    },
+    {
+      "name": "Ejecución GitHub Actions",
+      "url": "https://github.com/genelink-group/qa/actions/runs/48742070039",
+      "type": "tms"
+    }
+  ],
+  "statusDetails": {
+    "message": "[HELIA-MANUAL] GPT-10274 es una tarea operativa de subida bioinformática en PROD para el kit real TWAEDCCK3843 (lote MYT-1814) tras corrección de sexo incongruente en Admin, sin PRs ni diffs de código en develop. Al no existir exposición verificable de datos reales de PROD en DEV (y estar PostgreSQL DEV bloqueado por firewall), se dictamina MANUAL para la muestra afectada y se confirma ausencia de regresiones en Portal V2 DEV (Desktop y Mobile).",
+    "trace": "Observación menor no relacionada con GPT-10274 en https://dev-app.tellmegen.com/: en el footer aparece la clave i18n sin traducir 'private.common.ancestry' en el enlace hacia ancestry-dna-test."
+  }
+}
