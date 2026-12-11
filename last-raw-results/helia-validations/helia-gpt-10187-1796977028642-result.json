@@ -1,0 +1,162 @@
+{
+  "uuid": "8a7b09a0-b250-406b-86ad-8cbadbc2631b",
+  "historyId": "38e99d053038c2c98cb050e089ec5ed3",
+  "testCaseId": "38e99d053038c2c98cb050e089ec5ed3",
+  "fullName": "helia.post_deploy.GPT-10187",
+  "name": "[GPT-10187] [KOKO PROD & TMG PROD] [CrÃ­tico / Seguridad Account Takeover] El endpoint pÃºblico POST /api/v1/public/validate-change-email confirma el cambio de correo recibiendo solo accountUserId sin token criptogrÃ¡fico",
+  "status": "broken",
+  "stage": "finished",
+  "descriptionHtml": "<div><p><b>Dictamen Helia (MANUAL):</b> Helia no pudo completar la validación automática tras los reintentos configurados y deriva el ticket a revisión manual de QA.</p><ul><li><b>Ticket Jira:</b> <a href=\"https://tellmegen.atlassian.net/browse/GPT-10187\" target=\"_blank\">GPT-10187</a> (Estado final: <code>Sin cambio (Ready to Test)</code>)</li><li><b>Plataforma:</b> TKV · <b>Fecha:</b> 2026-12-11 08:17 UTC</li><li><b>Cuenta utilizada:</b> <code>N/A</code> · <b>Kit / Barcode:</b> <code>N/A</code></li><li><b>Pull Requests auditadas:</b> <a href=\"https://github.com/genelink-group/kokogenetics-app-core/pull/42\" target=\"_blank\">kokogenetics-app-core#42</a>, <a href=\"https://github.com/genelink-group/tellmegen-app-ui-v1/pull/32\" target=\"_blank\">tellmegen-app-ui-v1#32</a>, <a href=\"https://github.com/genelink-group/tellmegen-professionals/pull/17\" target=\"_blank\">tellmegen-professionals#17</a>, <a href=\"https://github.com/genelink-group/tellmegen-app-ui/pull/59\" target=\"_blank\">tellmegen-app-ui#59</a>, <a href=\"https://github.com/genelink-group/tellmegen-app-core/pull/132\" target=\"_blank\">tellmegen-app-core#132</a>, <a href=\"https://github.com/genelink-group/kokogenetics-app-ui/pull/21\" target=\"_blank\">kokogenetics-app-ui#21</a> (fingerprint: <code>693b881b50</code>)</li><li><b>Smoke Post-Deploy DEV:</b> 25/25 OK</li><li><b>Modelo & Consumo IA:</b> <code>google/gemini-4-carbon</code> · 36 pasos · Input: 231,368 · Cache: 1,765,660 · Output: 6,527 · Coste: <b>$1.6978 USD</b></li></ul></div>",
+  "start": 1796976053922,
+  "stop": 1796977028642,
+  "steps": [
+    {
+      "name": "Consola JS & Red HTTP: Ejecución interrumpida por límite de tiempo o proveedor LLM.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1796976053922,
+      "stop": 1796976054222
+    },
+    {
+      "name": "Base de Datos DEV (Read-Only): No completada.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1796976054222,
+      "stop": 1796976054522
+    },
+    {
+      "name": "Hallazgos Técnicos (1)",
+      "status": "broken",
+      "stage": "finished",
+      "start": 1796976054522,
+      "stop": 1796976054922,
+      "steps": [
+        {
+          "name": "Diagnóstico interno del runner: Timeout excedido (480s) durante la navegación E2E.",
+          "status": "broken",
+          "stage": "finished",
+          "start": 1796976054572,
+          "stop": 1796976054872
+        }
+      ]
+    }
+  ],
+  "attachments": [
+    {
+      "name": "Captura DEV #1: helia_01_desktop.png",
+      "source": "helia-gpt-10187-1796977028642-01-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "Captura DEV #2: helia_02_tmg_v2_desktop.png",
+      "source": "helia-gpt-10187-1796977028642-02-attachment.png",
+      "type": "image/png"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Ticket",
+      "value": "GPT-10187"
+    },
+    {
+      "name": "Plataforma",
+      "value": "TKV"
+    },
+    {
+      "name": "Cuenta",
+      "value": "N/A"
+    },
+    {
+      "name": "Kit / Barcode",
+      "value": "N/A"
+    },
+    {
+      "name": "Estado Jira",
+      "value": "Sin cambio (Ready to Test)"
+    },
+    {
+      "name": "Validado (UTC)",
+      "value": "2026-12-11 08:17 UTC"
+    }
+  ],
+  "labels": [
+    {
+      "name": "parentSuite",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "suite",
+      "value": "4. Multi-Plataforma / TKV (DEV)"
+    },
+    {
+      "name": "epic",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "feature",
+      "value": "4. Multi-Plataforma / TKV (DEV)"
+    },
+    {
+      "name": "story",
+      "value": "GPT-10187: [KOKO PROD & TMG PROD] [CrÃ­tico / Seguridad Account Takeover] El endpoint pÃºblico POST /api/v"
+    },
+    {
+      "name": "severity",
+      "value": "critical"
+    },
+    {
+      "name": "tag",
+      "value": "helia-manual"
+    },
+    {
+      "name": "tag",
+      "value": "TKV"
+    }
+  ],
+  "links": [
+    {
+      "name": "Jira · GPT-10187",
+      "url": "https://tellmegen.atlassian.net/browse/GPT-10187",
+      "type": "issue"
+    },
+    {
+      "name": "PR · kokogenetics-app-core#42 [MERGED]",
+      "url": "https://github.com/genelink-group/kokogenetics-app-core/pull/42",
+      "type": "link"
+    },
+    {
+      "name": "PR · tellmegen-app-ui-v1#32 [MERGED]",
+      "url": "https://github.com/genelink-group/tellmegen-app-ui-v1/pull/32",
+      "type": "link"
+    },
+    {
+      "name": "PR · tellmegen-professionals#17 [MERGED]",
+      "url": "https://github.com/genelink-group/tellmegen-professionals/pull/17",
+      "type": "link"
+    },
+    {
+      "name": "PR · tellmegen-app-ui#59 [MERGED]",
+      "url": "https://github.com/genelink-group/tellmegen-app-ui/pull/59",
+      "type": "link"
+    },
+    {
+      "name": "PR · tellmegen-app-core#132 [MERGED]",
+      "url": "https://github.com/genelink-group/tellmegen-app-core/pull/132",
+      "type": "link"
+    },
+    {
+      "name": "PR · kokogenetics-app-ui#21 [MERGED]",
+      "url": "https://github.com/genelink-group/kokogenetics-app-ui/pull/21",
+      "type": "link"
+    },
+    {
+      "name": "Ejecución GitHub Actions",
+      "url": "https://github.com/genelink-group/qa/actions/runs/48740438300",
+      "type": "tms"
+    }
+  ],
+  "statusDetails": {
+    "message": "[HELIA-MANUAL] Helia no pudo completar la validación automática tras los reintentos configurados y deriva el ticket a revisión manual de QA.",
+    "trace": "Diagnóstico interno del runner: Timeout excedido (480s) durante la navegación E2E."
+  }
+}
