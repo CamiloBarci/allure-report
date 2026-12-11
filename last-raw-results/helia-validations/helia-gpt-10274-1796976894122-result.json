@@ -4,7 +4,7 @@
   "testCaseId": "76f46f698c4c1d3397a3cb753c55cb84",
   "fullName": "helia.post_deploy.GPT-10274",
   "name": "[GPT-10274] Subir resultado de sexo incongruente MYT-1814 [CLONED][NO REPLY HERE]",
-  "status": "broken",
+  "status": "skipped",
   "stage": "finished",
   "descriptionHtml": "<div><p><b>Dictamen Helia (MANUAL):</b> GPT-10274 es una tarea operativa de subida bioinformática en PROD para el kit real TWAEDCCK3843 (lote MYT-1814) tras corrección de sexo incongruente en Admin, sin PRs ni diffs de código en develop. Al no existir exposición verificable de datos reales de PROD en DEV (y estar PostgreSQL DEV bloqueado por firewall), se dictamina MANUAL para la muestra afectada y se confirma ausencia de regresiones en Portal V2 DEV (Desktop y Mobile).</p><ul><li><b>Ticket Jira:</b> <a href=\"https://tellmegen.atlassian.net/browse/GPT-10274\" target=\"_blank\">GPT-10274</a> (Estado final: <code>Sin cambio (estado actual: PROD)</code>)</li><li><b>Plataforma:</b> TMG · <b>Fecha:</b> 2026-12-11 08:14 UTC</li><li><b>Cuenta utilizada:</b> <code>jravazenghi@yopmail.com</code> · <b>Kit / Barcode:</b> <code>TWAEDCCB3967 (Sanity DEV) / TWAEDCCK3843 (Muestra objetivo en PROD)</code></li><li><b>Pull Requests auditadas:</b> Sin PRs asociadas (fingerprint: <code>d781e8d586</code>)</li><li><b>Smoke Post-Deploy DEV:</b> 25/25 OK</li><li><b>Modelo & Consumo IA:</b> <code>google/gemini-4-carbon</code> · 17 pasos · Input: 62,958 · Cache: 321,515 · Output: 2,954 · Coste: <b>$0.4586 USD</b></li></ul></div>",
   "start": 1796976720908,
@@ -74,14 +74,14 @@
     },
     {
       "name": "Hallazgos Técnicos (1)",
-      "status": "broken",
+      "status": "skipped",
       "stage": "finished",
       "start": 1796976723008,
       "stop": 1796976723408,
       "steps": [
         {
           "name": "Observación menor no relacionada con GPT-10274 en https://dev-app.tellmegen.com/: en el footer aparece la clave i18n sin traducir 'private.common.ancestry' en el enlace hacia ancestry-dna-test.",
-          "status": "broken",
+          "status": "skipped",
           "stage": "finished",
           "start": 1796976723058,
           "stop": 1796976723358
