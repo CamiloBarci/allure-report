@@ -1,0 +1,185 @@
+{
+  "uuid": "bc189ca7-c823-4be8-9fcd-1bfde2566b3b",
+  "historyId": "3f0bb3a933f48c15eff2a363187bce8d",
+  "testCaseId": "3f0bb3a933f48c15eff2a363187bce8d",
+  "fullName": "helia.post_deploy.GPT-10121",
+  "name": "[GPT-10121] Koko - MigraciÃ³n de clientes, productos y descuentos de Prestashop a Shopify Profesionales/distribuidores",
+  "status": "skipped",
+  "stage": "finished",
+  "descriptionHtml": "<div><p><b>Dictamen Helia (MANUAL):</b> Se verificaron con éxito en vivo en pcyhrf-p6.myshopify.com y dev-core.kokogenetics.com todos los fixes post-rechazo accesibles sin OTP: Checkout activo con plan Grow y pasarelas habilitadas (HTTP 200 sin error de trial expirado), catálogo con Upgrade unificado TG0013 (49,99 €), redirecciones 301 (/es/contacto, /products/advanced-upgrade-koko-gatos), bloqueo SEO en Koko y TMG, 17 idiomas, vídeos .mp4 localizados, 0 TypeError en consola JS y App Proxy HMAC/OAuth/Anti-IDOR operativo. Se clasifica como MANUAL únicamente porque Yopmail bloquea con CAPTCHA la IP del runner CI al leer el OTP de 6 dígitos para verificar en sesión autenticada el escalado MXN en UI y el invoice_url del Draft Order.</p><ul><li><b>Ticket Jira:</b> <a href=\"https://tellmegen.atlassian.net/browse/GPT-10121\" target=\"_blank\">GPT-10121</a> (Estado final: <code>Sin cambio (Ready to Test)</code>)</li><li><b>Plataforma:</b> KOKO · <b>Fecha:</b> 2026-12-11 12:12 UTC</li><li><b>Cuenta utilizada:</b> <code>koko-dist-qa-reglas@yopmail.com</code> · <b>Kit / Barcode:</b> <code>TG6296, TG6265, TG6500, TG6494, TG0013</code></li><li><b>Pull Requests auditadas:</b> <a href=\"https://github.com/genelink-group/kokogenetics-app-core/pull/41\" target=\"_blank\">kokogenetics-app-core#41</a>, <a href=\"https://github.com/genelink-group/kokogenetics-app-core/pull/43\" target=\"_blank\">kokogenetics-app-core#43</a> (fingerprint: <code>7e4dc3a93f</code>)</li><li><b>Smoke Post-Deploy DEV:</b> 25/25 OK</li><li><b>Modelo & Consumo IA:</b> <code>google/gemini-4-carbon</code> · 22 pasos · Input: 143,276 · Cache: 951,759 · Output: 7,288 · Coste: <b>$1.1709 USD</b></li></ul></div>",
+  "start": 1796990755571,
+  "stop": 1796991138238,
+  "steps": [
+    {
+      "name": "[CA-1] Configuración de la Nueva Tienda en Shopify (Plan activo, Checkout operativo, bloqueo SEO, idiomas, vídeos y redirecciones 301)",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1796990755571,
+      "stop": 1796990756071,
+      "steps": [
+        {
+          "name": "Evidencia observada: Checkout real (/checkouts/cn/...) responde HTTP 200 con pasarelas Tarjeta de crédito, PayPal, Klarna y Apple Pay sin error de trial expirado. /robots.txt devuelve 'Disallow: /' en pcyhrf-p6.myshopify.com y shop-distributor.tellmegen.com; meta robots 'noindex, nofollow' presente. 17 idiomas activos, vídeos .mp4 localizados en /, /en/ y /fr/, banner -5% oculto, 0 errores JS en Home y redirecciones 301 (/es, /es/contacto, /contacto, /en/order, /es/pedido) respondiendo 200 OK.",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1796990755671,
+          "stop": 1796990756021
+        }
+      ]
+    },
+    {
+      "name": "[CA-2] Migración de Clientes y acceso mediante Shopify Customer Accounts (OTP)",
+      "status": "skipped",
+      "stage": "finished",
+      "start": 1796990756071,
+      "stop": 1796990756571,
+      "steps": [
+        {
+          "name": "Evidencia observada: El login en /account redirige a shopify.com/authentication/105613885808/login y acepta koko-dist-qa-reglas@yopmail.com pasando a la pantalla de código OTP (/code), pero Yopmail bloquea la IP datacenter del runner CI con 'Complete the CAPTCHA to continue.', impidiendo extraer el OTP automáticamente y auditar el histórico en Admin.",
+          "status": "skipped",
+          "stage": "finished",
+          "start": 1796990756171,
+          "stop": 1796990756521
+        }
+      ]
+    },
+    {
+      "name": "[CA-3] Migración de Productos, variantes, SKUs y colecciones (incluyendo unificación de Upgrade)",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1796990756571,
+      "stop": 1796990757071,
+      "steps": [
+        {
+          "name": "Evidencia observada: Verificados vía /products.json y colecciones: 5 productos publicados sin imágenes navideñas — Perros Starter (TG6296, 94.99 €), Perros Advanced (TG6265, 144.99 €), Gatos Starter (TG6500, 94.99 €), Gatos Advanced (TG6494, 144.99 €) y Advanced Upgrade - Koko unificado (SKU TG0013, 49.99 €) listado en Perros y Gatos con redirect 301 desde /products/advanced-upgrade-koko-gatos -> /products/advanced-upgrade-koko (200 OK).",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1796990756671,
+          "stop": 1796990757021
+        }
+      ]
+    },
+    {
+      "name": "[CA-4] Migración de Descuentos por Cliente, App Proxy Backend (kokogenetics-app-core) y Checkout Draft Order / Multidivisa",
+      "status": "skipped",
+      "stage": "finished",
+      "start": 1796990757071,
+      "stop": 1796990757571,
+      "steps": [
+        {
+          "name": "Evidencia observada: Backend validado en vivo: POST directo sin HMAC a dev-core.kokogenetics.com devuelve 401; vía App Proxy /apps/custom-prices/calculate-prices responde 200 OK (OAuth Admin API operativo), bloquea suplantación IDOR de customer_id en body devolviendo PVP estándar (764,93 € para 5x TG6296 + 2x TG6265), valida carrito vacío con 400 Bad Request y protege /custom-checkout sin sesión con 401. Queda pendiente de validación manual con OTP (bloqueado por CAPTCHA de Yopmail en CI) confirmar visualmente el precio MXN escalado (1.606,77 MXN) y la pantalla invoice_url del Draft Order (492,98 €).",
+          "status": "skipped",
+          "stage": "finished",
+          "start": 1796990757171,
+          "stop": 1796990757521
+        }
+      ]
+    },
+    {
+      "name": "Consola JS & Red HTTP: 0 errores JS del tema en Home (/ y /en) y Catálogo (/collections/all); corregidos los 2 TypeError previos en global.js y slideshow.js. Endpoints App Proxy /apps/custom-prices/calculate-prices (200 OK / 400 validación) y /custom-checkout (401 sin sesión) operativos sin errores 5xx.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1796990757571,
+      "stop": 1796990757871
+    },
+    {
+      "name": "Base de Datos DEV (Read-Only): Verificado vía REST API / App Proxy contra dev-core.kokogenetics.com y Storefront JSON (/products.json, /collections/*/products.json): coherencia exacta de Variant IDs (69224908521840, 69224911503728, 69224919269744, 69224921530736, 69224913764720), SKUs (TG6296, TG6265, TG6500, TG6494, TG0013) y precios base en céntimos.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1796990757871,
+      "stop": 1796990758171
+    }
+  ],
+  "attachments": [
+    {
+      "name": "Captura DEV #1: helia_01_desktop.png",
+      "source": "helia-gpt-10121-1796991138238-01-attachment.png",
+      "type": "image/png"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Ticket",
+      "value": "GPT-10121"
+    },
+    {
+      "name": "Plataforma",
+      "value": "KOKO"
+    },
+    {
+      "name": "Cuenta",
+      "value": "koko-dist-qa-reglas@yopmail.com"
+    },
+    {
+      "name": "Kit / Barcode",
+      "value": "TG6296, TG6265, TG6500, TG6494, TG0013"
+    },
+    {
+      "name": "Estado Jira",
+      "value": "Sin cambio (Ready to Test)"
+    },
+    {
+      "name": "Validado (UTC)",
+      "value": "2026-12-11 12:12 UTC"
+    }
+  ],
+  "labels": [
+    {
+      "name": "parentSuite",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "suite",
+      "value": "2. Koko Genetics (DEV)"
+    },
+    {
+      "name": "epic",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "feature",
+      "value": "2. Koko Genetics (DEV)"
+    },
+    {
+      "name": "story",
+      "value": "GPT-10121: Koko - MigraciÃ³n de clientes, productos y descuentos de Prestashop a Shopify Profesionales/dis"
+    },
+    {
+      "name": "severity",
+      "value": "critical"
+    },
+    {
+      "name": "tag",
+      "value": "helia-manual"
+    },
+    {
+      "name": "tag",
+      "value": "KOKO"
+    }
+  ],
+  "links": [
+    {
+      "name": "Jira · GPT-10121",
+      "url": "https://tellmegen.atlassian.net/browse/GPT-10121",
+      "type": "issue"
+    },
+    {
+      "name": "PR · kokogenetics-app-core#41 [MERGED]",
+      "url": "https://github.com/genelink-group/kokogenetics-app-core/pull/41",
+      "type": "link"
+    },
+    {
+      "name": "PR · kokogenetics-app-core#43 [MERGED]",
+      "url": "https://github.com/genelink-group/kokogenetics-app-core/pull/43",
+      "type": "link"
+    },
+    {
+      "name": "Ejecución GitHub Actions",
+      "url": "https://github.com/genelink-group/qa/actions/runs/48778332639",
+      "type": "tms"
+    }
+  ],
+  "statusDetails": {
+    "message": "[HELIA-MANUAL] Se verificaron con éxito en vivo en pcyhrf-p6.myshopify.com y dev-core.kokogenetics.com todos los fixes post-rechazo accesibles sin OTP: Checkout activo con plan Grow y pasarelas habilitadas (HTTP 200 sin error de trial expirado), catálogo con Upgrade unificado TG0013 (49,99 €), redirecciones 301 (/es/contacto, /products/advanced-upgrade-koko-gatos), bloqueo SEO en Koko y TMG, 17 idiomas, vídeos .mp4 localizados, 0 TypeError en consola JS y App Proxy HMAC/OAuth/Anti-IDOR operativo. Se clasifica como MANUAL únicamente porque Yopmail bloquea con CAPTCHA la IP del runner CI al leer el OTP de 6 dígitos para verificar en sesión autenticada el escalado MXN en UI y el invoice_url del Draft Order.",
+    "trace": "Se verificaron con éxito en vivo en pcyhrf-p6.myshopify.com y dev-core.kokogenetics.com todos los fixes post-rechazo accesibles sin OTP: Checkout activo con plan Grow y pasarelas habilitadas (HTTP 200 sin error de trial expirado), catálogo con Upgrade unificado TG0013 (49,99 €), redirecciones 301 (/es/contacto, /products/advanced-upgrade-koko-gatos), bloqueo SEO en Koko y TMG, 17 idiomas, vídeos .mp4 localizados, 0 TypeError en consola JS y App Proxy HMAC/OAuth/Anti-IDOR operativo. Se clasifica como MANUAL únicamente porque Yopmail bloquea con CAPTCHA la IP del runner CI al leer el OTP de 6 dígitos para verificar en sesión autenticada el escalado MXN en UI y el invoice_url del Draft Order."
+  }
+}
