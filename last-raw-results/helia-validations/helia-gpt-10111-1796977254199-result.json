@@ -4,7 +4,7 @@
   "testCaseId": "a65210fe945a5f6e852b48c17e9798ba",
   "fullName": "helia.post_deploy.GPT-10111",
   "name": "[GPT-10111] TKV - Seguridad & Infraestructura - Cierre de acceso directo (*.run.app), migraciÃ³n de URLs a Load Balancer e Ingress internal-and-cloud-load-balancing",
-  "status": "broken",
+  "status": "skipped",
   "stage": "finished",
   "descriptionHtml": "<div><p><b>Dictamen Helia (MANUAL):</b> Los frontends compilados eliminan por completo las URLs *.run.app en PROD, el aislamiento CORS localhost en VivaBioma (DEV=allow, PROD=403) funciona según especificación y los flujos E2E en DEV (TMG, KOKO, VivaBioma, Admin) operan sin regresiones ni errores 429/5xx. Se clasifica como MANUAL porque los subdominios DEV no atraviesan Cloud Armor por arquitectura, la verificación de reglas Dual-Stack IPv4/IPv6 en Cloud Armor requiere acceso IAM a GCP y gendataprocedures-app-prod permanece en estado 30/31 pendiente de cierre final de ingress.</p><ul><li><b>Ticket Jira:</b> <a href=\"https://tellmegen.atlassian.net/browse/GPT-10111\" target=\"_blank\">GPT-10111</a> (Estado final: <code>Sin cambio (estado actual: Listo para desplegar)</code>)</li><li><b>Plataforma:</b> TMG, KOKO, ADMIN, VIVABIOMA · <b>Fecha:</b> 2026-12-11 08:20 UTC</li><li><b>Cuenta utilizada:</b> <code>viklevapatel@yopmail.com, pruebaresultadosviv13@yopmail.com, estela.ciria@hotmail.com</code> · <b>Kit / Barcode:</b> <code>ULGEDCBB2773, PNFEDCBA2A87, KGKWPAAAA986</code></li><li><b>Pull Requests auditadas:</b> <a href=\"https://github.com/genelink-group/gendataprocedures/pull/11\" target=\"_blank\">gendataprocedures#11</a>, <a href=\"https://github.com/genelink-group/genelink-marketing/pull/10\" target=\"_blank\">genelink-marketing#10</a>, <a href=\"https://github.com/genelink-group/dna-connect-chat/pull/10\" target=\"_blank\">dna-connect-chat#10</a>, <a href=\"https://github.com/genelink-group/survey/pull/6\" target=\"_blank\">survey#6</a>, <a href=\"https://github.com/genelink-group/genelink-integration/pull/12\" target=\"_blank\">genelink-integration#12</a>, <a href=\"https://github.com/genelink-group/genelink-accounting/pull/6\" target=\"_blank\">genelink-accounting#6</a>, <a href=\"https://github.com/genelink-group/genelink-bash/pull/3\" target=\"_blank\">genelink-bash#3</a>, <a href=\"https://github.com/genelink-group/apps-python/pull/6\" target=\"_blank\">apps-python#6</a>, <a href=\"https://github.com/genelink-group/gendata/pull/10\" target=\"_blank\">gendata#10</a>, <a href=\"https://github.com/genelink-group/kokogenetics-app-core/pull/35\" target=\"_blank\">kokogenetics-app-core#35</a>, <a href=\"https://github.com/genelink-group/genelink-admin/pull/31\" target=\"_blank\">genelink-admin#31</a>, <a href=\"https://github.com/genelink-group/vivabioma-app-core/pull/23\" target=\"_blank\">vivabioma-app-core#23</a>, <a href=\"https://github.com/genelink-group/tellmegen-app-core/pull/111\" target=\"_blank\">tellmegen-app-core#111</a>, <a href=\"https://github.com/genelink-group/genelink-reports/pull/16\" target=\"_blank\">genelink-reports#16</a>, <a href=\"https://github.com/genelink-group/tellmegen-app-ui/pull/48\" target=\"_blank\">tellmegen-app-ui#48</a>, <a href=\"https://github.com/genelink-group/vivabioma-web/pull/15\" target=\"_blank\">vivabioma-web#15</a>, <a href=\"https://github.com/genelink-group/tellmegen-professionals/pull/10\" target=\"_blank\">tellmegen-professionals#10</a>, <a href=\"https://github.com/genelink-group/genelink-translations/pull/11\" target=\"_blank\">genelink-translations#11</a>, <a href=\"https://github.com/genelink-group/kokogenetics-app-core/pull/31\" target=\"_blank\">kokogenetics-app-core#31</a>, <a href=\"https://github.com/genelink-group/kokogenetics-app-ui/pull/12\" target=\"_blank\">kokogenetics-app-ui#12</a>, <a href=\"https://github.com/genelink-group/genelink-dhlpacket/pull/8\" target=\"_blank\">genelink-dhlpacket#8</a>, <a href=\"https://github.com/genelink-group/vivabioma-app-ui/pull/14\" target=\"_blank\">vivabioma-app-ui#14</a>, <a href=\"https://github.com/genelink-group/kokogenetics-web/pull/17\" target=\"_blank\">kokogenetics-web#17</a>, <a href=\"https://github.com/genelink-group/genelink-i18n/pull/9\" target=\"_blank\">genelink-i18n#9</a>, <a href=\"https://github.com/genelink-group/dna-connect-chat/pull/11\" target=\"_blank\">dna-connect-chat#11</a>, <a href=\"https://github.com/genelink-group/vivabioma-app-core/pull/19\" target=\"_blank\">vivabioma-app-core#19</a>, <a href=\"https://github.com/genelink-group/genelink-marketing/pull/11\" target=\"_blank\">genelink-marketing#11</a>, <a href=\"https://github.com/genelink-group/tellmegen-app-ui-v1/pull/25\" target=\"_blank\">tellmegen-app-ui-v1#25</a>, <a href=\"https://github.com/genelink-group/tellmetranslate/pull/10\" target=\"_blank\">tellmetranslate#10</a>, <a href=\"https://github.com/genelink-group/genelink-admin/pull/29\" target=\"_blank\">genelink-admin#29</a> (fingerprint: <code>3f4526c893</code>)</li><li><b>Smoke Post-Deploy DEV:</b> 25/25 OK</li><li><b>Modelo & Consumo IA:</b> <code>google/gemini-4-carbon</code> · 21 pasos · Input: 153,211 · Cache: 1,056,262 · Output: 13,962 · Coste: <b>$1.3099 USD</b></li></ul></div>",
   "start": 1796976817073,
@@ -90,28 +90,28 @@
     },
     {
       "name": "Hallazgos Técnicos (3)",
-      "status": "broken",
+      "status": "skipped",
       "stage": "finished",
       "start": 1796976819673,
       "stop": 1796976820073,
       "steps": [
         {
           "name": "Corte 31/31 pendiente en PROD (documentado en Jira): https://gendataprocedures-app-prod-238125485873.europe-west1.run.app/ aún responde HTTP 401 directo (ingress=all) mientras se confirma la actualización de clientes externos hacia https://procedures.tellmegen.com/.",
-          "status": "broken",
+          "status": "skipped",
           "stage": "finished",
           "start": 1796976819723,
           "stop": 1796976820023
         },
         {
           "name": "Observación informativa no bloqueante: el dominio https://reports.tellmegen.com/ referenciado en _VITE_REPORTS_URL (tellmegen-professionals/cloudbuild.yaml) no es invocado por ningún bundle compilado (las descargas usan core.tellmegen.com/api/v1/reports/*) y actualmente cae en la regla por defecto del Load Balancer (HTTP 404 'fault filter abort' y ERR_TLS_CERT_ALTNAME_INVALID por no estar incluido en el certificado SAN del LB).",
-          "status": "broken",
+          "status": "skipped",
           "stage": "finished",
           "start": 1796976819723,
           "stop": 1796976820023
         },
         {
           "name": "Observación menor de diccionario i18n en DEV (ajena a Cloud Armor, todas las llamadas a devi18n devolvieron HTTP 200): en el footer de https://dev-app.tellmegen.com/login aparece sin traducir la clave literal 'private.common.ancestry'.",
-          "status": "broken",
+          "status": "skipped",
           "stage": "finished",
           "start": 1796976819723,
           "stop": 1796976820023
