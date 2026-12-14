@@ -1,0 +1,207 @@
+{
+  "uuid": "0c727329-84a4-4ed2-a97d-83111b9ae33c",
+  "historyId": "a6fe8adc36ffcf1e8c001026f037cc59",
+  "testCaseId": "a6fe8adc36ffcf1e8c001026f037cc59",
+  "fullName": "helia.post_deploy.GPT-10289",
+  "name": "[GPT-10289] VIV - Corregir slug en danés (da) de /vivabioma-tellmegen a /vivabioma-foresporgsler",
+  "status": "failed",
+  "stage": "finished",
+  "descriptionHtml": "<div><p><b>Dictamen Helia (FAIL):</b> La API de Marketing (get-xml/da y get-xml/es), la ruta pública /da/vivabioma-foresporgsler (HTTP 200 en Desktop y Mobile), los enlaces hreflang/selector de idioma y la redirección HTTP 301 desde /da/vivabioma-tellmegen funcionan correctamente en DEV. Sin embargo, el criterio CA-3 falla porque los sitemaps estáticos congelados durante el build de DEV (https://dev-public.vivabioma.com/da_sitemap.xml y /es_sitemap.xml) contienen un JSON de error HTTP 500 de /api/v1/marketing/get-xml/&lt;lang&gt; en lugar del XML publicado con el nuevo slug.</p><ul><li><b>Ticket Jira:</b> <a href=\"https://tellmegen.atlassian.net/browse/GPT-10289\" target=\"_blank\">GPT-10289</a> (Estado final: <code>Sin cambio (estado actual: Listo para desplegar)</code>)</li><li><b>Plataforma:</b> VIVABIOMA, TMG · <b>Fecha:</b> 2026-12-14 15:48 UTC</li><li><b>Cuenta utilizada:</b> <code>pruebaresultadosviv13@yopmail.com</code> · <b>Kit / Barcode:</b> <code>PNFEDCBA2A87</code></li><li><b>Pull Requests auditadas:</b> <a href=\"https://github.com/genelink-group/vivabioma-web/pull/27\" target=\"_blank\">vivabioma-web#27</a>, <a href=\"https://github.com/genelink-group/vivabioma-app-ui/pull/26\" target=\"_blank\">vivabioma-app-ui#26</a>, <a href=\"https://github.com/genelink-group/vivabioma-app-ui/pull/27\" target=\"_blank\">vivabioma-app-ui#27</a>, <a href=\"https://github.com/genelink-group/vivabioma-web/pull/28\" target=\"_blank\">vivabioma-web#28</a> (fingerprint: <code>fd253b6857</code>)</li><li><b>Smoke Post-Deploy DEV:</b> 25/25 OK</li><li><b>Modelo & Consumo IA:</b> <code>google/gemini-4-carbon</code> · 20 pasos · Input: 149,236 · Cache: 1,074,882 · Output: 6,665 · Coste: <b>$1.1164 USD</b></li></ul></div>",
+  "start": 1797262831549,
+  "stop": 1797263313230,
+  "steps": [
+    {
+      "name": "[CA-1] Escenario 1: Actualización del CSV común de Marketing y generación de sitemaps en /api/v1/marketing/get-xml/da con <loc> y hreflang='da' apuntando a /da/vivabioma-foresporgsler sin referencias a vivabioma-tellmegen.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1797262831549,
+      "stop": 1797262832049,
+      "steps": [
+        {
+          "name": "Evidencia observada: GET https://marketing.vivabioma.com/api/v1/marketing/get-xml/da responde HTTP 200 (144.874 bytes XML) incluyendo <loc>https://www.vivabioma.com/da/vivabioma-foresporgsler</loc> y <xhtml:link rel=\"alternate\" hreflang=\"da\" href=\"https://www.vivabioma.com/da/vivabioma-foresporgsler\"/>, con 0 coincidencias de 'vivabioma-tellmegen'. Verificado también /api/v1/marketing/get-xml/es (HTTP 200, 144.879 bytes) con hreflang=\"da\" actualizado y 0 referencias antiguas.",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1797262831649,
+          "stop": 1797262831999
+        }
+      ]
+    },
+    {
+      "name": "[CA-2] Escenario 2: Ruta en danés (/da/vivabioma-foresporgsler HTTP 200), sincronización nuxt.config.js + routesLang.json y selector de idioma en Vivabioma Web.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1797262832049,
+      "stop": 1797262832549,
+      "steps": [
+        {
+          "name": "Evidencia observada: En https://dev-public.vivabioma.com/da/vivabioma-foresporgsler responde HTTP 200 ('Konsultationer Vivabioma') en Desktop (1440x900) y Mobile (390x844, sin overflow horizontal). En window.$nuxt se verificó routeName='consultation___da', switchLocalePath('da')='/da/vivabioma-foresporgsler', switchLocalePath('es')='/consultas-vivabioma' y switchLocalePath('en')='/en/vivabioma-consultation'. Etiquetas <link rel='canonical'> y <link rel='alternate' hreflang='da'>, todos los enlaces 'Dansk' del selector de idioma y /sitemap.xml de Nuxt apuntan a /da/vivabioma-foresporgsler con 0 ocurrencias de vivabioma-tellmegen.",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1797262832149,
+          "stop": 1797262832499
+        }
+      ]
+    },
+    {
+      "name": "[CA-3] Escenario 3: Redirección HTTP 301 desde /da/vivabioma-tellmegen hacia /da/vivabioma-foresporgsler y sitemaps congelados publicados (/da_sitemap.xml y /es_sitemap.xml) mostrando únicamente el nuevo slug.",
+      "status": "failed",
+      "stage": "finished",
+      "start": 1797262832549,
+      "stop": 1797262833049,
+      "steps": [
+        {
+          "name": "Evidencia observada: La redirección 301 cumple: GET https://dev-public.vivabioma.com/da/vivabioma-tellmegen devuelve HTTP 301 con cabecera 'location: /da/vivabioma-foresporgsler' (y /da/vivabioma-tellmeGen case-insensitive también resuelve a /da/vivabioma-foresporgsler con HTTP 200). No obstante, los sitemaps publicados y congelados en el build de DEV están corruptos: GET https://dev-public.vivabioma.com/da_sitemap.xml devuelve 128 bytes con '{\"timestamp\":\"2026-12-14T15:21:35.585+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/marketing/get-xml/da\"}' y GET https://dev-public.vivabioma.com/es_sitemap.xml devuelve '{\"timestamp\":\"2026-12-14T15:14:11.822+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/marketing/get-xml/es\"}' (igual que en_sitemap.xml, de_sitemap.xml, fr_sitemap.xml y nb_sitemap.xml).",
+          "status": "failed",
+          "stage": "finished",
+          "start": 1797262832649,
+          "stop": 1797262832999
+        }
+      ]
+    },
+    {
+      "name": "Consola JS & Red HTTP: 0 errores de consola JS en la carga de https://dev-public.vivabioma.com/da/vivabioma-foresporgsler y 0 errores HTTP 4xx/5xx en las llamadas de red de la web pública y de https://dev-app.vivabioma.com (login y /api/v1/user/accountData HTTP 200). Redirección GET /da/vivabioma-tellmegen -> HTTP 301 -> GET /da/vivabioma-foresporgsler -> HTTP 200 verificada en cabeceras de red.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1797262833049,
+      "stop": 1797262833349
+    },
+    {
+      "name": "Base de Datos DEV (Read-Only): Verificado vía API Core (GET https://dev-core.vivabioma.com/api/v1/user/accountData -> HTTP 200) para la cuenta curada de Vivabioma con kitBarcode PNFEDCBA2A87.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1797262833349,
+      "stop": 1797262833649
+    },
+    {
+      "name": "Hallazgos Técnicos (2)",
+      "status": "failed",
+      "stage": "finished",
+      "start": 1797262833649,
+      "stop": 1797262834049,
+      "steps": [
+        {
+          "name": "Sitemaps congelados con error HTTP 500 en el build de DEV (https://dev-public.vivabioma.com/da_sitemap.xml, /es_sitemap.xml, /en_sitemap.xml, /de_sitemap.xml, /fr_sitemap.xml, /nb_sitemap.xml): durante el Cloud Build ejecutado el 2026-12-14 entre las 15:14:11Z y las 15:21:35Z, las descargas desde /api/v1/marketing/get-xml/<lang> devolvieron HTTP 500 JSON y quedaron persistidas como ficheros estáticos de 128 bytes servidos con HTTP 200 y content-type application/xml.",
+          "status": "failed",
+          "stage": "finished",
+          "start": 1797262833699,
+          "stop": 1797262833999
+        },
+        {
+          "name": "Acción correctiva recomendada: 1) Relanzar el Cloud Build de vivabioma-web-front en DEV asegurando que el servicio de marketing objetivo responda HTTP 200 XML válido durante la fase de descarga; 2) Añadir 'curl --fail --silent --show-error --retry 3' (y validación de cabecera '<?xml' / '<urlset') en el Dockerfile de vivabioma-web-front para impedir que una caída transitoria 5xx del servicio de marketing congele respuestas JSON de error dentro de static/*_sitemap.xml.",
+          "status": "failed",
+          "stage": "finished",
+          "start": 1797262833699,
+          "stop": 1797262833999
+        }
+      ]
+    }
+  ],
+  "attachments": [
+    {
+      "name": "Captura DEV #1: helia_01_desktop.png",
+      "source": "helia-gpt-10289-1797263313230-01-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "Captura DEV #2: helia_02_mobile.png",
+      "source": "helia-gpt-10289-1797263313230-02-attachment.png",
+      "type": "image/png"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Ticket",
+      "value": "GPT-10289"
+    },
+    {
+      "name": "Plataforma",
+      "value": "VIVABIOMA, TMG"
+    },
+    {
+      "name": "Cuenta",
+      "value": "pruebaresultadosviv13@yopmail.com"
+    },
+    {
+      "name": "Kit / Barcode",
+      "value": "PNFEDCBA2A87"
+    },
+    {
+      "name": "Estado Jira",
+      "value": "Sin cambio (estado actual: Listo para desplegar)"
+    },
+    {
+      "name": "Validado (UTC)",
+      "value": "2026-12-14 15:48 UTC"
+    }
+  ],
+  "labels": [
+    {
+      "name": "parentSuite",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "suite",
+      "value": "4. Multi-Plataforma / TKV (DEV)"
+    },
+    {
+      "name": "epic",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "feature",
+      "value": "4. Multi-Plataforma / TKV (DEV)"
+    },
+    {
+      "name": "story",
+      "value": "GPT-10289: VIV - Corregir slug en danés (da) de /vivabioma-tellmegen a /vivabioma-foresporgsler"
+    },
+    {
+      "name": "severity",
+      "value": "critical"
+    },
+    {
+      "name": "tag",
+      "value": "helia-fail"
+    },
+    {
+      "name": "tag",
+      "value": "VIVABIOMA, TMG"
+    }
+  ],
+  "links": [
+    {
+      "name": "Jira · GPT-10289",
+      "url": "https://tellmegen.atlassian.net/browse/GPT-10289",
+      "type": "issue"
+    },
+    {
+      "name": "PR · vivabioma-web#27 [MERGED]",
+      "url": "https://github.com/genelink-group/vivabioma-web/pull/27",
+      "type": "link"
+    },
+    {
+      "name": "PR · vivabioma-app-ui#26 [MERGED]",
+      "url": "https://github.com/genelink-group/vivabioma-app-ui/pull/26",
+      "type": "link"
+    },
+    {
+      "name": "PR · vivabioma-app-ui#27 [MERGED]",
+      "url": "https://github.com/genelink-group/vivabioma-app-ui/pull/27",
+      "type": "link"
+    },
+    {
+      "name": "PR · vivabioma-web#28 [MERGED]",
+      "url": "https://github.com/genelink-group/vivabioma-web/pull/28",
+      "type": "link"
+    },
+    {
+      "name": "Ejecución GitHub Actions",
+      "url": "https://github.com/genelink-group/qa/actions/runs/49323633056",
+      "type": "tms"
+    }
+  ],
+  "statusDetails": {
+    "message": "[HELIA-FAIL] La API de Marketing (get-xml/da y get-xml/es), la ruta pública /da/vivabioma-foresporgsler (HTTP 200 en Desktop y Mobile), los enlaces hreflang/selector de idioma y la redirección HTTP 301 desde /da/vivabioma-tellmegen funcionan correctamente en DEV. Sin embargo, el criterio CA-3 falla porque los sitemaps estáticos congelados durante el build de DEV (https://dev-public.vivabioma.com/da_sitemap.xml y /es_sitemap.xml) contienen un JSON de error HTTP 500 de /api/v1/marketing/get-xml/<lang> en lugar del XML publicado con el nuevo slug.",
+    "trace": "Sitemaps congelados con error HTTP 500 en el build de DEV (https://dev-public.vivabioma.com/da_sitemap.xml, /es_sitemap.xml, /en_sitemap.xml, /de_sitemap.xml, /fr_sitemap.xml, /nb_sitemap.xml): durante el Cloud Build ejecutado el 2026-12-14 entre las 15:14:11Z y las 15:21:35Z, las descargas desde /api/v1/marketing/get-xml/<lang> devolvieron HTTP 500 JSON y quedaron persistidas como ficheros estáticos de 128 bytes servidos con HTTP 200 y content-type application/xml.\nAcción correctiva recomendada: 1) Relanzar el Cloud Build de vivabioma-web-front en DEV asegurando que el servicio de marketing objetivo responda HTTP 200 XML válido durante la fase de descarga; 2) Añadir 'curl --fail --silent --show-error --retry 3' (y validación de cabecera '<?xml' / '<urlset') en el Dockerfile de vivabioma-web-front para impedir que una caída transitoria 5xx del servicio de marketing congele respuestas JSON de error dentro de static/*_sitemap.xml."
+  }
+}
