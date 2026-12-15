@@ -1,0 +1,105 @@
+{
+  "uuid": "54ed3856-c062-4080-88e8-cf61c164aa6c",
+  "historyId": "5628f231526e7dbdf309632e7a5d3ddb",
+  "testCaseId": "5628f231526e7dbdf309632e7a5d3ddb",
+  "fullName": "helia.post_deploy.GPT-10290",
+  "name": "[GPT-10290] [TMG PROD] Duplicación de registros en subscription_payment_history y subscription_history por concurrencia de webhooks Shopify",
+  "status": "skipped",
+  "stage": "finished",
+  "descriptionHtml": "<div><p><b>Dictamen Helia (MANUAL):</b> No se localizaron Pull Requests ni commits vinculados a GPT-10290 en `genelink-group`, ni URLs explícitas de `DEV` en el ticket. Tarea operativa/de datos derivada a revisión manual sin consumir ejecución IA.</p><ul><li><b>Ticket Jira:</b> <a href=\"https://tellmegen.atlassian.net/browse/GPT-10290\" target=\"_blank\">GPT-10290</a> (Estado final: <code>Sin cambio (Ready to Test)</code>)</li><li><b>Plataforma:</b> TMG · <b>Fecha:</b> 2026-12-15 13:20 UTC</li><li><b>Cuenta utilizada:</b> <code>N/A</code> · <b>Kit / Barcode:</b> <code>N/A</code></li><li><b>Pull Requests auditadas:</b> Sin PRs asociadas (fingerprint: <code>4080060eee</code>)</li><li><b>Smoke Post-Deploy DEV:</b> 25/25 OK</li></ul></div>",
+  "start": 1797340834359,
+  "stop": 1797340839487,
+  "steps": [
+    {
+      "name": "Consola JS & Red HTTP: Tarea operativa o sin interfaz web/código automatizable en DEV.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1797340834359,
+      "stop": 1797340834659
+    },
+    {
+      "name": "Base de Datos DEV (Read-Only): No requerida.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1797340834659,
+      "stop": 1797340834959
+    }
+  ],
+  "attachments": [],
+  "parameters": [
+    {
+      "name": "Ticket",
+      "value": "GPT-10290"
+    },
+    {
+      "name": "Plataforma",
+      "value": "TMG"
+    },
+    {
+      "name": "Cuenta",
+      "value": "N/A"
+    },
+    {
+      "name": "Kit / Barcode",
+      "value": "N/A"
+    },
+    {
+      "name": "Estado Jira",
+      "value": "Sin cambio (Ready to Test)"
+    },
+    {
+      "name": "Validado (UTC)",
+      "value": "2026-12-15 13:20 UTC"
+    }
+  ],
+  "labels": [
+    {
+      "name": "parentSuite",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "suite",
+      "value": "1. TellmeGen (DEV)"
+    },
+    {
+      "name": "epic",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "feature",
+      "value": "1. TellmeGen (DEV)"
+    },
+    {
+      "name": "story",
+      "value": "GPT-10290: [TMG PROD] Duplicación de registros en subscription_payment_history y subscription_history por "
+    },
+    {
+      "name": "severity",
+      "value": "critical"
+    },
+    {
+      "name": "tag",
+      "value": "helia-manual"
+    },
+    {
+      "name": "tag",
+      "value": "TMG"
+    }
+  ],
+  "links": [
+    {
+      "name": "Jira · GPT-10290",
+      "url": "https://tellmegen.atlassian.net/browse/GPT-10290",
+      "type": "issue"
+    },
+    {
+      "name": "Ejecución GitHub Actions",
+      "url": "https://github.com/genelink-group/qa/actions/runs/49548635615",
+      "type": "tms"
+    }
+  ],
+  "statusDetails": {
+    "message": "[HELIA-MANUAL] No se localizaron Pull Requests ni commits vinculados a GPT-10290 en `genelink-group`, ni URLs explícitas de `DEV` en el ticket. Tarea operativa/de datos derivada a revisión manual sin consumir ejecución IA.",
+    "trace": "No se localizaron Pull Requests ni commits vinculados a GPT-10290 en `genelink-group`, ni URLs explícitas de `DEV` en el ticket. Tarea operativa/de datos derivada a revisión manual sin consumir ejecución IA."
+  }
+}
