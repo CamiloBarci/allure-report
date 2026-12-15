@@ -1,0 +1,181 @@
+{
+  "uuid": "dc964b72-e595-4b78-9292-4918cae309ad",
+  "historyId": "2cf4789561d560f665403b3a84a93f58",
+  "testCaseId": "2cf4789561d560f665403b3a84a93f58",
+  "fullName": "helia.post_deploy.GPT-10138",
+  "name": "[GPT-10138] [Vivabioma PROD] [Bloqueante 100%] Triple fallo en /registry-kit y /confirm-address: Crash TypeError en ConfirmAddressModule, Array anidado en kitRules y Logout forzoso al pulsar 'Volver'",
+  "status": "passed",
+  "stage": "finished",
+  "descriptionHtml": "<div><p><b>Dictamen Helia (PASS):</b> Validación E2E superada (PASS) en VivaBioma DEV (https://dev-app.vivabioma.com). Los 3 fallos bloqueantes de PR vivabioma-app-ui#28 están corregidos: /confirm-address renderiza el formulario completo con 0 TypeError (statesList retorna el array plano getCountryStates || [] y setStateValue resuelve estados USA y tolera null/vacío), /registry-kit inyecta 6 funciones planas mediante textFieldKitRules = [requiredRules, ...kitRules], y pulsar &#x27;Volver&#x27; tras un error de kit reinicia el formulario sin invocar logout() ni destruir la sesión activa en Pinia.</p><ul><li><b>Ticket Jira:</b> <a href=\"https://tellmegen.atlassian.net/browse/GPT-10138\" target=\"_blank\">GPT-10138</a> (Estado final: <code>Listo para desplegar</code>)</li><li><b>Plataforma:</b> VIVABIOMA · <b>Fecha:</b> 2026-12-15 11:54 UTC</li><li><b>Cuenta utilizada:</b> <code>pruebaresultadosviv13@yopmail.com</code> · <b>Kit / Barcode:</b> <code>PNFEDCBA2A87</code></li><li><b>Pull Requests auditadas:</b> <a href=\"https://github.com/genelink-group/vivabioma-app-ui/pull/28\" target=\"_blank\">vivabioma-app-ui#28</a> (fingerprint: <code>0eaa9a53d2</code>)</li><li><b>Smoke Post-Deploy DEV:</b> 25/25 OK</li><li><b>Modelo & Consumo IA:</b> <code>google/gemini-4-carbon</code> · 18 pasos · Input: 75,744 · Cache: 552,526 · Output: 5,017 · Coste: <b>$0.6215 USD</b></li></ul></div>",
+  "start": 1797335488952,
+  "stop": 1797335685497,
+  "steps": [
+    {
+      "name": "[CA-1] [Inferido] /confirm-address carga y renderiza el formulario de dirección sin lanzar TypeError en statesList / setStateValue tanto para usuarios no-USA como USA (countryId 65) o con countryStates vacío/null.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1797335488952,
+      "stop": 1797335489452,
+      "steps": [
+        {
+          "name": "Evidencia observada: Al avanzar de /registry-kit a /confirm-address con PNFEDCBA2A87 en Desktop (1440x900), ConfirmAddressModule montó y precargó la dirección completa del usuario (País: Spain [64], Provincia: valencia, Ciudad: valencia, Calle: arquitecto mora, Número: 5, CP: 46010, Teléfono: 656565656) con 0 errores en consola. Se verificó en runtime que statesList retorna getCountryStates || [] (54 estados planos), que para USA (countryId '65', province 'California') setStateValue() resuelve 'CA', y que con countryStates = null no lanza excepción.",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1797335489052,
+          "stop": 1797335489402
+        }
+      ]
+    },
+    {
+      "name": "[CA-2] [Inferido] El campo Nº de kit en /registry-kit pasa un array plano de funciones validadoras (textFieldKitRules = [requiredRules, ...kitRules]) a TextField / VTextField sin arrays anidados.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1797335489452,
+      "stop": 1797335489952,
+      "steps": [
+        {
+          "name": "Evidencia observada: Inspeccionada la instancia viva de RegistryKitModule, TextField y VTextField en /registry-kit: la prop rules es un Array plano de 6 elementos de tipo 'function' (['function','function','function','function','function','function']). Al introducir un valor corto ('ABC') y perder foco, Vuetify evalúa las reglas planas y muestra 'Mínimo 8 caracteres.' sin warnings ni errores.",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1797335489552,
+          "stop": 1797335489902
+        }
+      ]
+    },
+    {
+      "name": "[CA-3] [Inferido] Al fallar checkKitExists en /registry-kit y pulsar el botón 'Volver' (@click='resetForm'), el formulario se reinicia sin ejecutar logout(), manteniendo intacta la sesión Pinia y evitando el crash de DefaultLayout (y logout() usa $router.push('/login') en vez de $router.go('/login')).",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1797335489952,
+      "stop": 1797335490452,
+      "steps": [
+        {
+          "name": "Evidencia observada: Se envió un código de 12 caracteres inexistente (PN0000000000) en /registry-kit; tras mostrarse RegistryMessage con el botón 'Volver', se hizo clic real en 'Volver'. El método resetForm() limpió barcode/loading/fieldsDisabled/msgObject sin llamar a logout(), manteniendo la ruta /registry-kit, auth.loginSuccess = true, userAccount.accountSettings.accountId = '145339' y dnaKit.kitBarcode = 'PNFEDCBA2A87' sin ningún TypeError en DefaultLayout. Además, se verificó en runtime que logout() utiliza this.$router.push('/login').",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1797335490052,
+          "stop": 1797335490402
+        }
+      ]
+    },
+    {
+      "name": "[CA-4] [Inferido] Normalización defensiva en loadCountries.js, unificación de script/props en CountrySelect.vue, manejo seguro error?.response?.data || {} y renderizado responsive correcto en Desktop (1440x900) y Mobile (390x844).",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1797335490452,
+      "stop": 1797335490952,
+      "steps": [
+        {
+          "name": "Evidencia observada: CountrySelect cargó correctamente los 232 países y 54 estados USA (GET /api/v1/public/states-by-country/65 -> 200), showError manejó de forma segura la respuesta de error del backend, y en Mobile (390x844) /registry-kit se visualizó sin desbordamiento horizontal (horizontalOverflow: false) ni solapamientos (evidencias helia_01_desktop.png y helia_02_mobile.png).",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1797335490552,
+          "stop": 1797335490902
+        }
+      ]
+    },
+    {
+      "name": "Consola JS & Red HTTP: 0 errores JS / 0 TypeError durante todo el flujo (login -> / -> /registry-kit -> /confirm-address -> /registry-kit -> error de kit -> Volver). Peticiones API principales en dev-core.vivabioma.com: POST /api/v1/auth/login (200), GET /api/v1/user/accountData (200), GET /api/v1/public/states-by-country/65 (200), GET /api/v1/kits/kit-exist/PNFEDCBA2A87 (200). Únicamente la prueba negativa intencionada con código inexistente GET /api/v1/kits/kit-exist/PN0000000000 devolvió HTTP 500 controlado por RegistryMessage.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1797335490952,
+      "stop": 1797335491252
+    },
+    {
+      "name": "Base de Datos DEV (Read-Only): Verificación Read-Only vía API REST (dev-core.vivabioma.com/api/v1/user/accountData y /kits/kit-exist/PNFEDCBA2A87): cuenta 145339 vinculada a barcode PNFEDCBA2A87 conservada íntegra sin mutar estado ni enviar confirmación destructiva en /confirm-address.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1797335491252,
+      "stop": 1797335491552
+    }
+  ],
+  "attachments": [
+    {
+      "name": "Captura DEV #1: helia_01_desktop.png",
+      "source": "helia-gpt-10138-1797335685497-01-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "Captura DEV #2: helia_02_mobile.png",
+      "source": "helia-gpt-10138-1797335685497-02-attachment.png",
+      "type": "image/png"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Ticket",
+      "value": "GPT-10138"
+    },
+    {
+      "name": "Plataforma",
+      "value": "VIVABIOMA"
+    },
+    {
+      "name": "Cuenta",
+      "value": "pruebaresultadosviv13@yopmail.com"
+    },
+    {
+      "name": "Kit / Barcode",
+      "value": "PNFEDCBA2A87"
+    },
+    {
+      "name": "Estado Jira",
+      "value": "Listo para desplegar"
+    },
+    {
+      "name": "Validado (UTC)",
+      "value": "2026-12-15 11:54 UTC"
+    }
+  ],
+  "labels": [
+    {
+      "name": "parentSuite",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "suite",
+      "value": "3. VivaBioma (DEV)"
+    },
+    {
+      "name": "epic",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "feature",
+      "value": "3. VivaBioma (DEV)"
+    },
+    {
+      "name": "story",
+      "value": "GPT-10138: [Vivabioma PROD] [Bloqueante 100%] Triple fallo en /registry-kit y /confirm-address: Crash Type"
+    },
+    {
+      "name": "severity",
+      "value": "critical"
+    },
+    {
+      "name": "tag",
+      "value": "helia-pass"
+    },
+    {
+      "name": "tag",
+      "value": "VIVABIOMA"
+    }
+  ],
+  "links": [
+    {
+      "name": "Jira · GPT-10138",
+      "url": "https://tellmegen.atlassian.net/browse/GPT-10138",
+      "type": "issue"
+    },
+    {
+      "name": "PR · vivabioma-app-ui#28 [MERGED]",
+      "url": "https://github.com/genelink-group/vivabioma-app-ui/pull/28",
+      "type": "link"
+    },
+    {
+      "name": "Ejecución GitHub Actions",
+      "url": "https://github.com/genelink-group/qa/actions/runs/49532693116",
+      "type": "tms"
+    }
+  ]
+}
