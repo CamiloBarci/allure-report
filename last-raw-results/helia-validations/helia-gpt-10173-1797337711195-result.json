@@ -1,0 +1,207 @@
+{
+  "uuid": "4fc48276-77ed-4960-b92f-ba55464f6e7e",
+  "historyId": "7e77ccc231c7fea771bd85d752636eee",
+  "testCaseId": "7e77ccc231c7fea771bd85d752636eee",
+  "fullName": "helia.post_deploy.GPT-10173",
+  "name": "[GPT-10173] [Vivabioma PROD] [Bloqueante 100%] Crashes TypeError en HomeModule, ProfileModule y SettingsModule si la cuenta no tiene kit (dnaKit: null) y en ResultsDetailModule al cambiar idioma o abrir URL directa",
+  "status": "passed",
+  "stage": "finished",
+  "descriptionHtml": "<div><p><b>Dictamen Helia (PASS):</b> Validación E2E superada (PASS) en VivaBioma DEV (Desktop 1440x900 y Mobile 390x844). Se verificó la ausencia total de crashes TypeError con dnaKit: null en Home, Profile, UpdateProfile, Settings, DeleteAccount y Results, la correcta visualización e interpolación de email en KitErrorBanner (oculto en /registry-kit), y la navegación directa o tras cambio de idioma en ResultsDetailModule con 0 errores de consola ni fallos HTTP.</p><ul><li><b>Ticket Jira:</b> <a href=\"https://tellmegen.atlassian.net/browse/GPT-10173\" target=\"_blank\">GPT-10173</a> (Estado final: <code>Listo para desplegar</code>)</li><li><b>Plataforma:</b> VIVABIOMA · <b>Fecha:</b> 2026-12-15 12:28 UTC</li><li><b>Cuenta utilizada:</b> <code>pruebaresultadosviv13@yopmail.com</code> · <b>Kit / Barcode:</b> <code>PNFEDCBA2A87</code></li><li><b>Pull Requests auditadas:</b> <a href=\"https://github.com/genelink-group/vivabioma-app-ui/pull/22\" target=\"_blank\">vivabioma-app-ui#22</a>, <a href=\"https://github.com/genelink-group/vivabioma-app-ui/pull/25\" target=\"_blank\">vivabioma-app-ui#25</a>, <a href=\"https://github.com/genelink-group/vivabioma-app-ui/pull/27\" target=\"_blank\">vivabioma-app-ui#27</a> (fingerprint: <code>d18abb2c28</code>)</li><li><b>Smoke Post-Deploy DEV:</b> 25/25 OK</li><li><b>Modelo & Consumo IA:</b> <code>google/gemini-4-carbon</code> · 12 pasos · Input: 98,257 · Cache: 410,581 · Output: 7,625 · Coste: <b>$0.7507 USD</b></li></ul></div>",
+  "start": 1797337435168,
+  "stop": 1797337711195,
+  "steps": [
+    {
+      "name": "[CA-1] [Inferido] HomeModule, ProfileModule, UpdateProfileModule, SettingsModule, SettingsRawDataCard, DeleteAccountModule y MobileUserMenu renderizan sin lanzar Uncaught TypeError cuando GET /api/v1/user/accountData devuelve dnaKit: null.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1797337435168,
+      "stop": 1797337435668,
+      "steps": [
+        {
+          "name": "Evidencia observada: Simulando el contrato real de accountData con dnaKit: null y recarga completa en /, /profile, /update-profile, /settings y /delete-account: 0 errores TypeError. En / se renderiza ResultsSteps ('Resultados no disponibles') en lugar de HomePanels; en /profile se muestra el nombre del usuario y enlace activo a /update-profile; en /settings el botón 'Descargar archivo FASTQ' queda deshabilitado (disabled=true).",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1797337435268,
+          "stop": 1797337435618
+        }
+      ]
+    },
+    {
+      "name": "[CA-2] [Inferido] DefaultLayout muestra KitErrorBanner no cerrable con interpolación i18n de info@vivabioma.com en vistas autenticadas cuando dnaKit es null, y lo oculta en /registry-kit.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1797337435668,
+      "stop": 1797337436168,
+      "steps": [
+        {
+          "name": "Evidencia observada: Verificado en DOM (.viva-kit-error-banner) en /, /profile, /update-profile, /settings, /delete-account y /results/diversity: alerta warning sin botón de cierre (hasCloseButton: false), negrita en 'Atención al Cliente' y enlace mailto:info@vivabioma.com sin placeholders sin resolver. En /registry-kit el banner no se renderiza (present: false).",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1797337435768,
+          "stop": 1797337436118
+        }
+      ]
+    },
+    {
+      "name": "[CA-3] [Inferido] ResultsDetailModule (/results/:itemsKey/:itemId) no lanza TypeError en item() ni en showClientTable() al acceder por URL directa con getUserItems === null o tras cambiar el idioma en /settings.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1797337436168,
+      "stop": 1797337436668,
+      "steps": [
+        {
+          "name": "Evidencia observada: Con el kit PNFEDCBA2A87: (1) Al limpiar items (getUserItems = null) y abrir directamente /results/diversity/1, no lanza TypeError y redirige limpiamente a /results/diversity; (2) Al cambiar idioma en /settings (ES -> EN, que ejecuta setUserItems(null)), navegar por router a /results/diversity/2 redirige sin crash a /results/diversity, carga ítems EN y abre 'Detailed Bacterial Composition' con canvas y 2 tablas (client_table) sin error en showClientTable(). Idioma restaurado a ES.",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1797337436268,
+          "stop": 1797337436618
+        }
+      ]
+    },
+    {
+      "name": "[CA-4] [Inferido] ResultsListModule y ResultsDetailModule protegen barcode: null cuando dnaKit es null evitando crashes y llamadas HTTP inválidas con barcode nulo.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1797337436668,
+      "stop": 1797337437168,
+      "steps": [
+        {
+          "name": "Evidencia observada: Con dnaKit: null, al navegar a /results/diversity y /results/diversity/1 se registraron 0 errores JS y 0 peticiones a /api/v1/results/* con /null o /undefined en la URL.",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1797337436768,
+          "stop": 1797337437118
+        }
+      ]
+    },
+    {
+      "name": "[CA-5] [Inferido] Correcta visualización responsive en Desktop (1440x900) y Mobile (390x844) sin solapamientos ni desbordamientos horizontales.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1797337437168,
+      "stop": 1797337437668,
+      "steps": [
+        {
+          "name": "Evidencia observada: Verificado en Desktop (1440x900, helia_01_desktop.png) y Mobile (390x844, helia_02_mobile.png): en 390px el documento mantiene scrollWidth === 390px y KitErrorBanner encaja dentro del viewport (x: 16, width: 358, height: 163.5px) sin roturas.",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1797337437268,
+          "stop": 1797337437618
+        }
+      ]
+    },
+    {
+      "name": "Consola JS & Red HTTP: Consola JS limpia: 0 errores y 0 warnings en toda la sesión (66 entradas totales). Red HTTP limpia: todas las llamadas a dev-core.vivabioma.com (/api/v1/auth/login, /api/v1/user/accountData, /api/v1/results/diversity/PNFEDCBA2A87, /api/v1/user/change-language) y dev-i18n.vivabioma.com respondieron HTTP 200/304 sin ningún 4xx/5xx.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1797337437668,
+      "stop": 1797337437968
+    },
+    {
+      "name": "Base de Datos DEV (Read-Only): Verificado vía respuestas JSON de dev-core.vivabioma.com/api/v1/user/accountData (accountId: 145339, kitBarcode: PNFEDCBA2A87, kitTypeId: 7) y persistencia de idioma restaurada a ES en /api/v1/user/change-language (HTTP 200).",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1797337437968,
+      "stop": 1797337438268
+    }
+  ],
+  "attachments": [
+    {
+      "name": "Captura DEV #1: helia_01_desktop.png",
+      "source": "helia-gpt-10173-1797337711195-01-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "Captura DEV #2: helia_02_mobile.png",
+      "source": "helia-gpt-10173-1797337711195-02-attachment.png",
+      "type": "image/png"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Ticket",
+      "value": "GPT-10173"
+    },
+    {
+      "name": "Plataforma",
+      "value": "VIVABIOMA"
+    },
+    {
+      "name": "Cuenta",
+      "value": "pruebaresultadosviv13@yopmail.com"
+    },
+    {
+      "name": "Kit / Barcode",
+      "value": "PNFEDCBA2A87"
+    },
+    {
+      "name": "Estado Jira",
+      "value": "Listo para desplegar"
+    },
+    {
+      "name": "Validado (UTC)",
+      "value": "2026-12-15 12:28 UTC"
+    }
+  ],
+  "labels": [
+    {
+      "name": "parentSuite",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "suite",
+      "value": "3. VivaBioma (DEV)"
+    },
+    {
+      "name": "epic",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "feature",
+      "value": "3. VivaBioma (DEV)"
+    },
+    {
+      "name": "story",
+      "value": "GPT-10173: [Vivabioma PROD] [Bloqueante 100%] Crashes TypeError en HomeModule, ProfileModule y SettingsMod"
+    },
+    {
+      "name": "severity",
+      "value": "critical"
+    },
+    {
+      "name": "tag",
+      "value": "helia-pass"
+    },
+    {
+      "name": "tag",
+      "value": "VIVABIOMA"
+    }
+  ],
+  "links": [
+    {
+      "name": "Jira · GPT-10173",
+      "url": "https://tellmegen.atlassian.net/browse/GPT-10173",
+      "type": "issue"
+    },
+    {
+      "name": "PR · vivabioma-app-ui#22 [MERGED]",
+      "url": "https://github.com/genelink-group/vivabioma-app-ui/pull/22",
+      "type": "link"
+    },
+    {
+      "name": "PR · vivabioma-app-ui#25 [MERGED]",
+      "url": "https://github.com/genelink-group/vivabioma-app-ui/pull/25",
+      "type": "link"
+    },
+    {
+      "name": "PR · vivabioma-app-ui#27 [MERGED]",
+      "url": "https://github.com/genelink-group/vivabioma-app-ui/pull/27",
+      "type": "link"
+    },
+    {
+      "name": "Ejecución GitHub Actions",
+      "url": "https://github.com/genelink-group/qa/actions/runs/49538426326",
+      "type": "tms"
+    }
+  ]
+}
