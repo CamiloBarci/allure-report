@@ -1,0 +1,211 @@
+{
+  "uuid": "7ae8bf31-eea6-4b9d-8e71-9f53ad78844f",
+  "historyId": "913adf2d4bef6e9757c7b11eca6ae06a",
+  "testCaseId": "913adf2d4bef6e9757c7b11eca6ae06a",
+  "fullName": "helia.post_deploy.GPT-10144",
+  "name": "[GPT-10144] [TMG PROD & Profesionales PROD] [Bloqueante 100%] Crash 'TypeError: this.St is not a function' en /update-password (UpdatePasswordModule.vue) rompe la validación de confirmación de contraseña y no limpia el formulario tras el cambio",
+  "status": "passed",
+  "stage": "finished",
+  "descriptionHtml": "<div><p><b>Dictamen Helia (PASS):</b> Validación E2E satisfactoria (PASS) en DEV sobre TellmeGen Clientes (dev-app.tellmegen.com) y TellmeGen Profesionales (devprofessionals.tellmegen.com) en Desktop (1440x900) y Mobile (390x844). Se confirma la corrección de equalRule() (this.$t), la eliminación total del crash WSOD ante errores HTTP 406 y literales &#x27;@&#x27; en vue-i18n, la sincronización entre estado reactivo de Vue y DOM en resetForm(), y el cierre local de alertas con @click sin redirección forzada a /settings.</p><ul><li><b>Ticket Jira:</b> <a href=\"https://tellmegen.atlassian.net/browse/GPT-10144\" target=\"_blank\">GPT-10144</a> (Estado final: <code>Listo para desplegar</code>)</li><li><b>Plataforma:</b> TMG · <b>Fecha:</b> 2026-12-16 08:31 UTC</li><li><b>Cuenta utilizada:</b> <code>jravazenghi@yopmail.com / farmaciadedalt@yopmail.com</code> · <b>Kit / Barcode:</b> <code>TWAEDCCB3967</code></li><li><b>Pull Requests auditadas:</b> <a href=\"https://github.com/genelink-group/tellmegen-app-ui/pull/65\" target=\"_blank\">tellmegen-app-ui#65</a>, <a href=\"https://github.com/genelink-group/tellmegen-app-ui/pull/64\" target=\"_blank\">tellmegen-app-ui#64</a>, <a href=\"https://github.com/genelink-group/tellmegen-professionals/pull/23\" target=\"_blank\">tellmegen-professionals#23</a>, <a href=\"https://github.com/genelink-group/tellmegen-professionals/pull/16\" target=\"_blank\">tellmegen-professionals#16</a>, <a href=\"https://github.com/genelink-group/tellmegen-app-ui/pull/58\" target=\"_blank\">tellmegen-app-ui#58</a>, <a href=\"https://github.com/genelink-group/tellmegen-app-ui/pull/62\" target=\"_blank\">tellmegen-app-ui#62</a>, <a href=\"https://github.com/genelink-group/tellmegen-professionals/pull/20\" target=\"_blank\">tellmegen-professionals#20</a> (fingerprint: <code>30d35ce1be</code>)</li><li><b>Smoke Post-Deploy DEV:</b> 25/25 OK</li><li><b>Modelo & Consumo IA:</b> <code>google/gemini-4-carbon</code> · 18 pasos · Input: 94,674 · Cache: 871,563 · Output: 14,166 · Coste: <b>$1.0166 USD</b></li></ul></div>",
+  "start": 1797409468519,
+  "stop": 1797409874298,
+  "steps": [
+    {
+      "name": "[CA-1] [Inferido] Corrección de equalRule() (this.St -> this.$t), protección null-safe en passwordRule() y deshabilitación del botón de envío en /update-password (Clientes y Profesionales)",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1797409468519,
+      "stop": 1797409469019,
+      "steps": [
+        {
+          "name": "Evidencia observada: Verificado en dev-app.tellmegen.com y devprofessionals.tellmegen.com: al escribir una confirmación distinta ('New passwords do not match' / 'Las contraseñas nuevas no coinciden') o igualar contraseña actual y nueva (updatedPassword = false), Vuetify valida sin lanzar 'TypeError: this.St is not a function', passwordRule(null) evalúa limpiamente sin excepción y el botón Accept/Aceptar permanece disabled = true.",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1797409468619,
+          "stop": 1797409468969
+        }
+      ]
+    },
+    {
+      "name": "[CA-2] [Inferido] Renderizado seguro de alerta de error (.tmg-custom-alert--error) ante fallo API (HTTP 406) sin Pantalla en Blanco (WSOD / SyntaxError vue-i18n '@'), manteniendo sincronización Vue/DOM y cierre local con botón X (@click='hideErrorAlert')",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1797409469019,
+      "stop": 1797409469519,
+      "steps": [
+        {
+          "name": "Evidencia observada: Ejecutado POST real /api/v1/users/change-password/ -> HTTP 406 (ERR_OLD_PASSWORD_DIFFERENT) en ambos portales: los 3 campos permanecen renderizados (0 crashes WSOD) y sincronizados entre DOM y estado Vue; Clientes muestra 'Change password fail, old password is incorrect' (statusMsg = 'private.error.oldpassworddifferent', flatJson: true) y Profesionales muestra 'Ha ocurrido un error, por favor contacte con info@tellmegen.com' con '@' sanitizado sin SyntaxError. Al pulsar 'X', la alerta desaparece permaneciendo en /update-password (href = null, sin navegar a /settings).",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1797409469119,
+          "stop": 1797409469469
+        }
+      ]
+    },
+    {
+      "name": "[CA-3] [Inferido] Limpieza integral del formulario (resetForm() en DOM y estado reactivo Vue), reseteo de showErrorAlert y cierre local del banner de éxito (@click='hideAlert') cuando status === 200",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1797409469519,
+      "stop": 1797409470019,
+      "steps": [
+        {
+          "name": "Evidencia observada: Verificado flujo HTTP 200 OK en dev-app.tellmegen.com y devprofessionals.tellmegen.com: currentPassword, newPassword y confirmPassword pasan a [null, null, null] en Vue y ['', '', ''] en los inputs del DOM, showErrorAlert queda en false, showAlert pasa a true mostrando 'Password successfully changed' / 'Contraseña modificada con éxito', y el botón 'X' cierra el banner permaneciendo en /update-password.",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1797409469619,
+          "stop": 1797409469969
+        }
+      ]
+    },
+    {
+      "name": "[CA-4] [Inferido] Visualización e interacción responsive en Mobile (390x844) y ausencia de regresiones en navegación desde /settings",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1797409470019,
+      "stop": 1797409470519,
+      "steps": [
+        {
+          "name": "Evidencia observada: Redimensionado a 390x844 en dev-app.tellmegen.com y devprofessionals.tellmegen.com: scrollWidth === 390px (sin overflow horizontal), 3 campos y mensajes de validación visibles y operativos, y enlace /settings -> /update-password funcionando sin errores JS.",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1797409470119,
+          "stop": 1797409470469
+        }
+      ]
+    },
+    {
+      "name": "Consola JS & Red HTTP: 0 errores de ejecución JavaScript (pageErrors = [], consoleErrors = []) en ambos portales. En red, login y diccionarios i18n responden HTTP 200 OK; únicamente se registraron los HTTP 406 esperados al probar contraseñas actuales incorrectas contra POST https://dev-core.tellmegen.com/api/v1/users/change-password/.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1797409470519,
+      "stop": 1797409470819
+    },
+    {
+      "name": "Base de Datos DEV (Read-Only): Verificado mediante respuestas de dev-core.tellmegen.com (/api/v1/login, /api/v1/accounts/145243 con kitBarcode TWAEDCCB3967 y contrato de error ChangePasswordDTO HTTP 406 ERR_OLD_PASSWORD_DIFFERENT) sin mutar contraseñas de cuentas compartidas.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1797409470819,
+      "stop": 1797409471119
+    }
+  ],
+  "attachments": [
+    {
+      "name": "Captura DEV #1: helia_01_desktop.png",
+      "source": "helia-gpt-10144-1797409874298-01-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "Captura DEV #2: helia_02_mobile.png",
+      "source": "helia-gpt-10144-1797409874298-02-attachment.png",
+      "type": "image/png"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Ticket",
+      "value": "GPT-10144"
+    },
+    {
+      "name": "Plataforma",
+      "value": "TMG"
+    },
+    {
+      "name": "Cuenta",
+      "value": "jravazenghi@yopmail.com / farmaciadedalt@yopmail.com"
+    },
+    {
+      "name": "Kit / Barcode",
+      "value": "TWAEDCCB3967"
+    },
+    {
+      "name": "Estado Jira",
+      "value": "Listo para desplegar"
+    },
+    {
+      "name": "Validado (UTC)",
+      "value": "2026-12-16 08:31 UTC"
+    }
+  ],
+  "labels": [
+    {
+      "name": "parentSuite",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "suite",
+      "value": "1. TellmeGen (DEV)"
+    },
+    {
+      "name": "epic",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "feature",
+      "value": "1. TellmeGen (DEV)"
+    },
+    {
+      "name": "story",
+      "value": "GPT-10144: [TMG PROD & Profesionales PROD] [Bloqueante 100%] Crash 'TypeError: this.St is not a function' "
+    },
+    {
+      "name": "severity",
+      "value": "critical"
+    },
+    {
+      "name": "tag",
+      "value": "helia-pass"
+    },
+    {
+      "name": "tag",
+      "value": "TMG"
+    }
+  ],
+  "links": [
+    {
+      "name": "Jira · GPT-10144",
+      "url": "https://tellmegen.atlassian.net/browse/GPT-10144",
+      "type": "issue"
+    },
+    {
+      "name": "PR · tellmegen-app-ui#65 [MERGED]",
+      "url": "https://github.com/genelink-group/tellmegen-app-ui/pull/65",
+      "type": "link"
+    },
+    {
+      "name": "PR · tellmegen-app-ui#64 [MERGED]",
+      "url": "https://github.com/genelink-group/tellmegen-app-ui/pull/64",
+      "type": "link"
+    },
+    {
+      "name": "PR · tellmegen-professionals#23 [MERGED]",
+      "url": "https://github.com/genelink-group/tellmegen-professionals/pull/23",
+      "type": "link"
+    },
+    {
+      "name": "PR · tellmegen-professionals#16 [MERGED]",
+      "url": "https://github.com/genelink-group/tellmegen-professionals/pull/16",
+      "type": "link"
+    },
+    {
+      "name": "PR · tellmegen-app-ui#58 [MERGED]",
+      "url": "https://github.com/genelink-group/tellmegen-app-ui/pull/58",
+      "type": "link"
+    },
+    {
+      "name": "PR · tellmegen-app-ui#62 [MERGED]",
+      "url": "https://github.com/genelink-group/tellmegen-app-ui/pull/62",
+      "type": "link"
+    },
+    {
+      "name": "PR · tellmegen-professionals#20 [MERGED]",
+      "url": "https://github.com/genelink-group/tellmegen-professionals/pull/20",
+      "type": "link"
+    },
+    {
+      "name": "Ejecución GitHub Actions",
+      "url": "https://github.com/genelink-group/qa/actions/runs/49752015490",
+      "type": "tms"
+    }
+  ]
+}
