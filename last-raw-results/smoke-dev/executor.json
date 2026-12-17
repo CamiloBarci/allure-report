@@ -2,7 +2,7 @@
   "name": "Helia Post-Deploy Gate (GPT-10282)",
   "type": "github",
   "url": "https://github.com/genelink-group/qa",
-  "buildName": "Smoke DEV Gate - GPT-10282 (#49)",
-  "buildUrl": "https://github.com/genelink-group/qa/actions/runs/50009766518",
+  "buildName": "Smoke DEV Gate - GPT-10282 (#53)",
+  "buildUrl": "https://github.com/genelink-group/qa/actions/runs/50045943446",
   "reportUrl": "https://camilobarci.github.io/allure-report/"
 }
