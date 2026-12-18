@@ -1,0 +1,165 @@
+{
+  "uuid": "20bc2193-fd24-4ffa-99f5-d4ba884ccf61",
+  "historyId": "a39396be8618c2390a298cbaa5339348",
+  "testCaseId": "a39396be8618c2390a298cbaa5339348",
+  "fullName": "helia.post_deploy.GPT-10314",
+  "name": "[GPT-10314] Supresion total de resultados y datos geneticos[CLONED][NO REPLY HERE]",
+  "status": "passed",
+  "stage": "finished",
+  "descriptionHtml": "<div><p><b>Dictamen Helia (PASS):</b> Validada en DEV la integración y despliegue de PR tellmegen-app-core#142 (50be8d6d) para revocar automáticamente acceptUsingData=false en todos los kits asociados al ejecutar DefaultAccountServiceImpl.deleteAccount. El backend dev-core (PostgreSQL UP), los contratos REST de cuenta/baja (DELETE /api/v1/users/delete) y las vistas /settings y /delete-account en Desktop y Mobile operan sin regresiones ni errores 5xx.</p><ul><li><b>Ticket Jira:</b> <a href=\"https://tellmegen.atlassian.net/browse/GPT-10314\" target=\"_blank\">GPT-10314</a> (Estado final: <code>Listo para desplegar</code>)</li><li><b>Plataforma:</b> TMG · <b>Fecha:</b> 2026-12-18 12:23 UTC</li><li><b>Cuenta utilizada:</b> <code>a_n_dudeen1980@yopmail.com</code> · <b>Kit / Barcode:</b> <code>AEHEDCBB3615</code></li><li><b>Pull Requests auditadas:</b> <a href=\"https://github.com/genelink-group/tellmegen-app-core/pull/142\" target=\"_blank\">tellmegen-app-core#142</a> (fingerprint: <code>6b4a079975</code>)</li><li><b>Smoke Post-Deploy DEV:</b> 25/25 OK</li><li><b>Modelo & Consumo IA:</b> <code>google/gemini-4-carbon</code> · 17 pasos · Input: 193,642 · Cache: 446,930 · Output: 7,648 · Coste: <b>$1.1727 USD</b></li></ul></div>",
+  "start": 1797596226100,
+  "stop": 1797596615744,
+  "steps": [
+    {
+      "name": "[CA-1] [Inferido] Al ejecutar la baja de una cuenta (DefaultAccountServiceImpl.deleteAccount), todos los kits pertenecientes a la cuenta deben revocar automáticamente el consentimiento de investigación (acceptUsingData = false) y persistirse en BD.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1797596226100,
+      "stop": 1797596226600,
+      "steps": [
+        {
+          "name": "Evidencia observada: Verificado en el diff mergeado en develop (PR tellmegen-app-core#142, commit 50be8d6d): deleteAccount invoca revokeResearchConsentForAccountKits(account.getId()), iterando sobre findAllKitsForAccount(accountId), forzando kit.setAcceptUsingData(false) tanto desde true como desde null y guardando con kitRepository.saveAll(kits), respaldado por testDeleteAccount_revokesAcceptUsingDataOnAllKits y servicio dev-core activo (GET /actuator/health -> 200 UP, PostgreSQL UP).",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1797596226200,
+          "stop": 1797596226550
+        }
+      ]
+    },
+    {
+      "name": "[CA-2] [Inferido] El flujo y contrato de baja de cuenta en Portal V2 (/settings -> /delete-account -> DELETE /api/v1/users/delete) debe encontrarse operativo en DEV, protegido por validación de contraseña y libre de errores 5xx.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1797596226600,
+      "stop": 1797596227100,
+      "steps": [
+        {
+          "name": "Evidencia observada: Comprobado en vivo en https://dev-app.tellmegen.com/delete-account: botón 'Delete account' deshabilitado por defecto, habilitación reactiva al ingresar contraseña, contrato XHR verificado hacia DELETE https://dev-core.tellmegen.com/api/v1/users/delete y prueba no destructiva con contraseña inválida que devuelve HTTP 403 controlado (ERR_USER_INVALID) sin errores 500, manteniendo intacta la cuenta curada 144801 y el kit AEHEDCBB3615 (GET /api/v1/accounts/144801 -> 200 OK).",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1797596226700,
+          "stop": 1797596227050
+        }
+      ]
+    },
+    {
+      "name": "[CA-3] [Inferido] Ausencia de regresiones visuales, errores JS en consola o fallos de red en los flujos de cuenta y privacidad en Desktop (1440x900) y Mobile (390x844).",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1797596227100,
+      "stop": 1797596227600,
+      "steps": [
+        {
+          "name": "Evidencia observada: Navegación E2E completada en Desktop (1440x900, helia_01_desktop.png) y Mobile (390x844, helia_02_mobile.png, mobileOverflowX=false) sobre /login, /, /settings y /delete-account con 0 TypeError de aplicación y todas las llamadas propias del portal (POST /api/v1/login, GET /api/v1/users/loginAccount/2_0, GET /api/v1/accounts/144801, GET /api/v1/user/downloads/status) respondiendo HTTP 200.",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1797596227200,
+          "stop": 1797596227550
+        }
+      ]
+    },
+    {
+      "name": "Consola JS & Red HTTP: 0 errores JS/TypeError propios de la aplicación. Todas las peticiones generadas por el Portal V2 a dev-core.tellmegen.com respondieron HTTP 200 OK; únicamente se registraron códigos 401/403/404/405 controlados durante las sondas de seguridad RBAC y la validación negativa no destructiva sobre DELETE /api/v1/users/delete (HTTP 403 ERR_USER_INVALID).",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1797596227600,
+      "stop": 1797596227900
+    },
+    {
+      "name": "Base de Datos DEV (Read-Only): Verificada conectividad PostgreSQL UP mediante GET https://dev-core.tellmegen.com/actuator/health (200 OK) y persistencia/integridad de cuenta y kit vía API dev-core (GET /api/v1/accounts/144801 y GET /api/v1/users/loginAccount/2_0 con barcode AEHEDCBB3615).",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1797596227900,
+      "stop": 1797596228200
+    }
+  ],
+  "attachments": [
+    {
+      "name": "Captura DEV #1: helia_01_desktop.png",
+      "source": "helia-gpt-10314-1797596615744-01-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "Captura DEV #2: helia_02_mobile.png",
+      "source": "helia-gpt-10314-1797596615744-02-attachment.png",
+      "type": "image/png"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Ticket",
+      "value": "GPT-10314"
+    },
+    {
+      "name": "Plataforma",
+      "value": "TMG"
+    },
+    {
+      "name": "Cuenta",
+      "value": "a_n_dudeen1980@yopmail.com"
+    },
+    {
+      "name": "Kit / Barcode",
+      "value": "AEHEDCBB3615"
+    },
+    {
+      "name": "Estado Jira",
+      "value": "Listo para desplegar"
+    },
+    {
+      "name": "Validado (UTC)",
+      "value": "2026-12-18 12:23 UTC"
+    }
+  ],
+  "labels": [
+    {
+      "name": "parentSuite",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "suite",
+      "value": "1. TellmeGen (DEV)"
+    },
+    {
+      "name": "epic",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "feature",
+      "value": "1. TellmeGen (DEV)"
+    },
+    {
+      "name": "story",
+      "value": "GPT-10314: Supresion total de resultados y datos geneticos[CLONED][NO REPLY HERE]"
+    },
+    {
+      "name": "severity",
+      "value": "critical"
+    },
+    {
+      "name": "tag",
+      "value": "helia-pass"
+    },
+    {
+      "name": "tag",
+      "value": "TMG"
+    }
+  ],
+  "links": [
+    {
+      "name": "Jira · GPT-10314",
+      "url": "https://tellmegen.atlassian.net/browse/GPT-10314",
+      "type": "issue"
+    },
+    {
+      "name": "PR · tellmegen-app-core#142 [MERGED]",
+      "url": "https://github.com/genelink-group/tellmegen-app-core/pull/142",
+      "type": "link"
+    },
+    {
+      "name": "Ejecución GitHub Actions",
+      "url": "https://github.com/genelink-group/qa/actions/runs/50292563480",
+      "type": "tms"
+    }
+  ]
+}
