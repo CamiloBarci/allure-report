@@ -1,0 +1,19 @@
+{
+  "test": "tests/test_grupo2_funcionales.py::test_de_autodeteccionidiomakoko[fr-https://www.kokogenetics.com/fr]",
+  "phase": "call",
+  "session_id": "36be75d9a4215259630019aa2918168a",
+  "browser_version": "159.0.8154.58",
+  "chromedriver_version": "159.0.8154.59 (feb46ee808abee961e9321277b70b55697d3f8ad-refs/branch-heads/8154@{#2443})",
+  "page_load_strategy": "eager",
+  "timeouts": {
+    "implicit": 0,
+    "pageLoad": 300000,
+    "script": 30000
+  },
+  "requested_viewport": [
+    1920,
+    1080
+  ],
+  "url": "data:,",
+  "browser_log": []
+}
