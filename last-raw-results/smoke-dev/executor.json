@@ -2,7 +2,7 @@
   "name": "GitHub Actions",
   "type": "github",
   "url": "https://github.com/genelink-group/qa",
-  "buildName": "Smoke - Post Deploy DEV (#10)",
-  "buildUrl": "https://github.com/genelink-group/qa/actions/runs/50294937584",
+  "buildName": "Smoke - Post Deploy DEV (#11)",
+  "buildUrl": "https://github.com/genelink-group/qa/actions/runs/50483657576",
   "reportUrl": "https://camilobarci.github.io/allure-report/"
 }
