@@ -1,0 +1,105 @@
+{
+  "uuid": "8bc863b4-b8e4-4642-86e9-bf716787ef80",
+  "historyId": "e4d53f0e1c516e11ecb4520572c28a83",
+  "testCaseId": "e4d53f0e1c516e11ecb4520572c28a83",
+  "fullName": "helia.post_deploy.GPT-10225",
+  "name": "[GPT-10225] TMG - Actualizar resultados de cuentas Demo públicas (Starter, Advanced y Ultra) con datos de referencia de GPT-10205",
+  "status": "skipped",
+  "stage": "finished",
+  "descriptionHtml": "<div><p><b>Dictamen Helia (MANUAL):</b> No se localizaron Pull Requests ni commits vinculados a GPT-10225 en `genelink-group`, ni URLs explícitas de `DEV` en el ticket. Tarea operativa/de datos derivada a revisión manual sin consumir ejecución IA.</p><ul><li><b>Ticket Jira:</b> <a href=\"https://tellmegen.atlassian.net/browse/GPT-10225\" target=\"_blank\">GPT-10225</a> (Estado final: <code>Sin cambio (Ready to Test)</code>)</li><li><b>Plataforma:</b> TMG · <b>Fecha:</b> 2026-12-21 10:21 UTC</li><li><b>Cuenta utilizada:</b> <code>N/A</code> · <b>Kit / Barcode:</b> <code>N/A</code></li><li><b>Pull Requests auditadas:</b> Sin PRs asociadas (fingerprint: <code>5b8d568088</code>)</li><li><b>Smoke Post-Deploy DEV:</b> 24/25 OK</li></ul></div>",
+  "start": 1797848458316,
+  "stop": 1797848463504,
+  "steps": [
+    {
+      "name": "Consola JS & Red HTTP: Tarea operativa o sin interfaz web/código automatizable en DEV.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1797848458316,
+      "stop": 1797848458616
+    },
+    {
+      "name": "Base de Datos DEV (Read-Only): No requerida.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1797848458616,
+      "stop": 1797848458916
+    }
+  ],
+  "attachments": [],
+  "parameters": [
+    {
+      "name": "Ticket",
+      "value": "GPT-10225"
+    },
+    {
+      "name": "Plataforma",
+      "value": "TMG"
+    },
+    {
+      "name": "Cuenta",
+      "value": "N/A"
+    },
+    {
+      "name": "Kit / Barcode",
+      "value": "N/A"
+    },
+    {
+      "name": "Estado Jira",
+      "value": "Sin cambio (Ready to Test)"
+    },
+    {
+      "name": "Validado (UTC)",
+      "value": "2026-12-21 10:21 UTC"
+    }
+  ],
+  "labels": [
+    {
+      "name": "parentSuite",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "suite",
+      "value": "1. TellmeGen (DEV)"
+    },
+    {
+      "name": "epic",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "feature",
+      "value": "1. TellmeGen (DEV)"
+    },
+    {
+      "name": "story",
+      "value": "GPT-10225: TMG - Actualizar resultados de cuentas Demo públicas (Starter, Advanced y Ultra) con datos de r"
+    },
+    {
+      "name": "severity",
+      "value": "critical"
+    },
+    {
+      "name": "tag",
+      "value": "helia-manual"
+    },
+    {
+      "name": "tag",
+      "value": "TMG"
+    }
+  ],
+  "links": [
+    {
+      "name": "Jira · GPT-10225",
+      "url": "https://tellmegen.atlassian.net/browse/GPT-10225",
+      "type": "issue"
+    },
+    {
+      "name": "Ejecución GitHub Actions",
+      "url": "https://github.com/genelink-group/qa/actions/runs/50778356911",
+      "type": "tms"
+    }
+  ],
+  "statusDetails": {
+    "message": "[HELIA-MANUAL] No se localizaron Pull Requests ni commits vinculados a GPT-10225 en `genelink-group`, ni URLs explícitas de `DEV` en el ticket. Tarea operativa/de datos derivada a revisión manual sin consumir ejecución IA.",
+    "trace": "No se localizaron Pull Requests ni commits vinculados a GPT-10225 en `genelink-group`, ni URLs explícitas de `DEV` en el ticket. Tarea operativa/de datos derivada a revisión manual sin consumir ejecución IA."
+  }
+}
