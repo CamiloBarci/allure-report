@@ -1,0 +1,38 @@
+{
+  "test": "tests/test_grupo1_compras.py::test_ContinuarComprandoVivabioma",
+  "phase": "call",
+  "session_id": "2a78f3f0148aa6f2b31636b9970d31b7",
+  "browser_version": "159.0.8154.58",
+  "chromedriver_version": "159.0.8154.59 (feb46ee808abee961e9321277b70b55697d3f8ad-refs/branch-heads/8154@{#2443})",
+  "page_load_strategy": "eager",
+  "timeouts": {
+    "implicit": 0,
+    "pageLoad": 300000,
+    "script": 30000
+  },
+  "requested_viewport": [
+    1920,
+    1080
+  ],
+  "url": "https://shop.vivabioma.com/",
+  "browser_log": [
+    {
+      "level": "SEVERE",
+      "message": "https://shop.vivabioma.com/ - Failed to load resource: the server responded with a status of 429 ()",
+      "source": "network",
+      "timestamp": 1797947476191
+    },
+    {
+      "level": "WARNING",
+      "message": "https://shop.vivabioma.com/cdn-cgi/challenge-platform/h/g/orchestrate/chl_page/v1?ray=a6df99addc6629c6 0 Failed to create WebGPU Context Provider",
+      "source": "rendering",
+      "timestamp": 1797947476542
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://shop.vivabioma.com/favicon.ico - Failed to load resource: the server responded with a status of 429 ()",
+      "source": "network",
+      "timestamp": 1797947476766
+    }
+  ]
+}
