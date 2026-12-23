@@ -1,0 +1,214 @@
+{
+  "uuid": "144baa6d-d6f7-4bf5-8810-f097e63dbadb",
+  "historyId": "ba1737b33d4b1ae9de1d6dd150ece654",
+  "testCaseId": "ba1737b33d4b1ae9de1d6dd150ece654",
+  "fullName": "helia.post_deploy.GPT-9896",
+  "name": "[GPT-9896] TMG - Integración en core y UI para consulta de resultados GSA y Raw Data desde Data Warehouse (BigQuery)",
+  "status": "failed",
+  "stage": "finished",
+  "descriptionHtml": "<div><p><b>Dictamen Helia (FAIL):</b> Aunque el filtrado de PRS no evaluables (NA/null) de PR #139 y la latencia concurrente (p95 617 ms) cumplen en DEV, la validación resulta en FAIL por dos motivos: (1) en el kit GSA masculino de prueba TWFEDCCL34A9, /users/loginAccount/2_0 expone paternalResults=true pero GET /haplogroup-paternal-data/TWFEDCCL34A9 devuelve HTTP 404 (ERR_KIT_NOT_RESULTS) y renderiza &#x27;No data available&#x27; en Paternal Lineage por falta de reprocesado BigQuery o migración de registros con associated_haplogroup_paternal_id NULL; y (2) en tellmegen-app-ui existe la clave sin traducir &#x27;private.common.ancestry&#x27; e incoherencia numérica en la copia de Neandertal (11599 variantes presentes de ~6000 analizadas).</p><ul><li><b>Ticket Jira:</b> <a href=\"https://tellmegen.atlassian.net/browse/GPT-9896\" target=\"_blank\">GPT-9896</a> (Estado final: <code>En curso</code>)</li><li><b>Plataforma:</b> TMG · <b>Fecha:</b> 2026-12-23 07:56 UTC</li><li><b>Cuenta utilizada:</b> <code>test+tokaczmarczyk@tellmegen.com</code> · <b>Kit / Barcode:</b> <code>TWFEDCCL34A9</code></li><li><b>Pull Requests auditadas:</b> <a href=\"https://github.com/genelink-group/tellmegen-app-core/pull/139\" target=\"_blank\">tellmegen-app-core#139</a>, <a href=\"https://github.com/genelink-group/tellmegen-app-core/pull/103\" target=\"_blank\">tellmegen-app-core#103</a>, <a href=\"https://github.com/genelink-group/tellmegen-app-core/pull/141\" target=\"_blank\">tellmegen-app-core#141</a>, <a href=\"https://github.com/genelink-group/github-workflows/pull/11\" target=\"_blank\">github-workflows#11</a> (fingerprint: <code>3bda04b5b1</code>)</li><li><b>Smoke Post-Deploy DEV:</b> 24/25 OK</li><li><b>Modelo & Consumo IA:</b> <code>google/gemini-4-carbon</code> · 19 pasos · Input: 179,613 · Cache: 804,767 · Output: 10,420 · Coste: <b>$1.2664 USD</b></li></ul></div>",
+  "start": 1798012190003,
+  "stop": 1798012598369,
+  "steps": [
+    {
+      "name": "[CA-1] Consulta Backend a BigQuery (tellmegen-app-core): consulta y entrega de resultados GSA/Raw Data sin marcadores no evaluables ni errores de mapeo.",
+      "status": "failed",
+      "stage": "finished",
+      "start": 1798012190003,
+      "stop": 1798012190503,
+      "steps": [
+        {
+          "name": "Evidencia observada: Endpoints de complexDiseaseImputation (98 ítems, 0 NA), trait (76 PRS + 53 SNP, 0 NA/NaN), monogenicDiseases (102), pharma (18), ancestry v4, haplogroup-data materno (U5b1+16189+@16192) y neandertal responden 200 OK; AdminBigQueryResultsController está desplegado y protegido por rol (401/403). Sin embargo, para TWFEDCCL34A9 (sex=male), loginAccount/2_0 devuelve paternalResults=true mientras GET /api/v1/haplogroup-paternal-data/TWFEDCCL34A9 responde HTTP 404 ERR_KIT_NOT_RESULTS porque el registro previo en BD quedó con associated_haplogroup_paternal_id=NULL y no fue reprocesado ni reparado mediante migración.",
+          "status": "failed",
+          "stage": "finished",
+          "start": 1798012190103,
+          "stop": 1798012190453
+        }
+      ]
+    },
+    {
+      "name": "[CA-2] Visualización en Plataforma Privada (tellmegen-app-ui / genportalX): maquetación y renderizado correcto sin alteraciones en la experiencia de navegación ni claves sin traducir.",
+      "status": "failed",
+      "stage": "finished",
+      "start": 1798012190503,
+      "stop": 1798012191003,
+      "steps": [
+        {
+          "name": "Evidencia observada: Las vistas /results/diseases, /results/monogenic, /results/pharma, /results/traits, /results/wellness y /results/ancestry (mapa v4 y linaje materno) renderizan en Desktop (1440x900) y Mobile (390x844), pero: (1) la pestaña 'Paternal Lineage' muestra 'No data available' con glifos residuales sobre la alerta para un usuario masculino con paternalResults=true; (2) se renderiza la clave sin traducir 'private.common.ancestry' en el listado de enlaces de resultados del layout privado; y (3) la pestaña Neanderthal muestra 'around 6000 genetic variants from Neanderthals, of which 11599 are present in your DNA'.",
+          "status": "failed",
+          "stage": "finished",
+          "start": 1798012190603,
+          "stop": 1798012190953
+        }
+      ]
+    },
+    {
+      "name": "[CA-3] Rendimiento y Trazabilidad: latencia de respuesta bajo umbrales habituales ante peticiones concurrentes sin bloqueos ni timeouts.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1798012191003,
+      "stop": 1798012191503,
+      "steps": [
+        {
+          "name": "Evidencia observada: Prueba de estrés concurrente ejecutando 14 peticiones simultáneas contra todos los endpoints de resultados en dev-core.tellmegen.com: 14/14 respuestas HTTP 200 OK, latencia mínima 182 ms, mediana (p50) 354 ms, p95/máxima 617 ms y tiempo total de ráfaga 621 ms sin timeouts ni rechazos del pool.",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1798012191103,
+          "stop": 1798012191453
+        }
+      ]
+    },
+    {
+      "name": "Consola JS & Red HTTP: Error de red/consola real en navegación de usuario: GET https://dev-core.tellmegen.com/api/v1/haplogroup-paternal-data/TWFEDCCL34A9 -> HTTP 404 Not Found (errorDescription: 'ERR_KIT_NOT_RESULTS') al cargar https://dev-app.tellmegen.com/results/ancestry. Resto de peticiones de resultados e i18n en HTTP 200 OK sin TypeError de JS.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1798012191503,
+      "stop": 1798012191803
+    },
+    {
+      "name": "Base de Datos DEV (Read-Only): Verificado vía contratos JSON de dev-core.tellmegen.com/api/v1 (5432 restringido en CI): persistencia confirmada en TWFEDCCL34A9 (appVersion 172.1.0, resultsDate 2026-12-10T10:44:09.315Z), filtrado efectivo de NA/N/A en PRS y detección de inconsistencia entre loginAccount/2_0 (paternalResults: true) y haplogroup-paternal-data (404 por associatedHaplogroupPaternal nulo en cargas previas a PR #139).",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1798012191803,
+      "stop": 1798012192103
+    },
+    {
+      "name": "Hallazgos Técnicos (3)",
+      "status": "failed",
+      "stage": "finished",
+      "start": 1798012192103,
+      "stop": 1798012192503,
+      "steps": [
+        {
+          "name": "[Backend / Datos DEV - Paternal Lineage 404] En https://dev-core.tellmegen.com/api/v1/haplogroup-paternal-data/TWFEDCCL34A9 (usuario masculino test+tokaczmarczyk@tellmegen.com), la API devuelve 404 ERR_KIT_NOT_RESULTS aunque GET /api/v1/users/loginAccount/2_0 expone results.paternalResults=true. Causa: el kit cargado antes de PR #139 persistió associated_haplogroup_paternal_id=NULL por el bug de mayúsculas ('R1A' vs 'R1a'). Acción requerida: relanzar la carga BigQuery del lote/kit en DEV (o añadir changelog Liquibase que repare associated_haplogroup_paternal_id cruzando UPPER(name) desde sub_haplogroup) y asegurar que loginAccount/2_0 solo marque paternalResults=true cuando associatedHaplogroupPaternal no sea null.",
+          "status": "failed",
+          "stage": "finished",
+          "start": 1798012192153,
+          "stop": 1798012192453
+        },
+        {
+          "name": "[UI i18n - Clave sin traducir] En https://dev-app.tellmegen.com (todas las rutas privadas /results/*), el enlace a Ancestry del bloque inferior de navegación renderiza literalmente la clave sin traducir 'private.common.ancestry'.",
+          "status": "failed",
+          "stage": "finished",
+          "start": 1798012192153,
+          "stop": 1798012192453
+        },
+        {
+          "name": "[UI Copy / Datos BigQuery - Neanderthal] En https://dev-app.tellmegen.com/results/ancestry (pestaña Neanderthal), BigQuery devuelve neandertalvariant='11599' y el texto renderiza 'We have analyzed around 6000 genetic variants from Neanderthals, of which 11599 are present in your DNA', resultando en una proporción incoherente (11599 > 6000).",
+          "status": "failed",
+          "stage": "finished",
+          "start": 1798012192153,
+          "stop": 1798012192453
+        }
+      ]
+    }
+  ],
+  "attachments": [
+    {
+      "name": "Captura DEV #1: helia_01_desktop.png",
+      "source": "helia-gpt-9896-1798012598369-01-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "Captura DEV #2: helia_02_mobile.png",
+      "source": "helia-gpt-9896-1798012598369-02-attachment.png",
+      "type": "image/png"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Ticket",
+      "value": "GPT-9896"
+    },
+    {
+      "name": "Plataforma",
+      "value": "TMG"
+    },
+    {
+      "name": "Cuenta",
+      "value": "test+tokaczmarczyk@tellmegen.com"
+    },
+    {
+      "name": "Kit / Barcode",
+      "value": "TWFEDCCL34A9"
+    },
+    {
+      "name": "Estado Jira",
+      "value": "En curso"
+    },
+    {
+      "name": "Validado (UTC)",
+      "value": "2026-12-23 07:56 UTC"
+    }
+  ],
+  "labels": [
+    {
+      "name": "parentSuite",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "suite",
+      "value": "1. TellmeGen (DEV)"
+    },
+    {
+      "name": "epic",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "feature",
+      "value": "1. TellmeGen (DEV)"
+    },
+    {
+      "name": "story",
+      "value": "GPT-9896: TMG - Integración en core y UI para consulta de resultados GSA y Raw Data desde Data Warehouse "
+    },
+    {
+      "name": "severity",
+      "value": "critical"
+    },
+    {
+      "name": "tag",
+      "value": "helia-fail"
+    },
+    {
+      "name": "tag",
+      "value": "TMG"
+    }
+  ],
+  "links": [
+    {
+      "name": "Jira · GPT-9896",
+      "url": "https://tellmegen.atlassian.net/browse/GPT-9896",
+      "type": "issue"
+    },
+    {
+      "name": "PR · tellmegen-app-core#139 [MERGED]",
+      "url": "https://github.com/genelink-group/tellmegen-app-core/pull/139",
+      "type": "link"
+    },
+    {
+      "name": "PR · tellmegen-app-core#103 [MERGED]",
+      "url": "https://github.com/genelink-group/tellmegen-app-core/pull/103",
+      "type": "link"
+    },
+    {
+      "name": "PR · tellmegen-app-core#141 [MERGED]",
+      "url": "https://github.com/genelink-group/tellmegen-app-core/pull/141",
+      "type": "link"
+    },
+    {
+      "name": "PR · github-workflows#11 [MERGED]",
+      "url": "https://github.com/genelink-group/github-workflows/pull/11",
+      "type": "link"
+    },
+    {
+      "name": "Ejecución GitHub Actions",
+      "url": "https://github.com/genelink-group/qa/actions/runs/51278925503",
+      "type": "tms"
+    }
+  ],
+  "statusDetails": {
+    "message": "[HELIA-FAIL] Aunque el filtrado de PRS no evaluables (NA/null) de PR #139 y la latencia concurrente (p95 617 ms) cumplen en DEV, la validación resulta en FAIL por dos motivos: (1) en el kit GSA masculino de prueba TWFEDCCL34A9, /users/loginAccount/2_0 expone paternalResults=true pero GET /haplogroup-paternal-data/TWFEDCCL34A9 devuelve HTTP 404 (ERR_KIT_NOT_RESULTS) y renderiza 'No data available' en Paternal Lineage por falta de reprocesado BigQuery o migración de registros con associated_haplogroup_paternal_id NULL; y (2) en tellmegen-app-ui existe la clave sin traducir 'private.common.ancestry' e incoherencia numérica en la copia de Neandertal (11599 variantes presentes de ~6000 analizadas).",
+    "trace": "[Backend / Datos DEV - Paternal Lineage 404] En https://dev-core.tellmegen.com/api/v1/haplogroup-paternal-data/TWFEDCCL34A9 (usuario masculino test+tokaczmarczyk@tellmegen.com), la API devuelve 404 ERR_KIT_NOT_RESULTS aunque GET /api/v1/users/loginAccount/2_0 expone results.paternalResults=true. Causa: el kit cargado antes de PR #139 persistió associated_haplogroup_paternal_id=NULL por el bug de mayúsculas ('R1A' vs 'R1a'). Acción requerida: relanzar la carga BigQuery del lote/kit en DEV (o añadir changelog Liquibase que repare associated_haplogroup_paternal_id cruzando UPPER(name) desde sub_haplogroup) y asegurar que loginAccount/2_0 solo marque paternalResults=true cuando associatedHaplogroupPaternal no sea null.\n[UI i18n - Clave sin traducir] En https://dev-app.tellmegen.com (todas las rutas privadas /results/*), el enlace a Ancestry del bloque inferior de navegación renderiza literalmente la clave sin traducir 'private.common.ancestry'.\n[UI Copy / Datos BigQuery - Neanderthal] En https://dev-app.tellmegen.com/results/ancestry (pestaña Neanderthal), BigQuery devuelve neandertalvariant='11599' y el texto renderiza 'We have analyzed around 6000 genetic variants from Neanderthals, of which 11599 are present in your DNA', resultando en una proporción incoherente (11599 > 6000)."
+  }
+}
