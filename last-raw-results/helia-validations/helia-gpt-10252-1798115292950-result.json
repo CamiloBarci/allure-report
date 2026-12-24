@@ -1,0 +1,165 @@
+{
+  "uuid": "5181ce4e-2582-4319-93ae-328ea3d31fd9",
+  "historyId": "72c23c6318bf7a31fba5ecb59ea56bf6",
+  "testCaseId": "72c23c6318bf7a31fba5ecb59ea56bf6",
+  "fullName": "helia.post_deploy.GPT-10252",
+  "name": "[GPT-10252] [KOKO - Web PROD] Imagen principal del Hero Navidad 2026 (hero.webp) queda recortada 33px en su borde superior en Desktop (>= 1264px)",
+  "status": "passed",
+  "stage": "finished",
+  "descriptionHtml": "<div><p><b>Dictamen Helia (PASS):</b> Validado con éxito en DEV (dev-public.kokogenetics.com) el despliegue de PR kokogenetics-web#31 (commit 1abf18ff). Al eliminar transform: scale(1.1) en .koko-o-hero--christmas26__image, la imagen hero.webp encaja exactamente dentro del contenedor .koko-o-hero--christmas26 (top: 173px == 173px, 580x330.59px) en resoluciones Desktop &gt;= 1264px sin el recorte superior de 33px ni regresiones en tablet o móvil.</p><ul><li><b>Ticket Jira:</b> <a href=\"https://tellmegen.atlassian.net/browse/GPT-10252\" target=\"_blank\">GPT-10252</a> (Estado final: <code>Listo para desplegar</code>)</li><li><b>Plataforma:</b> KOKO · <b>Fecha:</b> 2026-12-24 12:28 UTC</li><li><b>Cuenta utilizada:</b> <code>N/A - Flujo público sin autenticación</code> · <b>Kit / Barcode:</b> <code>N/A - No aplica kit en este flujo</code></li><li><b>Pull Requests auditadas:</b> <a href=\"https://github.com/genelink-group/kokogenetics-web/pull/31\" target=\"_blank\">kokogenetics-web#31</a> (fingerprint: <code>e0ac8d1330</code>)</li><li><b>Smoke Post-Deploy DEV:</b> 24/25 OK</li><li><b>Modelo & Consumo IA:</b> <code>google/gemini-4-carbon</code> · 14 pasos · Input: 51,171 · Cache: 288,123 · Output: 5,029 · Coste: <b>$0.4668 USD</b></li></ul></div>",
+  "start": 1798115070224,
+  "stop": 1798115292950,
+  "steps": [
+    {
+      "name": "[CA-1] [Inferido] En resoluciones Desktop grandes (>= 1264px: 1264x900, 1440x900, 1920x1080), la imagen principal .koko-o-hero--christmas26__image (hero.webp) no sobresale por encima del contenedor .koko-o-hero--christmas26 (heroImgRect.top >= heroRect.top) ni sufre recorte superior.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1798115070224,
+      "stop": 1798115070724,
+      "steps": [
+        {
+          "name": "Evidencia observada: Comprobado mediante getBoundingClientRect() en vivo en 1264x900, 1440x900 y 1920x1080: PromoBar en top 117px..173px (56px), contenedor .koko-o-hero--christmas26 en top 173px..503.59px (height: 330.59px) e imagen .koko-o-hero--christmas26__image en top 173px..503.59px (580x330.59px, natural 1600x912). Delta superior = 0px (sin amputación por overflow: hidden). Evidencia visual en helia_01_desktop.png.",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1798115070324,
+          "stop": 1798115070674
+        }
+      ]
+    },
+    {
+      "name": "[CA-2] [Inferido] La regla CSS en @media screen and (min-width: 960px) de HeroChristmas26.vue ya no aplica transform: scale(1.1) ni transform-origin: center bottom sobre .koko-o-hero--christmas26__image.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1798115070724,
+      "stop": 1798115071224,
+      "steps": [
+        {
+          "name": "Evidencia observada: Inspeccionadas las hojas CSS activas (document.styleSheets) y getComputedStyle() en DEV: la regla @media screen and (min-width: 960px) conserva únicamente width: min(580px, 100%) en .koko-o-hero--christmas26__img--hero > img, y computedStyle.transform sobre .koko-o-hero--christmas26__image devuelve 'none' en todos los viewports probados.",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1798115070824,
+          "stop": 1798115071174
+        }
+      ]
+    },
+    {
+      "name": "[CA-3] [Inferido] Sin regresiones visuales ni desbordamientos en el breakpoint de inicio del media query (960x900) ni en Mobile (390x844), manteniendo visible y operativo el CTA del Hero.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1798115071224,
+      "stop": 1798115071724,
+      "steps": [
+        {
+          "name": "Evidencia observada: En 960x900: heroRect (top: 173px, bottom: 515.16px) contiene íntegramente imgRect (top: 258.66px, bottom: 515.16px, 450x256.5px). En Mobile 390x844: heroRect (top: 143px, bottom: 690.19px) contiene imgRect (top: 473.59px, bottom: 690.19px, 380x216.59px), sin scroll horizontal (scrollWidth: 380 <= 390) y con CTA .koko-o-hero__btn visible apuntando a https://shop.kokogenetics.com/en. Evidencia visual en helia_02_mobile.png.",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1798115071324,
+          "stop": 1798115071674
+        }
+      ]
+    },
+    {
+      "name": "Consola JS & Red HTTP: Red limpia: todas las peticiones XHR/API y assets responden HTTP 200/201 (0 errores 4xx/5xx). En consola JS no existen errores propios de HeroChristmas26 ni de la app Nuxt; únicamente aparece un aviso/error preexistente de terceros de Termly ('Termly resource blocker has already been loaded on this page') ajeno a este cambio.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1798115071724,
+      "stop": 1798115072024
+    },
+    {
+      "name": "Base de Datos DEV (Read-Only): No requerido para este cambio (corrección visual CSS en componente público HeroChristmas26.vue).",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1798115072024,
+      "stop": 1798115072324
+    }
+  ],
+  "attachments": [
+    {
+      "name": "Captura DEV #1: helia_01_desktop.png",
+      "source": "helia-gpt-10252-1798115292950-01-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "Captura DEV #2: helia_02_mobile.png",
+      "source": "helia-gpt-10252-1798115292950-02-attachment.png",
+      "type": "image/png"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Ticket",
+      "value": "GPT-10252"
+    },
+    {
+      "name": "Plataforma",
+      "value": "KOKO"
+    },
+    {
+      "name": "Cuenta",
+      "value": "N/A - Flujo público sin autenticación"
+    },
+    {
+      "name": "Kit / Barcode",
+      "value": "N/A - No aplica kit en este flujo"
+    },
+    {
+      "name": "Estado Jira",
+      "value": "Listo para desplegar"
+    },
+    {
+      "name": "Validado (UTC)",
+      "value": "2026-12-24 12:28 UTC"
+    }
+  ],
+  "labels": [
+    {
+      "name": "parentSuite",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "suite",
+      "value": "2. Koko Genetics (DEV)"
+    },
+    {
+      "name": "epic",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "feature",
+      "value": "2. Koko Genetics (DEV)"
+    },
+    {
+      "name": "story",
+      "value": "GPT-10252: [KOKO - Web PROD] Imagen principal del Hero Navidad 2026 (hero.webp) queda recortada 33px en su"
+    },
+    {
+      "name": "severity",
+      "value": "critical"
+    },
+    {
+      "name": "tag",
+      "value": "helia-pass"
+    },
+    {
+      "name": "tag",
+      "value": "KOKO"
+    }
+  ],
+  "links": [
+    {
+      "name": "Jira · GPT-10252",
+      "url": "https://tellmegen.atlassian.net/browse/GPT-10252",
+      "type": "issue"
+    },
+    {
+      "name": "PR · kokogenetics-web#31 [MERGED]",
+      "url": "https://github.com/genelink-group/kokogenetics-web/pull/31",
+      "type": "link"
+    },
+    {
+      "name": "Ejecución GitHub Actions",
+      "url": "https://github.com/genelink-group/qa/actions/runs/51583549246",
+      "type": "tms"
+    }
+  ]
+}
