@@ -1,0 +1,260 @@
+{
+  "test": "tests/test_grupo1_compras.py::test_de_mediosdepagokoko",
+  "phase": "call",
+  "session_id": "7ac16a5712a878767ae566dc371eee5c",
+  "browser_version": "159.0.8154.58",
+  "chromedriver_version": "159.0.8154.59 (feb46ee808abee961e9321277b70b55697d3f8ad-refs/branch-heads/8154@{#2443})",
+  "page_load_strategy": "eager",
+  "timeouts": {
+    "implicit": 0,
+    "pageLoad": 300000,
+    "script": 30000
+  },
+  "requested_viewport": [
+    1920,
+    1080
+  ],
+  "url": "https://shop.kokogenetics.com/checkouts/cn/hWNKhB7Bef3B8bJWR2NzhH4k/en-us?_r=AQABHc5-mD6ZN_YQcyf9vdw-k56HYZm45D9K4lJ81Rg0rOgvjUdP&auto_redirect=false&edge_redirect=true&skip_shop_pay=true",
+  "browser_log": [
+    {
+      "level": "WARNING",
+      "message": "other - Failed parsing 'srcset' attribute value since it has an unknown descriptor.",
+      "source": "other",
+      "timestamp": 1798205537880
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Dropped srcset candidate \"Liquid\"",
+      "source": "other",
+      "timestamp": 1798205537881
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Failed parsing 'srcset' attribute value since it has an unknown descriptor.",
+      "source": "other",
+      "timestamp": 1798205537881
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Dropped srcset candidate \"Liquid\"",
+      "source": "other",
+      "timestamp": 1798205537881
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Failed parsing 'srcset' attribute value since it has an unknown descriptor.",
+      "source": "other",
+      "timestamp": 1798205537881
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Dropped srcset candidate \"Liquid\"",
+      "source": "other",
+      "timestamp": 1798205537881
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://shop.kokogenetics.com/cdn/shop/t/2/assets/slideshow.js?v=100003309440835740261756293245 0:1957 Uncaught TypeError: Cannot read properties of null (reading 'getAttribute')",
+      "source": "javascript",
+      "timestamp": 1798205538285
+    },
+    {
+      "level": "INFO",
+      "message": "https://cdn.shopify.com/extensions/01a236e0-0779-7a7f-b117-b493fe815dfe/bucks-currency-converter-34/assets/widgetLoader.js 14:10 \"Script loaded!\"",
+      "source": "console-api",
+      "timestamp": 1798205538718
+    },
+    {
+      "level": "SEVERE",
+      "message": "security - Framing 'https://shop.app/' violates the following Content Security Policy directive: \"frame-ancestors 'self' https://shop.app https://shop.com https://admin.shopify.com\". The request has been blocked.\n",
+      "source": "security",
+      "timestamp": 1798205538740
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.kokogenetics.com/web-pixels/strict/app/web-pixel-4511531395@228ed79df443c286104f92372ce1436f.js 0 [Reach Pixel] initialized [object Object]",
+      "source": "worker",
+      "timestamp": 1798205538747
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.kokogenetics.com/web-pixels/strict/app/web-pixel-4511531395@228ed79df443c286104f92372ce1436f.js 0 [Reach Pixel] event → page_viewed [object Object]",
+      "source": "worker",
+      "timestamp": 1798205538926
+    },
+    {
+      "level": "WARNING",
+      "message": "https://static-tracking.klaviyo.com/onsite/js/fender_analytics.b390233f71cc4.js?cb=2 0:19060 \"Klaviyo tracking is disabled. To enable, set the cookie \\\"__kla_off\\\" to false.\" Object",
+      "source": "console-api",
+      "timestamp": 1798205539678
+    },
+    {
+      "level": "DEBUG",
+      "message": "https://bzrcdn.openai.com/sdk/oaiq.min.js 0:7500 \"[oaiq]\" \"event queued\" Object",
+      "source": "console-api",
+      "timestamp": 1798205539701
+    },
+    {
+      "level": "DEBUG",
+      "message": "https://bzrcdn.openai.com/sdk/oaiq.min.js 0:7500 \"[oaiq]\" \"event queued\" Object",
+      "source": "console-api",
+      "timestamp": 1798205539702
+    },
+    {
+      "level": "DEBUG",
+      "message": "https://bzrcdn.openai.com/sdk/oaiq.min.js 0:7500 \"[oaiq]\" \"SDK config telemetry queued\" Object",
+      "source": "console-api",
+      "timestamp": 1798205539749
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Failed parsing 'srcset' attribute value since it has an unknown descriptor.",
+      "source": "other",
+      "timestamp": 1798205540581
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Dropped srcset candidate \"Liquid\"",
+      "source": "other",
+      "timestamp": 1798205540581
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Failed parsing 'srcset' attribute value since it has an unknown descriptor.",
+      "source": "other",
+      "timestamp": 1798205540581
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Dropped srcset candidate \"Liquid\"",
+      "source": "other",
+      "timestamp": 1798205540581
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Failed parsing 'srcset' attribute value since it has an unknown descriptor.",
+      "source": "other",
+      "timestamp": 1798205540581
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Dropped srcset candidate \"Liquid\"",
+      "source": "other",
+      "timestamp": 1798205540581
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://shop.kokogenetics.com/cdn/shop/t/2/assets/slideshow.js?v=100003309440835740261756293245 0:1957 Uncaught TypeError: Cannot read properties of null (reading 'getAttribute')",
+      "source": "javascript",
+      "timestamp": 1798205540828
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.kokogenetics.com/web-pixels/strict/app/web-pixel-4511531395@228ed79df443c286104f92372ce1436f.js 0 [Reach Pixel] initialized [object Object]",
+      "source": "worker",
+      "timestamp": 1798205540840
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.kokogenetics.com/web-pixels/strict/app/web-pixel-4511531395@228ed79df443c286104f92372ce1436f.js 0 [Reach Pixel] event → page_viewed [object Object]",
+      "source": "worker",
+      "timestamp": 1798205540963
+    },
+    {
+      "level": "INFO",
+      "message": "https://cdn.shopify.com/extensions/01a236e0-0779-7a7f-b117-b493fe815dfe/bucks-currency-converter-34/assets/widgetLoader.js 14:10 \"Script loaded!\"",
+      "source": "console-api",
+      "timestamp": 1798205540993
+    },
+    {
+      "level": "DEBUG",
+      "message": "https://bzrcdn.openai.com/sdk/oaiq.min.js 0:7500 \"[oaiq]\" \"event queued\" Object",
+      "source": "console-api",
+      "timestamp": 1798205541403
+    },
+    {
+      "level": "DEBUG",
+      "message": "https://bzrcdn.openai.com/sdk/oaiq.min.js 0:7500 \"[oaiq]\" \"SDK config telemetry queued\" Object",
+      "source": "console-api",
+      "timestamp": 1798205541427
+    },
+    {
+      "level": "WARNING",
+      "message": "https://static-tracking.klaviyo.com/onsite/js/fender_analytics.b390233f71cc4.js?cb=2 0:19060 \"Klaviyo tracking is disabled. To enable, set the cookie \\\"__kla_off\\\" to false.\" Object",
+      "source": "console-api",
+      "timestamp": 1798205541461
+    },
+    {
+      "level": "INFO",
+      "message": "https://cdn.shopify.com/proxy/af948f38a15e26080a70cf7ecad2d3c080bf782674eb83a28633ba9ba550e20d/d1639lhkj5l89m.cloudfront.net/js/storefront/uppromote.js?shop=f7v6xi-ai.myshopify.com&sp-cache-control=cHVibGljLCBtYXgtYWdlPTkwMA 0:12977 \"%c ► UpPromote Affiliate Marketing [Application] - Running...\" \"background-color: #092C4C; color: #fff; padding: 5px;\"",
+      "source": "console-api",
+      "timestamp": 1798205541559
+    },
+    {
+      "level": "DEBUG",
+      "message": "https://bzrcdn.openai.com/sdk/oaiq.min.js 0:7500 \"[oaiq]\" \"queue flush started\" Object",
+      "source": "console-api",
+      "timestamp": 1798205542662
+    },
+    {
+      "level": "DEBUG",
+      "message": "https://bzrcdn.openai.com/sdk/oaiq.min.js 0:7500 \"[oaiq]\" \"queue flushed\" Object",
+      "source": "console-api",
+      "timestamp": 1798205542696
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.kokogenetics.com/en-us - Clear-Site-Data header on 'https://shop.kokogenetics.com/en-us/cart/add': Cleared data types: \"prefetchCache\", \"prerenderCache\".",
+      "source": "other",
+      "timestamp": 1798205543760
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.kokogenetics.com/web-pixels/strict/app/web-pixel-4511531395@228ed79df443c286104f92372ce1436f.js 0 [Reach Pixel] event → items_added [object Object]",
+      "source": "worker",
+      "timestamp": 1798205543760
+    },
+    {
+      "level": "DEBUG",
+      "message": "https://bzrcdn.openai.com/sdk/oaiq.min.js 0:7500 \"[oaiq]\" \"lifecycle flush requested\" Object",
+      "source": "console-api",
+      "timestamp": 1798205544000
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://shop.kokogenetics.com/private_access_tokens?id=7baf20520bbc296027082ea218d5bdd2&checkout_type=c1 - Failed to load resource: the server responded with a status of 401 ()",
+      "source": "network",
+      "timestamp": 1798205546371
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.kokogenetics.com/web-pixels/strict/app/web-pixel-4511531395@228ed79df443c286104f92372ce1436f.js 0 [Reach Pixel] initialized [object Object]",
+      "source": "worker",
+      "timestamp": 1798205546372
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.kokogenetics.com/web-pixels/strict/app/web-pixel-4511531395@228ed79df443c286104f92372ce1436f.js 0 [Reach Pixel] event → page_viewed [object Object]",
+      "source": "worker",
+      "timestamp": 1798205546372
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.kokogenetics.com/web-pixels/strict/app/web-pixel-4511531395@228ed79df443c286104f92372ce1436f.js 0 [Reach Pixel] event → checkout_started [object Object]",
+      "source": "worker",
+      "timestamp": 1798205546372
+    },
+    {
+      "level": "WARNING",
+      "message": "https://shop.kokogenetics.com/cdn/shopifycloud/checkout-web/assets/c1/630ba094.u-9_DnRH.js 2:6813 \"[Meta Pixel] - Call to \\\"fbq('set', 'userData', Object);\\\" with parameter \\\"pixel_id\\\" has an invalid value of \\\"'6595989673786201'\\\"\"",
+      "source": "console-api",
+      "timestamp": 1798205546443
+    },
+    {
+      "level": "WARNING",
+      "message": "https://shop.kokogenetics.com/cdn/shopifycloud/checkout-web/assets/c1/630ba094.u-9_DnRH.js 0 An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing.",
+      "source": "security",
+      "timestamp": 1798205547790
+    }
+  ]
+}
