@@ -1,0 +1,584 @@
+{
+  "test": "tests/test_grupo4_precios.py::test_precios_tmg[en-https://www.tellmegen.com/en-https://shop.tellmegen.com/en/]",
+  "phase": "call",
+  "session_id": "03ef1ecb2c47a6515e66fbbc6c9a2134",
+  "browser_version": "159.0.8154.58",
+  "chromedriver_version": "159.0.8154.59 (feb46ee808abee961e9321277b70b55697d3f8ad-refs/branch-heads/8154@{#2443})",
+  "page_load_strategy": "eager",
+  "timeouts": {
+    "implicit": 0,
+    "pageLoad": 300000,
+    "script": 30000
+  },
+  "requested_viewport": [
+    1920,
+    1080
+  ],
+  "url": "https://shop.tellmegen.com/en-us",
+  "browser_log": [
+    {
+      "level": "DEBUG",
+      "message": "https://app.termly.io/resource-blocker/8d21808c-c083-41e6-80c1-fc1dc45654b4 7:342597 \"[Termly] Using GCM defaults from dashboard region configuration\"",
+      "source": "console-api",
+      "timestamp": 1798376425081
+    },
+    {
+      "level": "DEBUG",
+      "message": "https://app.termly.io/resource-blocker/8d21808c-c083-41e6-80c1-fc1dc45654b4 177:14319 \"[Termly] Region %o has consent_mode set to %o\" \"us\" \"opt_out\"",
+      "source": "console-api",
+      "timestamp": 1798376439090
+    },
+    {
+      "level": "DEBUG",
+      "message": "https://app.termly.io/resource-blocker/8d21808c-c083-41e6-80c1-fc1dc45654b4 177:14688 \"[Termly] Initializing Google Consent Mode\"",
+      "source": "console-api",
+      "timestamp": 1798376439090
+    },
+    {
+      "level": "SEVERE",
+      "message": "javascript 1:0 Uncaught ReferenceError: analytics is not defined",
+      "source": "javascript",
+      "timestamp": 1798376439225
+    },
+    {
+      "level": "SEVERE",
+      "message": "javascript 1:0 Uncaught ReferenceError: analytics is not defined",
+      "source": "javascript",
+      "timestamp": 1798376439231
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://app.termly.io/resource-blocker/8d21808c-c083-41e6-80c1-fc1dc45654b4 177:12034 \"Encountered %o when trying to post statistics to %s\" \"Request aborted\" \"https://app.termly.io/api/v1/snippets/websites/8d21808c-c083-41e6-80c1-fc1dc45654b4/statistics\"",
+      "source": "console-api",
+      "timestamp": 1798376439307
+    },
+    {
+      "level": "WARNING",
+      "message": "https://app.termly.io/resource-blocker/8d21808c-c083-41e6-80c1-fc1dc45654b4 177:17129 \"[Termly] error fetching cookie list: %o\" AxiosError: Request aborted\n    at y.onabort (https://app.termly.io/resource-blocker/8d21808c-c083-41e6-80c1-fc1dc45654b4:8:281852)",
+      "source": "console-api",
+      "timestamp": 1798376439307
+    },
+    {
+      "level": "DEBUG",
+      "message": "https://app.termly.io/resource-blocker/8d21808c-c083-41e6-80c1-fc1dc45654b4 7:240945 \"[Termly] No GVL found for this website. TCFProvider is providing noop functions.\"",
+      "source": "console-api",
+      "timestamp": 1798376439311
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - Error while trying to use the following icon from the Manifest: https://www.tellmegen.com/_nuxt/icons/icon_144x144.e7b7f4.png (Download error or resource isn't a valid image)",
+      "source": "other",
+      "timestamp": 1798376439348
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/51137d4.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376442349
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/b8b4399.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376442349
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/8b92c1b.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376442349
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/ea0a32e.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376442349
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/48d7080.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376442349
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/083ac04.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376442349
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/4343019.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376442349
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/8b97c9e.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376442350
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/2730b20.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376442350
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/7c75420.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376442350
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/d85b652.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376442350
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/a6d0dcc.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376442350
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/d4bc5fc.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376442350
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/c12314d.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376442350
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/5ea00ed.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376442350
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/525fbcc.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376442350
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/6d36d38.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376442350
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/9c9cac6.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376442350
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/51137d4.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376458147
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/b8b4399.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376458148
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/8b92c1b.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376458148
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/ea0a32e.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376458148
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/48d7080.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376458148
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/083ac04.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376458148
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/4343019.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376458148
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/8b97c9e.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376458148
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/2730b20.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376458148
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/7c75420.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376458148
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/d85b652.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376458148
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/a6d0dcc.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376458148
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/d4bc5fc.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376458148
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/c12314d.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376458148
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/5ea00ed.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376458148
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/525fbcc.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376458148
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/6d36d38.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376458148
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/9c9cac6.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376458148
+    },
+    {
+      "level": "SEVERE",
+      "message": "javascript 1:0 Uncaught ReferenceError: analytics is not defined",
+      "source": "javascript",
+      "timestamp": 1798376485092
+    },
+    {
+      "level": "SEVERE",
+      "message": "javascript 1:0 Uncaught ReferenceError: analytics is not defined",
+      "source": "javascript",
+      "timestamp": 1798376485092
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/51137d4.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376488227
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/b8b4399.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376488227
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/8b92c1b.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376488227
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/ea0a32e.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376488227
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/48d7080.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376488227
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/083ac04.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376488227
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/4343019.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376488227
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/8b97c9e.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376488227
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/2730b20.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376488227
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/7c75420.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376488227
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/d85b652.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376488227
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/a6d0dcc.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376488227
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/d4bc5fc.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376488227
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/c12314d.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376488227
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/5ea00ed.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376488227
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/525fbcc.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376488227
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/6d36d38.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376488227
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/9c9cac6.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376488227
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/51137d4.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376498069
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/b8b4399.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376498069
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/8b92c1b.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376498069
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/ea0a32e.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376498069
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/48d7080.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376498069
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/083ac04.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376498069
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/4343019.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376498069
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/8b97c9e.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376498069
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/2730b20.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376498069
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/7c75420.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376498069
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/d85b652.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376498069
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/a6d0dcc.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376498069
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/d4bc5fc.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376498069
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/c12314d.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376498069
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/5ea00ed.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376498069
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/525fbcc.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376498069
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/6d36d38.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376498069
+    },
+    {
+      "level": "WARNING",
+      "message": "https://www.tellmegen.com/en - The resource https://www.tellmegen.com/_nuxt/9c9cac6.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "source": "javascript",
+      "timestamp": 1798376498069
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Failed parsing 'srcset' attribute value since it has an unknown descriptor.",
+      "source": "other",
+      "timestamp": 1798376546002
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Dropped srcset candidate \"Liquid\"",
+      "source": "other",
+      "timestamp": 1798376546002
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Failed parsing 'srcset' attribute value since it has an unknown descriptor.",
+      "source": "other",
+      "timestamp": 1798376546002
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Dropped srcset candidate \"Liquid\"",
+      "source": "other",
+      "timestamp": 1798376546003
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Failed parsing 'srcset' attribute value since it has an unknown descriptor.",
+      "source": "other",
+      "timestamp": 1798376546003
+    },
+    {
+      "level": "WARNING",
+      "message": "other - Dropped srcset candidate \"Liquid\"",
+      "source": "other",
+      "timestamp": 1798376546003
+    },
+    {
+      "level": "INFO",
+      "message": "https://cdn.shopify.com/extensions/01a236e0-0779-7a7f-b117-b493fe815dfe/bucks-currency-converter-34/assets/widgetLoader.js 14:10 \"Script loaded!\"",
+      "source": "console-api",
+      "timestamp": 1798376546498
+    },
+    {
+      "level": "SEVERE",
+      "message": "security - Framing 'https://shop.app/' violates the following Content Security Policy directive: \"frame-ancestors 'self' https://shop.app https://shop.com https://admin.shopify.com\". The request has been blocked.\n",
+      "source": "security",
+      "timestamp": 1798376546717
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.tellmegen.com/web-pixels/strict/app/web-pixel-5113020756@228ed79df443c286104f92372ce1436f.js 0 [Reach Pixel] initialized [object Object]",
+      "source": "worker",
+      "timestamp": 1798376547192
+    },
+    {
+      "level": "INFO",
+      "message": "https://shop.tellmegen.com/web-pixels/strict/app/web-pixel-5113020756@228ed79df443c286104f92372ce1436f.js 0 [Reach Pixel] event → page_viewed [object Object]",
+      "source": "worker",
+      "timestamp": 1798376547250
+    },
+    {
+      "level": "INFO",
+      "message": "https://cdn.shopify.com/proxy/d0f4a58b2c53ba41c0f3c58e3483550f56621e0728a365a710d8492bdd29fe11/d1639lhkj5l89m.cloudfront.net/js/storefront/uppromote.js?shop=1weuy0-0w.myshopify.com&sp-cache-control=cHVibGljLCBtYXgtYWdlPTkwMA 0:12977 \"%c ► UpPromote Affiliate Marketing [Application] - Running...\" \"background-color: #092C4C; color: #fff; padding: 5px;\"",
+      "source": "console-api",
+      "timestamp": 1798376547873
+    }
+  ]
+}
