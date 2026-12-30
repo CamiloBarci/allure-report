@@ -1,0 +1,176 @@
+{
+  "uuid": "9cb8bad8-9bfd-4112-8c10-5544cf1489f4",
+  "historyId": "d763b724d415e6f97854a75f79e382c9",
+  "testCaseId": "d763b724d415e6f97854a75f79e382c9",
+  "fullName": "helia.post_deploy.GPT-10194",
+  "name": "[GPT-10194] [TMG PROD] [Bloqueante 100% Reemplazo Low Call Rate] En RegistryKitModule.vue (/registry-kit), introducir el código con guiones (XXXX-XXXX-XXXX) guarda el barcode sin sanitizar en Pinia, provocando HTTP 404 en /confirm-address",
+  "status": "passed",
+  "stage": "finished",
+  "descriptionHtml": "<div><p><b>Dictamen Helia (PASS):</b> Validación exitosa en DEV (https://dev-app.tellmegen.com) con la cuenta de reproducción erdgeist13@yopmail.com (ID 146322, kit FR0000031475). Se verificó en UI (Desktop y Mobile), red y estado vivo de Vue/Pinia que RegistryKitModule sanitiza guiones y espacios tanto en onSubmit() como dentro de prepareDataForSend() antes de llamar a setTemporalBarcode, entregando el código limpio a ConfirmAddressModule en /confirm-address.</p><ul><li><b>Ticket Jira:</b> <a href=\"https://tellmegen.atlassian.net/browse/GPT-10194\" target=\"_blank\">GPT-10194</a> (Estado final: <code>Listo para desplegar</code>)</li><li><b>Plataforma:</b> TMG · <b>Fecha:</b> 2026-12-30 15:00 UTC</li><li><b>Cuenta utilizada:</b> <code>erdgeist13@yopmail.com</code> · <b>Kit / Barcode:</b> <code>FR0000031475</code></li><li><b>Pull Requests auditadas:</b> Sin PRs asociadas (fingerprint: <code>d3c861f1ff</code>)</li><li><b>Smoke Post-Deploy DEV:</b> 24/25 OK</li><li><b>Modelo & Consumo IA:</b> <code>google/gemini-4-carbon</code> · 18 pasos · Input: 135,970 · Cache: 623,665 · Output: 5,838 · Coste: <b>$0.9144 USD</b></li></ul></div>",
+  "start": 1798642497036,
+  "stop": 1798642805140,
+  "steps": [
+    {
+      "name": "[CA-1] [Inferido] Al introducir un código de kit con guiones (formato XXXX-XXXX-XXXX) en /registry-kit, el formulario permite avanzar y consulta checkKitExists con el barcode sanitizado sin guiones.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1798642497036,
+      "stop": 1798642497536,
+      "steps": [
+        {
+          "name": "Evidencia observada: En Desktop (1440x900) y Mobile (390x844), al introducir 'FR00-0003-1475' en el campo 'Nº de kit' se habilita el botón 'Siguiente' y se dispara GET https://dev-core.tellmegen.com/api/v1/kits/kit-exist/FR0000031475 (sin guiones en la URL).",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1798642497136,
+          "stop": 1798642497486
+        }
+      ]
+    },
+    {
+      "name": "[CA-2] [Inferido] RegistryKitModule.prepareDataForSend guarda en el store de Pinia (kit.temporalBarcode) el código sanitizado sin guiones ni espacios, en lugar del valor crudo del input.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1798642497536,
+      "stop": 1798642498036,
+      "steps": [
+        {
+          "name": "Evidencia observada: Inspección y ejecución sobre la instancia viva de RegistryKitModule en DEV confirma doble sanitización (/[^a-zA-Z0-9]/g) en onSubmit() -> prepareDataForSend(data, barcode) y como fallback interno en prepareDataForSend(data). Probado con 'FR00-0003-1475', 'FR00 0003 1475' y 'TWGE - DCBA - 3579', persistiendo 'FR0000031475' y 'TWGEDCBA3579' en pinia.state.value.kit.temporalBarcode.",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1798642497636,
+          "stop": 1798642497986
+        }
+      ]
+    },
+    {
+      "name": "[CA-3] [Inferido] Al navegar a /confirm-address, ConfirmAddressModule carga sin errores JS y consume getTemporalBarcode sanitizado para las peticiones de actualización de kit y dirección.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1798642498036,
+      "stop": 1798642498536,
+      "steps": [
+        {
+          "name": "Evidencia observada: La vista /confirm-address renderiza correctamente con los datos de temporalAddress (sin createdAt/updatedAt) y ConfirmAddressModule expone kitBarcode='FR0000031475' y getTemporalBarcode='FR0000031475' (sin guiones) hacia updateKit, updateAddress y labelProccess, sin errores de consola Vue/JS.",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1798642498136,
+          "stop": 1798642498486
+        }
+      ]
+    },
+    {
+      "name": "[CA-4] [Inferido] Correcta visualización y comportamiento responsive de /registry-kit y /confirm-address en Desktop (1440x900) y Mobile (390x844).",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1798642498536,
+      "stop": 1798642499036,
+      "steps": [
+        {
+          "name": "Evidencia observada: Verificado en viewports 1440x900 (helia_01_desktop.png) y 390x844 (helia_02_mobile.png) sin roturas visuales, solapamientos ni regresiones en validación del formulario.",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1798642498636,
+          "stop": 1798642498986
+        }
+      ]
+    },
+    {
+      "name": "Consola JS & Red HTTP: Cero TypeError o excepciones JS/Vue en consola durante la navegación por /login, /registry-kit y /confirm-address. Peticiones API a dev-core.tellmegen.com (/api/v1/login, /api/v1/users/loginAccount/2_0, /api/v1/accounts/146322) en HTTP 200; /api/v1/kits/kit-exist/FR0000031475 responde HTTP 406 esperado por ser un kit ya registrado, confirmando URL limpia sin guiones.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1798642499036,
+      "stop": 1798642499336
+    },
+    {
+      "name": "Base de Datos DEV (Read-Only): Verificado vía respuestas JSON de dev-core.tellmegen.com y estado vivo del store Pinia (kit.temporalBarcode y userAccount.dnaKit.kitBarcode).",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1798642499336,
+      "stop": 1798642499636
+    }
+  ],
+  "attachments": [
+    {
+      "name": "Captura DEV #1: helia_01_desktop.png",
+      "source": "helia-gpt-10194-1798642805140-01-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "Captura DEV #2: helia_02_mobile.png",
+      "source": "helia-gpt-10194-1798642805140-02-attachment.png",
+      "type": "image/png"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Ticket",
+      "value": "GPT-10194"
+    },
+    {
+      "name": "Plataforma",
+      "value": "TMG"
+    },
+    {
+      "name": "Cuenta",
+      "value": "erdgeist13@yopmail.com"
+    },
+    {
+      "name": "Kit / Barcode",
+      "value": "FR0000031475"
+    },
+    {
+      "name": "Estado Jira",
+      "value": "Listo para desplegar"
+    },
+    {
+      "name": "Validado (UTC)",
+      "value": "2026-12-30 15:00 UTC"
+    }
+  ],
+  "labels": [
+    {
+      "name": "parentSuite",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "suite",
+      "value": "1. TellmeGen (DEV)"
+    },
+    {
+      "name": "epic",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "feature",
+      "value": "1. TellmeGen (DEV)"
+    },
+    {
+      "name": "story",
+      "value": "GPT-10194: [TMG PROD] [Bloqueante 100% Reemplazo Low Call Rate] En RegistryKitModule.vue (/registry-kit), "
+    },
+    {
+      "name": "severity",
+      "value": "critical"
+    },
+    {
+      "name": "tag",
+      "value": "helia-pass"
+    },
+    {
+      "name": "tag",
+      "value": "TMG"
+    }
+  ],
+  "links": [
+    {
+      "name": "Jira · GPT-10194",
+      "url": "https://tellmegen.atlassian.net/browse/GPT-10194",
+      "type": "issue"
+    },
+    {
+      "name": "Ejecución GitHub Actions",
+      "url": "https://github.com/genelink-group/qa/actions/runs/52773869805",
+      "type": "tms"
+    }
+  ]
+}
