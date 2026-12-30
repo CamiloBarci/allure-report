@@ -1,0 +1,192 @@
+{
+  "uuid": "72384f11-fe27-4440-8eac-41e93111f48c",
+  "historyId": "497e1420b654bfda3062e3ed1167f3b4",
+  "testCaseId": "497e1420b654bfda3062e3ed1167f3b4",
+  "fullName": "helia.post_deploy.GPT-10181",
+  "name": "[GPT-10181] Koko - genelink-marketing - Filtrar estrictamente claves .url al generar sitemaps para evitar falsos positivos (CurlyCoatedRetriever)",
+  "status": "failed",
+  "stage": "finished",
+  "descriptionHtml": "<div><p><b>Dictamen Helia (FAIL):</b> Aunque la lógica de filtrado estricto endsWith(&#x27;.url&#x27;) y sus tests unitarios en genelink-marketing#13 (commit 865808a3) son correctos frente al diccionario real de devi18n, la validación empírica en DEV falla: los 16 sitemaps activos en https://dev-public.kokogenetics.com/&lt;lang&gt;_sitemap.xml (generados el 30/12/2026 entre 09:07:40 y 09:08:21 GMT) siguen emitiendo /&lt;lang&gt;/CurlyCoatedRetriever (136 ocurrencias totales) y variantes .name (/CobradordePeloRizado), devolviendo HTTP 404.</p><ul><li><b>Ticket Jira:</b> <a href=\"https://tellmegen.atlassian.net/browse/GPT-10181\" target=\"_blank\">GPT-10181</a> (Estado final: <code>En curso</code>)</li><li><b>Plataforma:</b> KOKO · <b>Fecha:</b> 2026-12-30 09:47 UTC</li><li><b>Cuenta utilizada:</b> <code>N/A - Flujo público sin autenticación</code> · <b>Kit / Barcode:</b> <code>N/A - No aplica kit en este flujo</code></li><li><b>Pull Requests auditadas:</b> <a href=\"https://github.com/genelink-group/genelink-marketing/pull/13\" target=\"_blank\">genelink-marketing#13</a> (fingerprint: <code>56b7a1449f</code>)</li><li><b>Smoke Post-Deploy DEV:</b> 24/25 OK</li><li><b>Modelo & Consumo IA:</b> <code>google/gemini-4-carbon</code> · 20 pasos · Input: 96,479 · Cache: 800,082 · Output: 8,539 · Coste: <b>$0.9640 USD</b></li></ul></div>",
+  "start": 1798623629882,
+  "stop": 1798624063312,
+  "steps": [
+    {
+      "name": "[CA-1] Filtrado estricto de claves .url en MarketingServiceImpl (exclusión de falsos positivos como item.breed.curly-coated_retriever.name y ausencia de /CurlyCoatedRetriever en <loc> y hreflang)",
+      "status": "failed",
+      "stage": "finished",
+      "start": 1798623629882,
+      "stop": 1798623630382,
+      "steps": [
+        {
+          "name": "Evidencia observada: Se auditó en vivo https://devi18n.kokogenetics.com/dictionary/byPattern/4/<LANG>/url en los 16 idiomas (836-846 claves por idioma), confirmando que 'item.breed.curly-coated_retriever.name' es la única clave que no termina en '.url'. El cambio de MarketingServiceImpl.filterHash en PR #13 la filtra correctamente en código, pero en el entorno DEV vivo los 16 sitemaps (es, en, de, it, pt, fr, nl, pl, sv, fi, ru, ja, nb, hi, da, cs) aún incluyen el bloque <url> falso positivo con <loc>https://devportal.kokogenetics.com/en/CurlyCoatedRetriever</loc> (HTTP 404 en dev-public) y 8 etiquetas hreflang con /CurlyCoatedRetriever por archivo.",
+          "status": "failed",
+          "stage": "finished",
+          "start": 1798623629982,
+          "stop": 1798623630332
+        }
+      ]
+    },
+    {
+      "name": "[CA-2] Cobertura de pruebas unitarias y compatibilidad Java 8 en genelink-marketing",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1798623630382,
+      "stop": 1798623630882,
+      "steps": [
+        {
+          "name": "Evidencia observada: Verificado en el diff mergeado de genelink-marketing#13 (commit 865808a3): MarketingServiceImpl utiliza Streams/Collectors compatibles con JDK 8 y constantes estáticas (.url, urls, .complex., .traits.), y MarketingServiceImplTest añade testGetXmlKokoFiltersOnlyUrlKeysAndExcludesCurlyCoatedRetriever (+122 líneas) validando claves nulas, valores nulos, exclusiones .complex./urls y descarte de item.breed.curly-coated_retriever.name/.description en ES, EN y DA.",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1798623630482,
+          "stop": 1798623630832
+        }
+      ]
+    },
+    {
+      "name": "[CA-3] Regeneración de sitemaps de Koko tras despliegue con 0 ocurrencias de CurlyCoatedRetriever",
+      "status": "failed",
+      "stage": "finished",
+      "start": 1798623630882,
+      "stop": 1798623631382,
+      "steps": [
+        {
+          "name": "Evidencia observada: En DEV (https://dev-public.kokogenetics.com/<lang>_sitemap.xml, Last-Modified: Wed, 30 Dec 2026 09:07:40 - 09:08:21 GMT) no se han regenerado los sitemaps con el fix activo: se contabilizan 9 ocurrencias de CurlyCoatedRetriever en en_sitemap.xml, de_sitemap.xml, it_sitemap.xml, pt_sitemap.xml, nl_sitemap.xml, pl_sitemap.xml, sv_sitemap.xml y da_sitemap.xml, y 8 ocurrencias en es_sitemap.xml, fr_sitemap.xml, fi_sitemap.xml, ru_sitemap.xml, ja_sitemap.xml, nb_sitemap.xml, hi_sitemap.xml y cs_sitemap.xml (136 ocurrencias en total). En PROD (marketing.kokogenetics.com / www.kokogenetics.com) aún figuran 9 ocurrencias pendientes de despliegue.",
+          "status": "failed",
+          "stage": "finished",
+          "start": 1798623630982,
+          "stop": 1798623631332
+        }
+      ]
+    },
+    {
+      "name": "Consola JS & Red HTTP: HTTP 404 confirmado al navegar a https://dev-public.kokogenetics.com/en/CurlyCoatedRetriever (Desktop y Mobile) y HTTP 404 en /sitemap.xml raíz. En consola JS se observa únicamente un error preexistente de terceros ajeno al ticket: 'Uncaught Error: Termly resource blocker has already been loaded on this page (app.termly.io)'.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1798623631382,
+      "stop": 1798623631682
+    },
+    {
+      "name": "Base de Datos DEV (Read-Only): Verificado por API i18n Read-Only en vivo (GET https://devi18n.kokogenetics.com/dictionary/byPattern/4/<LANG>/url en los 16 idiomas): confirmado que item.breed.curly-coated_retriever.name es el único falso positivo devuelto por el patrón '*url*'.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1798623631682,
+      "stop": 1798623631982
+    },
+    {
+      "name": "Hallazgos Técnicos (2)",
+      "status": "failed",
+      "stage": "finished",
+      "start": 1798623631982,
+      "stop": 1798623632382,
+      "steps": [
+        {
+          "name": "Los 16 sitemaps en https://dev-public.kokogenetics.com/<lang>_sitemap.xml (generados el 30/12/2026 09:07:40 - 09:08:21 GMT) siguen conteniendo el bloque inválido derivado de item.breed.curly-coated_retriever.name: <loc>https://devportal.kokogenetics.com/en/CurlyCoatedRetriever</loc>, <loc>https://devportal.kokogenetics.com/CobradordePeloRizado</loc> y sus hreflang asociados (136 apariciones de 'CurlyCoatedRetriever' en los 16 XML).",
+          "status": "failed",
+          "stage": "finished",
+          "start": 1798623632032,
+          "stop": 1798623632332
+        },
+        {
+          "name": "Acción requerida: verificar que el despliegue de genelink-marketing (commit 865808a3) haya finalizado en el servicio marketing de DEV (kokogenetics-marketing-app-dev) y relanzar el build/deploy de kokogenetics-web en DEV (dev-public.kokogenetics.com) para regenerar los 16 <lang>_sitemap.xml y confirmar 0 ocurrencias antes de promocionar a PROD.",
+          "status": "failed",
+          "stage": "finished",
+          "start": 1798623632032,
+          "stop": 1798623632332
+        }
+      ]
+    }
+  ],
+  "attachments": [
+    {
+      "name": "Captura DEV #1: helia_01_desktop.png",
+      "source": "helia-gpt-10181-1798624063312-01-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "Captura DEV #2: helia_02_mobile.png",
+      "source": "helia-gpt-10181-1798624063312-02-attachment.png",
+      "type": "image/png"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Ticket",
+      "value": "GPT-10181"
+    },
+    {
+      "name": "Plataforma",
+      "value": "KOKO"
+    },
+    {
+      "name": "Cuenta",
+      "value": "N/A - Flujo público sin autenticación"
+    },
+    {
+      "name": "Kit / Barcode",
+      "value": "N/A - No aplica kit en este flujo"
+    },
+    {
+      "name": "Estado Jira",
+      "value": "En curso"
+    },
+    {
+      "name": "Validado (UTC)",
+      "value": "2026-12-30 09:47 UTC"
+    }
+  ],
+  "labels": [
+    {
+      "name": "parentSuite",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "suite",
+      "value": "2. Koko Genetics (DEV)"
+    },
+    {
+      "name": "epic",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "feature",
+      "value": "2. Koko Genetics (DEV)"
+    },
+    {
+      "name": "story",
+      "value": "GPT-10181: Koko - genelink-marketing - Filtrar estrictamente claves .url al generar sitemaps para evitar f"
+    },
+    {
+      "name": "severity",
+      "value": "critical"
+    },
+    {
+      "name": "tag",
+      "value": "helia-fail"
+    },
+    {
+      "name": "tag",
+      "value": "KOKO"
+    }
+  ],
+  "links": [
+    {
+      "name": "Jira · GPT-10181",
+      "url": "https://tellmegen.atlassian.net/browse/GPT-10181",
+      "type": "issue"
+    },
+    {
+      "name": "PR · genelink-marketing#13 [MERGED]",
+      "url": "https://github.com/genelink-group/genelink-marketing/pull/13",
+      "type": "link"
+    },
+    {
+      "name": "Ejecución GitHub Actions",
+      "url": "https://github.com/genelink-group/qa/actions/runs/52722514143",
+      "type": "tms"
+    }
+  ],
+  "statusDetails": {
+    "message": "[HELIA-FAIL] Aunque la lógica de filtrado estricto endsWith('.url') y sus tests unitarios en genelink-marketing#13 (commit 865808a3) son correctos frente al diccionario real de devi18n, la validación empírica en DEV falla: los 16 sitemaps activos en https://dev-public.kokogenetics.com/<lang>_sitemap.xml (generados el 30/12/2026 entre 09:07:40 y 09:08:21 GMT) siguen emitiendo /<lang>/CurlyCoatedRetriever (136 ocurrencias totales) y variantes .name (/CobradordePeloRizado), devolviendo HTTP 404.",
+    "trace": "Los 16 sitemaps en https://dev-public.kokogenetics.com/<lang>_sitemap.xml (generados el 30/12/2026 09:07:40 - 09:08:21 GMT) siguen conteniendo el bloque inválido derivado de item.breed.curly-coated_retriever.name: <loc>https://devportal.kokogenetics.com/en/CurlyCoatedRetriever</loc>, <loc>https://devportal.kokogenetics.com/CobradordePeloRizado</loc> y sus hreflang asociados (136 apariciones de 'CurlyCoatedRetriever' en los 16 XML).\nAcción requerida: verificar que el despliegue de genelink-marketing (commit 865808a3) haya finalizado en el servicio marketing de DEV (kokogenetics-marketing-app-dev) y relanzar el build/deploy de kokogenetics-web en DEV (dev-public.kokogenetics.com) para regenerar los 16 <lang>_sitemap.xml y confirmar 0 ocurrencias antes de promocionar a PROD."
+  }
+}
