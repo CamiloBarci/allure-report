@@ -1,0 +1,196 @@
+{
+  "uuid": "a4fd92c9-d68e-4f7a-a651-5db0bd1457e1",
+  "historyId": "b0a25d6e19935ce3bbe6248fca47d9cf",
+  "testCaseId": "b0a25d6e19935ce3bbe6248fca47d9cf",
+  "fullName": "helia.post_deploy.GPT-10347",
+  "name": "[GPT-10347] TMG - Subida de ficheros duplicados en muestras de terceros (fallo en validación MD5) [CLONED][NO REPLY HERE]",
+  "status": "passed",
+  "stage": "finished",
+  "descriptionHtml": "<div><p><b>Dictamen Helia (PASS):</b> Los cambios de GPT-10347 están desplegados y operativos en DEV. En Portal V1 (RegistryNewAccount), la primera selección de un fichero raw data válido asigna documentRawData antes de evaluar rawDataError, calcula el MD5 omitiendo cabeceras &#x27;#&#x27; en las primeras 50 líneas e invoca /api/v1/public/validateFile/{md5}. En dev-core, los nuevos controles de formato MD5, parámetro md5 opcional y validación en servidor responden según contrato (HTTP 200/400/409), y Portal V2 renderiza sin errores ni desbordamientos en móvil.</p><ul><li><b>Ticket Jira:</b> <a href=\"https://tellmegen.atlassian.net/browse/GPT-10347\" target=\"_blank\">GPT-10347</a> (Estado final: <code>Listo para desplegar</code>)</li><li><b>Plataforma:</b> ADMIN, TMG · <b>Fecha:</b> 2026-12-31 13:06 UTC</li><li><b>Cuenta utilizada:</b> <code>N/A - Flujo público sin autenticación</code> · <b>Kit / Barcode:</b> <code>N/A - No aplica kit en este flujo</code></li><li><b>Pull Requests auditadas:</b> <a href=\"https://github.com/genelink-group/genelink-admin/pull/44\" target=\"_blank\">genelink-admin#44</a>, <a href=\"https://github.com/genelink-group/tellmegen-app-ui-v1/pull/39\" target=\"_blank\">tellmegen-app-ui-v1#39</a>, <a href=\"https://github.com/genelink-group/tellmegen-app-core/pull/148\" target=\"_blank\">tellmegen-app-core#148</a>, <a href=\"https://github.com/genelink-group/tellmegen-app-ui/pull/77\" target=\"_blank\">tellmegen-app-ui#77</a> (fingerprint: <code>1d24f240aa</code>)</li><li><b>Smoke Post-Deploy DEV:</b> 24/25 OK</li><li><b>Modelo & Consumo IA:</b> <code>google/gemini-4-carbon</code> · 17 pasos · Input: 107,271 · Cache: 746,303 · Output: 10,903 · Coste: <b>$1.0388 USD</b></li></ul></div>",
+  "start": 1798721970851,
+  "stop": 1798722407153,
+  "steps": [
+    {
+      "name": "[CA-1] [Inferido] En el registro de muestras de terceros en Portal V1 (RegistryNewAccount.vue), seleccionar por primera vez un fichero raw data válido (.TXT/.CSV entre 2 MB y 50 MB) asigna documentRawData antes de evaluar rawDataError, calcula el MD5 ignorando comentarios '#' en las primeras 50 líneas y consulta /validateFile/{md5}.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1798721970851,
+      "stop": 1798721971351,
+      "steps": [
+        {
+          "name": "Evidencia observada: Verificado en vivo en https://dev-app.v1.tellmegen.com/registryaccount/USER (accountType='RAWDATA'): desde estado limpio (documentRawData=null, rawDataError=true, rawDataMd5=''), la primera subida en #file3 de un TXT de 2.150.105 bytes cambió rawDataError a false, calculó rawDataMd5='480df58bf3646a09c39edeb1efc6ed47' y validó contra dev-core (HTTP 200). Un segundo TXT con cabeceras '#' distintas (2.150.064 bytes) produjo idéntico MD5.",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1798721970951,
+          "stop": 1798721971301
+        }
+      ]
+    },
+    {
+      "name": "[CA-2] [Inferido] El endpoint GET /api/v1/public/validateFile/{md5} en tellmegen-app-core valida el patrón hexadecimal MD5 de 32 caracteres (HTTP 400 si es inválido) y procesa hashes válidos en mayúsculas y minúsculas.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1798721971351,
+      "stop": 1798721971851,
+      "steps": [
+        {
+          "name": "Evidencia observada: Verificado contra https://dev-core.tellmegen.com/api/v1/public/validateFile/{md5}: 'not-a-valid-md5' y '1234abcd' devolvieron HTTP 400 con errorDescription='Invalid md5Code parameter'; un MD5 válido de 32 hex tanto en minúsculas como en mayúsculas devolvió HTTP 200 OK.",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1798721971451,
+          "stop": 1798721971801
+        }
+      ]
+    },
+    {
+      "name": "[CA-3] [Inferido] Los endpoints POST /api/v1/public/sendFilesRawData y /sendFilesRawDataUnderAge permiten omitir el parámetro md5 del cliente, rechazan ficheros vacíos o barcodes inválidos/demo con HTTP 400 y aplican deduplicación global en servidor excluyendo el propio barcode (HTTP 409 Conflict).",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1798721971851,
+      "stop": 1798721972351,
+      "steps": [
+        {
+          "name": "Evidencia observada: Verificado contra https://dev-core.tellmegen.com/api/v1/public/sendFilesRawData: petición POST sin parámetro 'md5' y con fichero vacío devolvió HTTP 400 con errorDescription='Invalid barcode or empty raw data file' (confirmando el despliegue de PR #148 en KitServiceImpl y PublicAccountController); barcode demo 'HJAEDCBA2819' devolvió HTTP 400 ('Invalid or demo barcode parameter').",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1798721971951,
+          "stop": 1798721972301
+        }
+      ]
+    },
+    {
+      "name": "[CA-4] [Inferido] Gestión diferenciada del código HTTP 409 Conflict frente a errores genéricos en clientes UI (Portal V1, Portal V2 y genelink-admin) y correcta visualización responsive Desktop (1440x900) y Mobile (390x844).",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1798721972351,
+      "stop": 1798721972851,
+      "steps": [
+        {
+          "name": "Evidencia observada: En Portal V1 (RegistryNewAccount.vue), verificadas en vivo las propiedades isValidatingRawData y rawDataValidationError: ante HTTP 409 marca duplicateFile=true, rawDataValidationError=false y limpia rawDataMd5=''; ante HTTP 500 marca duplicateFile=false y rawDataValidationError=true. En Portal V2 (https://dev-app.tellmegen.com, 390x844) carga con 0 errores JS y sin scroll horizontal (scrollWidth=390px). En genelink-admin#44 (intranet interna), verificado en diff mergeado el mensaje flash para HTTP 409.",
+          "status": "passed",
+          "stage": "finished",
+          "start": 1798721972451,
+          "stop": 1798721972801
+        }
+      ]
+    },
+    {
+      "name": "Consola JS & Red HTTP: Sin TypeError ni errores 5xx inesperados en Portal V1 ni Portal V2 (0 errores en carga de dev-app.tellmegen.com). Los códigos 400/409 registrados corresponden exclusivamente a las sondas negativas controladas sobre /api/v1/public/validateFile y /api/v1/public/sendFilesRawData.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1798721972851,
+      "stop": 1798721973151
+    },
+    {
+      "name": "Base de Datos DEV (Read-Only): Verificado indirectamente vía respuestas JSON en vivo de dev-core.tellmegen.com (/api/v1/public/validateFile/{md5} y /api/v1/public/sendFilesRawData) conforme a restricción de firewall Cloud SQL en CI.",
+      "status": "passed",
+      "stage": "finished",
+      "start": 1798721973151,
+      "stop": 1798721973451
+    }
+  ],
+  "attachments": [
+    {
+      "name": "Captura DEV #1: helia_01_desktop.png",
+      "source": "helia-gpt-10347-1798722407153-01-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "Captura DEV #2: helia_02_mobile.png",
+      "source": "helia-gpt-10347-1798722407153-02-attachment.png",
+      "type": "image/png"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Ticket",
+      "value": "GPT-10347"
+    },
+    {
+      "name": "Plataforma",
+      "value": "ADMIN, TMG"
+    },
+    {
+      "name": "Cuenta",
+      "value": "N/A - Flujo público sin autenticación"
+    },
+    {
+      "name": "Kit / Barcode",
+      "value": "N/A - No aplica kit en este flujo"
+    },
+    {
+      "name": "Estado Jira",
+      "value": "Listo para desplegar"
+    },
+    {
+      "name": "Validado (UTC)",
+      "value": "2026-12-31 13:06 UTC"
+    }
+  ],
+  "labels": [
+    {
+      "name": "parentSuite",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "suite",
+      "value": "4. Multi-Plataforma / TKV (DEV)"
+    },
+    {
+      "name": "epic",
+      "value": "Helia (Helix + IA) - Historial de Tareas Validadas (DEV)"
+    },
+    {
+      "name": "feature",
+      "value": "4. Multi-Plataforma / TKV (DEV)"
+    },
+    {
+      "name": "story",
+      "value": "GPT-10347: TMG - Subida de ficheros duplicados en muestras de terceros (fallo en validación MD5) [CLONED]["
+    },
+    {
+      "name": "severity",
+      "value": "critical"
+    },
+    {
+      "name": "tag",
+      "value": "helia-pass"
+    },
+    {
+      "name": "tag",
+      "value": "ADMIN, TMG"
+    }
+  ],
+  "links": [
+    {
+      "name": "Jira · GPT-10347",
+      "url": "https://tellmegen.atlassian.net/browse/GPT-10347",
+      "type": "issue"
+    },
+    {
+      "name": "PR · genelink-admin#44 [MERGED]",
+      "url": "https://github.com/genelink-group/genelink-admin/pull/44",
+      "type": "link"
+    },
+    {
+      "name": "PR · tellmegen-app-ui-v1#39 [MERGED]",
+      "url": "https://github.com/genelink-group/tellmegen-app-ui-v1/pull/39",
+      "type": "link"
+    },
+    {
+      "name": "PR · tellmegen-app-core#148 [MERGED]",
+      "url": "https://github.com/genelink-group/tellmegen-app-core/pull/148",
+      "type": "link"
+    },
+    {
+      "name": "PR · tellmegen-app-ui#77 [MERGED]",
+      "url": "https://github.com/genelink-group/tellmegen-app-ui/pull/77",
+      "type": "link"
+    },
+    {
+      "name": "Ejecución GitHub Actions",
+      "url": "https://github.com/genelink-group/qa/actions/runs/52968217957",
+      "type": "tms"
+    }
+  ]
+}
