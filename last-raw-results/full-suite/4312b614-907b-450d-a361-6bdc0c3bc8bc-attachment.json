@@ -1,0 +1,218 @@
+{
+  "test": "tests/test_grupo2_funcionales.py::test_de_autodeteccionidiomatmg[ru-https://www.tellmegen.com/ru]",
+  "phase": "call",
+  "session_id": "744c7fb19860f77ccfeb92e6d5116758",
+  "browser_version": "159.0.8154.58",
+  "chromedriver_version": "159.0.8154.59 (feb46ee808abee961e9321277b70b55697d3f8ad-refs/branch-heads/8154@{#2443})",
+  "page_load_strategy": "eager",
+  "timeouts": {
+    "implicit": 0,
+    "pageLoad": 300000,
+    "script": 30000
+  },
+  "requested_viewport": [
+    1920,
+    1080
+  ],
+  "url": "https://www.tellmegen.com/ru",
+  "browser_log": [
+    {
+      "level": "SEVERE",
+      "message": "https://www.tellmegen.com/_nuxt/d4bc5fc.js - Failed to load resource: the server responded with a status of 429 ()",
+      "source": "network",
+      "timestamp": 1798896593480
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://www.tellmegen.com/_nuxt/8b97c9e.js - Failed to load resource: the server responded with a status of 429 ()",
+      "source": "network",
+      "timestamp": 1798896593480
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://www.tellmegen.com/_nuxt/083ac04.js - Failed to load resource: the server responded with a status of 429 ()",
+      "source": "network",
+      "timestamp": 1798896593483
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://www.tellmegen.com/_nuxt/ea0a32e.js - Failed to load resource: the server responded with a status of 429 ()",
+      "source": "network",
+      "timestamp": 1798896593490
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://www.tellmegen.com/_nuxt/4343019.js - Failed to load resource: the server responded with a status of 429 ()",
+      "source": "network",
+      "timestamp": 1798896593499
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://www.tellmegen.com/_nuxt/5ea00ed.js - Failed to load resource: the server responded with a status of 429 ()",
+      "source": "network",
+      "timestamp": 1798896593499
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://www.tellmegen.com/_nuxt/img/subscription.e569263.webp - Failed to load resource: the server responded with a status of 429 ()",
+      "source": "network",
+      "timestamp": 1798896593618
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://www.tellmegen.com/_nuxt/img/cookie.e00c4c1.svg - Failed to load resource: the server responded with a status of 429 ()",
+      "source": "network",
+      "timestamp": 1798896593620
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://www.tellmegen.com/_nuxt/img/hero_desktop.d4642d8.webp - Failed to load resource: the server responded with a status of 429 ()",
+      "source": "network",
+      "timestamp": 1798896593620
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://www.tellmegen.com/_nuxt/img/kokologo.6af3bfc.svg - Failed to load resource: the server responded with a status of 429 ()",
+      "source": "network",
+      "timestamp": 1798896593621
+    },
+    {
+      "level": "DEBUG",
+      "message": "https://app.termly.io/resource-blocker/8d21808c-c083-41e6-80c1-fc1dc45654b4 7:343593 \"[Termly] Using standard GCM opt-in defaults\"",
+      "source": "console-api",
+      "timestamp": 1798896593789
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://www.tellmegen.com/_nuxt/css/60cdb1b.css - Failed to load resource: the server responded with a status of 429 ()",
+      "source": "network",
+      "timestamp": 1798896593790
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://www.tellmegen.com/_nuxt/img/dto.a030dc7.svg - Failed to load resource: the server responded with a status of 429 ()",
+      "source": "network",
+      "timestamp": 1798896593791
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://www.tellmegen.com/_nuxt/img/connections-hero-mobile.a0ef65f.webp - Failed to load resource: the server responded with a status of 429 ()",
+      "source": "network",
+      "timestamp": 1798896593791
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://www.tellmegen.com/_nuxt/img/hero.8c8ff54.webp - Failed to load resource: the server responded with a status of 429 ()",
+      "source": "network",
+      "timestamp": 1798896593791
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://www.tellmegen.com/_nuxt/img/vivalogo.0f8c132.svg - Failed to load resource: the server responded with a status of 429 ()",
+      "source": "network",
+      "timestamp": 1798896593791
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://www.tellmegen.com/_nuxt/css/090d4f5.css - Failed to load resource: the server responded with a status of 429 ()",
+      "source": "network",
+      "timestamp": 1798896593792
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://www.tellmegen.com/_nuxt/2730b20.js - Failed to load resource: the server responded with a status of 429 ()",
+      "source": "network",
+      "timestamp": 1798896593874
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://www.tellmegen.com/_nuxt/a6d0dcc.js - Failed to load resource: the server responded with a status of 429 ()",
+      "source": "network",
+      "timestamp": 1798896593874
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://www.tellmegen.com/_nuxt/525fbcc.js - Failed to load resource: the server responded with a status of 429 ()",
+      "source": "network",
+      "timestamp": 1798896593874
+    },
+    {
+      "level": "DEBUG",
+      "message": "https://app.termly.io/resource-blocker/8d21808c-c083-41e6-80c1-fc1dc45654b4 177:14319 \"[Termly] Region %o has consent_mode set to %o\" \"virginia\" \"opt_in\"",
+      "source": "console-api",
+      "timestamp": 1798896593875
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://www.tellmegen.com/_nuxt/img/envelop.04b3baf.svg - Failed to load resource: the server responded with a status of 429 ()",
+      "source": "network",
+      "timestamp": 1798896594139
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://www.tellmegen.com/_nuxt/img/bg-lab.843d03a.webp - Failed to load resource: the server responded with a status of 429 ()",
+      "source": "network",
+      "timestamp": 1798896594139
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://www.tellmegen.com/_nuxt/img/envelop-starter-mini.cd7c9b9.webp - Failed to load resource: the server responded with a status of 429 ()",
+      "source": "network",
+      "timestamp": 1798896594141
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://www.tellmegen.com/_nuxt/img/envelop-advanced-mini.41d745e.webp - Failed to load resource: the server responded with a status of 429 ()",
+      "source": "network",
+      "timestamp": 1798896594141
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://www.tellmegen.com/_nuxt/img/envelop-ultra-mini.1ee10c9.webp - Failed to load resource: the server responded with a status of 429 ()",
+      "source": "network",
+      "timestamp": 1798896594141
+    },
+    {
+      "level": "DEBUG",
+      "message": "https://app.termly.io/resource-blocker/8d21808c-c083-41e6-80c1-fc1dc45654b4 7:241674 \"[Termly] No GVL found for this website. TCFProvider is providing noop functions.\"",
+      "source": "console-api",
+      "timestamp": 1798896594209
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://www.tellmegen.com/_nuxt/a781640.js - Failed to load resource: the server responded with a status of 429 ()",
+      "source": "network",
+      "timestamp": 1798896594231
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://www.tellmegen.com/_nuxt/8b97c9e.js - Failed to load resource: the server responded with a status of 429 ()",
+      "source": "network",
+      "timestamp": 1798896594452
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://www.tellmegen.com/_nuxt/d4bc5fc.js - Failed to load resource: the server responded with a status of 429 ()",
+      "source": "network",
+      "timestamp": 1798896594452
+    },
+    {
+      "level": "SEVERE",
+      "message": "console-api - ChunkLoadError: Loading chunk 4 failed.\n(error: https://www.tellmegen.com/_nuxt/8b97c9e.js)\n    at o.e (https://www.tellmegen.com/_nuxt/6bb9b7a.js:1:10918)\n    at te (https://www.tellmegen.com/_nuxt/2d7dad1.js:1:24176)\n    at https://www.tellmegen.com/_nuxt/2d7dad1.js:1:4640\n    at y (https://www.tellmegen.com/_nuxt/6d36d38.js:2:94475)\n    at Generator.<anonymous> (https://www.tellmegen.com/_nuxt/6d36d38.js:2:95812)\n    at Generator.next (https://www.tellmegen.com/_nuxt/6d36d38.js:2:94904)\n    at r (https://www.tellmegen.com/_nuxt/6d36d38.js:2:83287)\n    at l (https://www.tellmegen.com/_nuxt/6d36d38.js:2:83490)\n    at https://www.tellmegen.com/_nuxt/6d36d38.js:2:83549\n    at new Promise (<anonymous>)",
+      "source": "console-api",
+      "timestamp": 1798896594461
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://www.tellmegen.com/ru - Failed to load resource: the server responded with a status of 429 ()",
+      "source": "network",
+      "timestamp": 1798896594663
+    },
+    {
+      "level": "SEVERE",
+      "message": "https://www.tellmegen.com/favicon.ico - Failed to load resource: the server responded with a status of 429 ()",
+      "source": "network",
+      "timestamp": 1798896595223
+    }
+  ]
+}
